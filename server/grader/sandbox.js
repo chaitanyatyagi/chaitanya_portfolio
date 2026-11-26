@@ -31,6 +31,10 @@ process.binding = (name) => {
 
 const [mode, wheelsDir, harnessPath, snapshotPath] = process.argv.slice(2);
 
+// Exit as soon as the supervisor goes away — also while still booting, or a
+// supervisor killed mid-boot leaves an orphaned sandbox behind.
+process.on('disconnect', () => process.exit(0));
+
 // Shell track: no Python at all. Scripts run in just-bash — a bash
 // interpreter with an in-memory filesystem, no network and no real processes
 // — inside this same locked-down process. A fresh shell per test case.
@@ -47,7 +51,20 @@ if (mode === 'shell') {
   await new Promise(() => {});
 }
 
-const { SANDBOX_PACKAGES: PACKAGES } = await import('./packages.js');
+// Data Modeling drills: the answer is JSON, checked by the pure functions in
+// shared/grader/model.js — nothing is executed. Same locked-down process.
+if (mode === 'model') {
+  const { runModel } = await import(new URL('../../shared/grader/model.js', import.meta.url));
+  for (const name of ['fetch', 'WebSocket', 'XMLHttpRequest', 'EventSource']) delete globalThis[name];
+  process.on('message', (msg) => {
+    if (!msg || typeof msg.id !== 'string') return;
+    process.send({ type: 'result', id: msg.id, results: runModel(msg.payload) });
+  });
+  process.send({ type: 'ready' });
+  await new Promise(() => {});
+}
+
+const { SANDBOX_PACKAGES: PACKAGES, SANDBOX_WARMUP, wheelsFor } = await import('./packages.js');
 const { loadPyodide } = await import('pyodide');
 
 // Snapshot maker: boot a pristine interpreter, load the harness, and hand the
@@ -76,19 +93,19 @@ if (track === 'python' && snapshotPath) {
 py ||= await loadPyodide();
 if (PACKAGES[track].length) await py.loadPackage(PACKAGES[track], { messageCallback: () => {} });
 
-if (track === 'pyspark') {
-  // sqlframe (the PySpark API) + deps from local, pre-downloaded wheels.
+const wheels = wheelsFor(readdirSync(wheelsDir).filter((f) => f.endsWith('.whl')), track);
+if (wheels.length) {
+  // sqlframe (PySpark API) / seaborn from local, pre-downloaded wheels.
   py.FS.mkdirTree('/wheels');
-  const files = readdirSync(wheelsDir).filter((f) => f.endsWith('.whl'));
-  for (const f of files) py.FS.writeFile(`/wheels/${f}`, readFileSync(`${wheelsDir}/${f}`));
+  for (const f of wheels) py.FS.writeFile(`/wheels/${f}`, readFileSync(`${wheelsDir}/${f}`));
   await py.runPythonAsync(`import micropip
-await micropip.install(${JSON.stringify(files.map((f) => `emfs:/wheels/${f}`))}, deps=False)
+await micropip.install(${JSON.stringify(wheels.map((f) => `emfs:/wheels/${f}`))}, deps=False)
 del micropip`);
 }
 
 if (!harnessLoaded) py.runPython(readFileSync(harnessPath, 'utf8'));
 if (track === 'pyspark') py.runPython('_spark()'); // start the Spark session before any job
-if (track === 'pandas') py.runPython('import pandas'); // ~1.5 s — pay it before the job, not during
+if (SANDBOX_WARMUP[track]) py.runPython(SANDBOX_WARMUP[track]); // pay imports before the job, not during
 
 // Lock down: cut every Python → JS bridge and drop network-capable globals.
 py.unregisterJsModule('js');

@@ -7,6 +7,7 @@ import { LoadState, ProgressBar } from '../learn/components.jsx';
 import { Difficulty } from '../practice/ui.jsx';
 import { ActivityCalendar, PointsChart, SolvedRing } from './charts.jsx';
 import { fmtClock } from '../contests/useContest.js';
+import { DIFFICULTIES } from '../../shared/content/difficulty.js';
 
 // ---------------------------------------------------------------------------
 // /u/:username — public profile (LeetCode / Codeforces / GitHub inspired).
@@ -15,7 +16,7 @@ import { fmtClock } from '../contests/useContest.js';
 // ---------------------------------------------------------------------------
 
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-const TRACK_ICONS = { sql: 'sql', python: 'python', dsa: 'code', pyspark: 'spark', pandas: 'pandas', shell: 'terminal' };
+const TRACK_ICONS = { sql: 'sql', python: 'python', dsa: 'code', pyspark: 'spark', datasci: 'pandas', mlai: 'bulb', shell: 'terminal' };
 const ago = (iso) => {
   const s = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
   if (s < 3600) return `${Math.max(1, Math.floor(s / 60))} min ago`;
@@ -161,7 +162,7 @@ function Progress({ stats, byTrack }) {
         <div className="pf-solved">
           <SolvedRing solved={stats.solved.total} total={stats.available.total} />
           <div className="pf-solved-bars">
-            {['Easy', 'Medium', 'Hard'].map((d) => (
+            {DIFFICULTIES.map((d) => (
               <div key={d} className="pf-solved-row">
                 <div className="pf-solved-head"><Difficulty level={d} /><span className="pf-meta"><b>{stats.solved[d]}</b> / {stats.available[d]}</span></div>
                 <div className={`pf-progress pf-progress-${d.toLowerCase()}`}><span style={{ width: `${stats.available[d] ? (stats.solved[d] / stats.available[d]) * 100 : 0}%` }} /></div>

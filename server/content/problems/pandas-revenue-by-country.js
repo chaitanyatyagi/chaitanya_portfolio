@@ -1,6 +1,6 @@
 export default {
   id: 'revenue-by-country',
-  track: 'pandas',
+  track: 'datasci',
   title: 'Revenue by Country',
   difficulty: 'Medium',
   topics: ['Merge & Join', 'GroupBy & Aggregation', 'Missing Data', 'Selection & Filtering', 'Sorting & Ranking'],

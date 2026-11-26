@@ -45,9 +45,10 @@ const SANDBOX_SCRIPT = path.join(SERVER_DIR, 'grader', 'sandbox.js');
 const HARNESS = path.join(REPO_DIR, 'shared', 'grader', 'harness.py');
 const PYODIDE_DIR = path.dirname(createRequire(import.meta.url).resolve('pyodide/package.json'));
 const SNAPSHOT_FILE = path.join(os.tmpdir(), `datadrill-python-${process.pid}.snapshot`);
-// SQL and shell input is never executed as Python/JS (DuckDB SQL; just-bash
-// interpreter), and each test gets a fresh database/shell — safe to reuse.
-const REUSABLE = new Set(['sql', 'shell']);
+// SQL, shell and Data Modeling input is never executed as Python/JS (DuckDB
+// SQL; just-bash interpreter; a JSON drill answer read by pure functions), and
+// each test gets a fresh database/shell — safe to reuse.
+const REUSABLE = new Set(['sql', 'shell', 'model']);
 // just-bash doesn't export package.json, so derive its directory from the entry point.
 const JUST_BASH_DIR = (() => {
   const entry = createRequire(import.meta.url).resolve('just-bash');
@@ -55,6 +56,7 @@ const JUST_BASH_DIR = (() => {
   return entry.slice(0, entry.lastIndexOf(marker) + marker.length - 1);
 })();
 const SHELL_HARNESS = path.join(REPO_DIR, 'shared', 'grader', 'shell.js');
+const MODEL_HARNESS = path.join(REPO_DIR, 'shared', 'grader', 'model.js');
 const SANDBOX_READY_TIMEOUT_MS = 60_000;
 
 const db = createPool({ max: 4, name: 'grader' });
@@ -64,7 +66,7 @@ let stopping = false;
 
 // ---- sandboxes -----------------------------------------------------------------
 
-function sandboxArgs(extraRead = []) {
+function sandboxArgs(extraRead = [], heapMb = G.sandboxMemoryMb) {
   return [
     '--permission',
     `--allow-fs-read=${PYODIDE_DIR}`,
@@ -72,9 +74,10 @@ function sandboxArgs(extraRead = []) {
     `--allow-fs-read=${path.dirname(SANDBOX_SCRIPT)}`,
     `--allow-fs-read=${HARNESS}`,
     `--allow-fs-read=${SHELL_HARNESS}`,
+    `--allow-fs-read=${MODEL_HARNESS}`,
     `--allow-fs-read=${JUST_BASH_DIR}`,
     ...extraRead.map((p) => `--allow-fs-read=${p}`),
-    `--max-old-space-size=${G.sandboxMemoryMb}`,
+    `--max-old-space-size=${heapMb}`,
   ];
 }
 
@@ -88,7 +91,7 @@ class Sandbox {
     this.proc = fork(SANDBOX_SCRIPT, [track, G.wheelsDir, HARNESS, ...snap], {
       env: {},                                     // no secrets inside the sandbox
       stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
-      execArgv: sandboxArgs(snap),
+      execArgv: sandboxArgs(snap, G.lanes[track]?.heapMb ?? G.sandboxMemoryMb),
     });
     let stderr = '';
     this.proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-2000); });
@@ -211,7 +214,7 @@ const pools = Object.fromEntries(Object.entries(G.lanes).map(([track, lane]) => 
 const problemCache = new Map(); // `${id}@${version}` → { problem, tests }
 async function loadProblem(id) {
   const { rows: [p] } = await db.query(
-    'SELECT id, track_id, version, entry, schema, output_columns, points FROM problems WHERE id = $1', [id]);
+    'SELECT id, track_id, version, entry, schema, output_columns, points, spec FROM problems WHERE id = $1', [id]);
   if (!p) return null;
   const key = `${p.id}@${p.version}`;
   if (!problemCache.has(key)) {
@@ -220,7 +223,7 @@ async function loadProblem(id) {
     problemCache.set(key, {
       version: p.version,
       basePoints: p.points,
-      problem: { track: p.track_id, entry: p.entry, schema: p.schema, outputColumns: p.output_columns },
+      problem: { track: p.track_id, entry: p.entry, schema: p.schema, outputColumns: p.output_columns, spec: p.spec },
       tests: rows.map((t) => ({ name: t.name, hidden: t.hidden, ordered: t.ordered, ...t.input, expected: t.expected })),
     });
     if (problemCache.size > 500) problemCache.delete(problemCache.keys().next().value);

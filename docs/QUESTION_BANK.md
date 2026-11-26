@@ -1,6 +1,6 @@
 # DataDrill — Question Bank Research & Backlog
 
-> Last updated: 2026-11-21 (Python packs 23–24, DSA track) · Companion to `docs/ARCHITECTURE.md` §8.12 (tags) and §13 (content pipeline).
+> Last updated: 2026-11-27 (Data Modeling cases)
 
 This file records **what interviewers actually ask**, where that was reported, and which of those question *types* DataDrill already covers. Problems in DataDrill are **original** — new scenarios, data and wording written for this site. We never copy another site's statement, data or solution. A **company tag** is added only when a public source attributes that question type to the company, and the source URL is stored with the problem (`sources`), shown as the "Asked at" link, and enforced by `npm run verify:problems`.
 
@@ -27,11 +27,16 @@ This file records **what interviewers actually ask**, where that was reported, a
 | [Preplaced — JPMorgan DE interview](https://www.preplaced.in/blog/data-engineer-interview-experience-jp-morgan-chase) | Singleton class, decorators, replace characters in a list | `jpm()` |
 | [Let's Data Science — company problem lists](https://letsdatascience.com/problems/companies) | Company-labelled Python problems (Target, Wayfair, Pinterest, Instacart, Shopify, Etsy, Snap, Verizon, FedEx, Reddit) | `lds()` — only where the type matches |
 | GeeksforGeeks company-wise DSA lists — [Amazon](https://www.geeksforgeeks.org/amazon-sde-sheet-interview-questions-and-answers/), [Google](https://www.geeksforgeeks.org/google-sde-sheet-interview-questions-and-answers/), [Adobe](https://www.geeksforgeeks.org/interview-experiences/adobe-topics-interview-preparation/), [Goldman Sachs](https://www.geeksforgeeks.org/interview-experiences/goldman-sachs-topics-interview-preparation/), [Microsoft](https://www.geeksforgeeks.org/interview-experiences/microsoft-topics-interview-preparation/), [Flipkart](https://www.geeksforgeeks.org/interview-experiences/flipkart-topics-interview-preparation/), [Samsung](https://www.geeksforgeeks.org/interview-experiences/samsung-topics-interview-preparation/), [Walmart](https://www.geeksforgeeks.org/interview-prep/walmart-coding-interview-questions/) | Company-wise lists of coding-round questions by name | DSA company tags (`dsa/tags.js`): a problem is tagged only where its question type appears on that company's list |
+| GeeksforGeeks interview write-ups naming shell tasks — Amazon ([AE set 326](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-set-326-application-engineer/), [AE set 237](https://www.geeksforgeeks.org/amazon-interview-experience-set-237-for-application-engineer/), [Support/DevOps](https://www.geeksforgeeks.org/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/), [AE2](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-application-engineer-2-2-3-years-experienced/)), [Goldman Sachs](https://www.geeksforgeeks.org/interview-experiences/goldman-sachs-interview-set-3/), [Oracle](https://www.geeksforgeeks.org/interview-experiences/oracle-interview-experience-set-29-on-campus-for-server-technology/), [Morgan Stanley](https://www.geeksforgeeks.org/interview-experiences/morgan-stanley-interview-experience-1-5-years-experienced/) | Exact shell/Unix questions (count a word, rename .JPG files, total PDF size, top folders by space, files older than 7 days, last N lines / line ranges, pipe failure, word frequency, file permissions with awk) | Shell company tags (`shell/sources.js`) |
+| [StrataScratch — pandas (part 1)](https://www.stratascratch.com/blog/python-pandas-interview-questions-for-data-science), [product analytics](https://www.stratascratch.com/blog/product-analytics-data-scientist-interview-questions), [Python coding](https://www.stratascratch.com/blog/python-coding-interview-questions) | pandas / product questions attributed to Airbnb, Spotify, Salesforce, Uber, Meta, Amazon, Microsoft, Dropbox, Box, Yelp (titles without a company, e.g. "Pages Currently Active", are not used as tags) | Data Science company tags (`datasci/sources.js`) |
+| [DataLemur — statistics & probability](https://datalemur.com/questions?category=Statistics) | Facebook "Coin Fairness Test", "Product vs. Square"; Akuna Capital "Consecutive Fives"; D.E. Shaw "Biased Coin?"; Google "Minimum of Two Uniform Variables"; Microsoft "Frequentist vs. Bayesian" | Probability / statistics tags |
+| [Let's Data Science — Google problems](https://letsdatascience.com/problems/companies/google) | "Creative Type A/B Test: CTR by Variant", "A/B Significance Sanity Check (Z-score)", "Compute Daily CTR and CPC" | A/B testing tags |
+| GeeksforGeeks — [Amazon ML intern](https://geeksforgeeks.org/interview-experience-at-amazon-ml-intern-position-2025), [Amazon Applied Scientist](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-applied-scientist/) | Linear regression / k-means from scratch, imbalanced data, backpropagation; tree vs forest, dropout at inference, scaling for neural nets, diagnosing overfitting, k-means | ML & AI tags |
 | [Advanced Python playlist (181 videos)](https://www.youtube.com/playlist?list=PLI4OVrCFuY556CXnJal2pVbzhz0TOxwd_) | **Video titles only**, used as the syllabus checklist (see §2 "Python syllabus coverage") | Topic coverage of the Python track |
 
 LinkedIn posts and Medium write-ups were also searched; several Medium articles (e.g. "Amazon PySpark questions", "Most asked Amazon DE questions 2025") returned 403 to our fetcher, so nothing from them is used as a source.
 
-## 2. Coverage — what's in the bank (930 problems; SQL 178, Python 346, PySpark 119, DSA 277; 106 companies)
+## 2. Coverage — what's in the bank (1265 problems; SQL 194, Python 362, PySpark 134, DSA 277, Data Science 113, ML & AI 92, Data Modeling 18, Shell 75; 109 companies)
 
 | Track | Problem (DataDrill, original) | Reported question type it covers | Company tags (source) |
 |---|---|---|---|
@@ -166,6 +171,81 @@ Every expected value was produced by the reference solution (`npm run problems:f
 
 **PySpark track companies (33):** Accenture, Alibaba, Amazon, Cargill, Deloitte, Docusign, EPAM, Flipkart, Google, HiLabs, IBM, Infosys, ITC Infotech, JPMorgan, Juniper Networks, LinkedIn, Meta, Microsoft, New York Times, Nielsen, PayPal, Robinhood, Stripe, Target, TCS, Tiger Analytics, TikTok, Twitter (X), Uber, VISA, Walmart, Wayfair, Workday — attributed through [SparkPlayground](https://www.sparkplayground.com/pyspark-coding-interview-questions) question types (and GeeksforGeeks for Flipkart's JSON machine-coding round).
 
+### DataDrill Originals — Extreme tier (82 problems)
+
+Written for this platform rather than modelled on a reported question, so they carry no company tags. Each hides one non-obvious idea; answers range from ten lines to a hundred.
+
+| Track | Pack | Problems | What makes them hard |
+|---|---|---|---|
+| SQL | `sql/pack-16-originals-extreme.js` | 16 | FIFO cost via interval overlap, floored running balance (reflection formula), BOM explosion, as-of join skipping invalid quotes, triangle counting, bounded route search, streaks with tolerance, 3-hop layering cycles, SCD2 from gappy snapshots, exact Pareto cut-off, noisy start/stop state machine, throttling relative to the last *kept* alert (recursive), rising runs with halts, key=value log parsing, org closure tables, deadline-anchored funnels |
+| Python | `python/pack-25-originals-extreme.js` | 16 | regex engine, expression evaluator with exact errors, JSONPath with descent, backtracking package resolver, exact-arithmetic token bucket, Euler itinerary, RFC 4180 CSV state machine, spreadsheet recalculation with cycles, business-hours SLA clock, bitemporal lookup, 2-D rain trapping, event-sourced replay, consistent-hash moves, watermark merge, memoize with Python equality traps, no-triple booking |
+| Shell | `shell/pack-05-originals-extreme.js` | 15 | capped sessionisation, sliding-window peaks, CSV snapshot diff, dependency ordering with cycle report, FIFO ledger, throttling relative to the last kept alert, template engine with defaults/escapes/errors, full text justification, cron next-run, big-integer arithmetic without bc, INI → typed JSON, path normalisation, collision-free lower-casing, heartbeat downtime, merging rotated logs |
+| Data Science | `datasci/pack-09-originals-extreme.js` | 10 | merging streamed moments stably, always-valid mSPRT p-values, exact Bayesian P(B > A) at any scale, cluster-robust SEs, Kaplan–Meier with censoring ties, Markov removal-effect attribution, point-in-time feature joins (bitemporal), staleness-limited forward fill, diff-in-diff with a pre-trend check, fleet percentiles from mismatched histograms |
+| ML & AI | `mlai/pack-08-originals-extreme.js` | 10 | isotonic calibration (PAV), DeLong’s test for correlated AUCs, FlashAttention online softmax, speculative decoding accept/reject, rank-ordered BPE encoding, off-policy evaluation (IPS/SNIPS/DR), split conformal prediction, LambdaRank gradients, LayerNorm backward, product-quantisation search with recall |
+| PySpark | `pyspark/pack-10-originals-extreme.js` | 15 | FIFO interval join, floored balances with windows, connected components by label propagation, level-by-level BOM, as-of join, SCD2 batch merge with several changes per key, entity resolution to golden records, grace-day streaks, windowed funnel, exact medians, dense histograms, peak concurrency sweep, triangles, Pareto cut-off, leaderboard movement |
+
+### Data Science track (113 problems, `server/content/problems/datasci/`)
+
+Replaces the pandas track (`/practice/pandas` redirects). Analysis skills a data scientist is interviewed on, graded on real pandas / NumPy / SciPy / matplotlib / seaborn output. The 5 original pandas problems stay in the track.
+
+| Pack | Problems | What it covers |
+|---|---|---|
+| 1 · pandas core | 18 | selection, top-N with ties, idxmin per group, transform vs group means, joins and anti-joins, latest state, weekday × hour, growth rates, YoY churn, correlation, MoM change, per-employee budgets, sessions, string filters, ranking spread |
+| 2 · NumPy | 12 | pairwise distances, standardisation, moving averages, one-hot, top-k rows, sliding windows, histograms, linear systems, least squares, cosine matrix, NaN-aware stats |
+| 3 · Probability & simulation | 12 | exact binomial test, Bayes posteriors, order statistics, Markov hitting times, expectation algebra, MLE vs Beta posterior, Monty Hall, birthday problem, base rates, stationary distributions, coupon collector, CLT |
+| 4 · Statistics & testing | 12 | robust summaries, outlier fences, Welch, paired vs unpaired, χ², permutation tests, bootstrap CIs, Wald vs Wilson, multiple-testing corrections, power, test choice + effect size, Simpson’s paradox |
+| 5 · A/B testing & product analytics | 12 | CTR by variant, two-proportion z-test, daily CTR/CPC, sample-ratio mismatch, CUPED, delta method, cohort retention, ordered funnels, DAU/MAU, novelty effects, peeking simulation, launch decision rules |
+| 6 · Time series & regression | 12 | resampling, causal rolling anomalies, YoY, ACF, Holt smoothing, backtest splits, forecast metrics, merge_asof, OLS inference, VIF, logistic odds ratios, interaction terms |
+| 7 · Visualization | 10 | labelled lines, sorted bars, histogram bins, scatter + fit, small multiples, log scales, seaborn barplot, annotations, correlation heatmap, 100 % stacked bars — graded by figure content |
+| 8 · pandas wrangling II | 10 | department gaps, latest record per key, wide pivots, dense ranks, explode, melt, messy-export cleaning, sessionisation, running new users, `pd.cut` bands |
+| 9 · Originals (Extreme) | 10 | see the Originals table above |
+
+**Data Science companies (14):** Airbnb, Akuna Capital, Amazon, Box, D.E. Shaw, DoorDash, Dropbox, Google, Meta, Microsoft, Salesforce, Spotify, Uber, Yelp — 34 problems tagged.
+
+### ML & AI track (92 problems, `server/content/problems/mlai/`)
+
+Modelling skills: implement it in NumPy, use scikit-learn correctly, evaluate honestly, and the LLM / RAG building blocks GenAI interviews now ask you to code.
+
+| Pack | Problems | What it covers |
+|---|---|---|
+| 1 · ML from scratch | 12 | linear & logistic regression by gradient descent, k-means, KNN, Gaussian NB, Gini splits, PCA, stratified folds, leakage-free scaling, ridge, softmax regression, perceptron |
+| 2 · Metrics | 11 | P/R/F1 averaging, ROC AUC with ties, average precision, log loss, calibration/ECE, threshold selection, NDCG, MAP/MRR, kappa, lift/gains, regression metrics |
+| 3 · scikit-learn & features | 11 | ColumnTransformer pipelines, out-of-fold target encoding, class weights, validation curves, GridSearchCV, leakage screens, rare categories, polynomial degree, group imputation, permutation importance, cyclical/lag features |
+| 4 · Trees & unsupervised | 10 | tree vs forest, boosting with stumps, AdaBoost, information gain, k-means++, silhouette, DBSCAN, single linkage, GMM EM, choosing PCA k |
+| 5 · Deep learning | 12 | activations, softmax cross-entropy, MLP backprop, gradient checks, dropout, BatchNorm/LayerNorm, conv2d, max-pool backward, optimisers, schedules & init, masked attention, training XOR |
+| 6 · NLP, LLMs & RAG | 16 | TF-IDF, BPE, bigram perplexity, temperature/top-k/top-p, beam search, BLEU, ROUGE-L, cosine retrieval, chunking, BM25, RRF, MMR, positional encodings, context packing, KV-cache sizing, LoRA parameters |
+| 7 · Recsys & responsible AI | 10 | item-item CF, ALS, leave-one-out eval, popularity baseline, diversity & novelty, PSI, KS drift, fairness gaps, linear SHAP, monitoring alerts |
+| 8 · Originals (Extreme) | 10 | see the Originals table above |
+
+**ML & AI companies (1):** Amazon — 8 problems tagged from two GfG interview write-ups. LLM/RAG coding tasks are widely reported but rarely attributed, so they stay untagged.
+
+### Data Modeling track (18 cases, `server/content/problems/data-modeling/`)
+
+Long, end-to-end cases built in the Data Modeling studio and graded by computation (`shared/grader/model.js`), no AI, no multiple choice. Four answer types; the track page shows a screen recording of how to submit each. Company tags are not added yet: the sources reviewed attribute whole design interviews, not these cases.
+
+| Pack · answer type | Cases | What it covers |
+|---|---|---|
+| 1 · Relational schema | 6 | cinema ticketing (seat sold once, surrogate ids), course registration (composite keys / FKs), fix the clinic spreadsheet (Easy, 3NF from a flat table), help-desk indexing (index column order), order events + outbox (streaming), multi-tenant invoicing (Extreme, tenant-scoped keys) |
+| 2 · Warehouse model | 3 | orders mart without shipping fan-out (two facts), trips with SCD2 driver history, daily subscription snapshot with SCD2 customers (Extreme) |
+| 3 · NoSQL key design | 5 | DynamoDB orders by customer / order / email, Cassandra chat timelines, MongoDB product catalog, Apache Pinot merchant dashboards, sharded Postgres SaaS |
+| 4 · Internals board | 4 | precedence graph + serial order, the four-way hidden cycle, wait-for graph + deadlock victim, ARIES analysis / redo / undo (Extreme) |
+
+The 39 earlier drill-style problems (and 65 MCQ drills before them) are retired via `server/content/retired-problems.js`.
+
+### Shell packs (70 problems, `server/content/problems/shell/`)
+
+Graded in the sandboxed just-bash runner; expected stdout frozen from the reference scripts. Solutions avoid the sandbox differences listed in ARCHITECTURE §13.2 so they also work on real bash/awk.
+
+| Pack | Problems | What it covers |
+|---|---|---|
+| 1 · Search & fields | 14 | exact-field ERROR counts, line ranges and tails, whole-word count & replace, top words, cut, awk filter+sum, grep context, alphanumeric dedupe, reverse words, status-class histogram, longest lines, IPv4 extraction, config parsing, block extraction |
+| 2 · Sort, sed & tr | 14 | multi-key and version sorts, duplicate reports, latest row per key, sed capture groups, CRLF cleanup, tr normalisation, numbering, transpose, bulk rename, PII masking, order-preserving dedupe, header/footer edits, pipefail |
+| 3 · awk, CSV & joins | 13 | group stats, NR==FNR lookups, join (inner/left), comm set operations, paste, quoted CSV, pivot, running totals, nearest-rank percentiles, fixed-width reports, column, group concat, permission strings → octal |
+| 4 · Scripting, files & JSON | 14 | PDF sizes, archiving old logs, moving files by type, folder sizes, associative arrays, parameter expansion, validation functions with exit codes, retry with backoff, epoch durations, jq select / group / flatten to CSV, here-doc templates, option parsing |
+| 5 · Originals (Extreme) | 15 | see the Originals table above |
+
+**Shell track companies (4):** Amazon, Goldman Sachs, Morgan Stanley, Oracle — 16 problems tagged.
+
 ### DSA track (277 problems, `server/content/problems/dsa/`)
 
 A separate track for coding-round algorithms, graded on the Python engine. It covers every pattern of the common SDE-sheet syllabi; all statements, titles and data are original (well-known problems are reworded with new framing, inputs and return shapes).
@@ -190,7 +270,7 @@ A separate track for coding-round algorithms, graded on the Python engine. It co
 
 Linked-list and tree problems give learners a provided `ListNode` / `TreeNode` and build/serialise helpers; tests pass JSON and a `run(...)` driver converts it. **DSA track companies (8):** Adobe, Amazon, Flipkart, Goldman Sachs, Google, Microsoft, Samsung, Walmart — 206 of 277 problems tagged, each tag naming the matching question on that company's GeeksforGeeks list (`dsa/tags.js`). The remaining 71 are pattern drills not on those lists and stay untagged.
 
-### Companies represented (106 across all tracks; 76 on Python, 33 on PySpark, 8 on DSA)
+### Companies represented (109 across all tracks; 76 on Python, 33 on PySpark, 14 on Data Science, 8 on DSA, 4 on Shell, 1 on ML & AI)
 
 **SQL track companies (75):** Accenture, Adobe, Airbnb, Alibaba, Amazon, American Express, Bloomberg, Capital One, Cargill, Cisco, CVS Health, Databricks, Dell, Deloitte, Discover, Docusign, DoorDash, eBay, EPAM, Ernst & Young, Etsy, Ford, Goldman Sachs, Google, HiLabs, HPE, IBM, Infosys, Instacart, Intel, Intuit, JPMorgan, Juniper Networks, KPMG, LinkedIn, Lyft, Mastercard, McKinsey, Meta, Microsoft, Morgan Stanley, Nasdaq, Netflix, New York Times, Nielsen, NVIDIA, Oracle, PayPal, Paytm, Pinterest, Progressive, Reddit, Robinhood, Salesforce, Shopify, Snapchat, Snowflake, Spotify, Stripe, Target, TCS, Tesla, The Trade Desk, Tiger Analytics, TikTok, Twilio, Twitter (X), Uber, UnitedHealth, Verizon, VISA, Walmart, Wayfair, Workday, Zomato.
 
@@ -205,10 +285,8 @@ Ordered roughly by how often they're reported. "Source" is where the attribution
 | Track | Question type | Companies reported (source) |
 |---|---|---|
 | SQL | Reactivated users | Meta (DataLemur "Reactivated Users") |
-| pandas | Pivot: max value per year | City of San Francisco (StrataScratch) |
-| pandas | Avg earnings by weekday × hour | DoorDash (StrataScratch) |
-| pandas | User growth rate month vs month | Salesforce (StrataScratch) |
-| pandas | Year-over-year churn | Uber (StrataScratch) |
+| Data Science | Pivot: max value per year | City of San Francisco (StrataScratch — a public agency, not a company tag) |
+| ML & AI | Tokenizer / attention / RAG questions with a company attribution | (none found with a public source yet) |
 | Shell | jq over JSON logs; sed-based cleanup; exit-code handling scripts | (shell interview lists, no company) |
 
 **Process to add one:** write an original scenario → add tests (≥1 visible, ≥2 hidden, including edge cases) → reference solution → tag with the track taxonomy, a pattern and a domain → add a company only with a source → `npm run verify:problems` → `npm run seed`.

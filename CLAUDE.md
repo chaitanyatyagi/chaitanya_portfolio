@@ -11,8 +11,8 @@ The handbook is published (admins) at `/docs/architecture`: the API syncs it int
 
 ## Invariants — don't break these
 - Hidden tests and unearned solutions never reach the browser (`problem_tests WHERE NOT hidden`; grader redaction).
-- One grading implementation: `shared/grader/harness.py` (+ `shell.js` for Shell) + `shared/grader/payload.js` are used by browser, grader and verify script alike.
-- Python/PySpark/pandas sandboxes are single-use; only SQL and Shell sandboxes are reused (cross-user safety, §8.5).
+- One grading implementation: `shared/grader/harness.py` (+ `shell.js` for Shell, `model.js` for Data Modeling drills) + `shared/grader/payload.js` are used by browser, grader and verify script alike.
+- Python/PySpark/pandas sandboxes are single-use; only SQL, Shell and Data Modeling (JSON answers, nothing executed) sandboxes are reused (cross-user safety, §8.5).
 - Points are awarded only inside the grader's verdict transaction (§8.13); company tags only with a verifiable source (§8.12).
 - Contests (§12): standings are recomputed from submissions (never incremented); a contest submission is checked under a share lock on the contest row; practice submit/reveal stay blocked for problems in a user's running contest; lifecycle actions lock the contest row.
 - Migrations are append-only — never edit a released file in `server/migrations/`; add a new one.

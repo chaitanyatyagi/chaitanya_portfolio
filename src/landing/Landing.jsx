@@ -262,7 +262,7 @@ function Walkthrough() {
 // --- Tracks table (from the catalog) ---------------------------------------------------
 
 const RUNS_ON = {
-  sql: 'DuckDB', python: 'Pyodide', dsa: 'Pyodide', pyspark: 'sqlframe', pandas: 'Pyodide', shell: 'sandboxed bash',
+  sql: 'DuckDB', python: 'Pyodide', dsa: 'Pyodide', pyspark: 'sqlframe', datasci: 'Pyodide + scikit-learn', mlai: 'Pyodide + scikit-learn', shell: 'sandboxed bash',
   'data-modeling': 'design review', 'pipeline-hackathon': 'hackathon', 'system-design-hackathon': 'hackathon',
 };
 
@@ -303,7 +303,7 @@ function Tracks({ tracks }) {
 
 const TOKENS = [
   ['sql/daily-active-users', 'pass', 18, -2], ['sql/second-highest-salary', 'fail', 46, -6],
-  ['pyspark/sessionize-clicks', 'pass', 74, -10], ['pandas/best-equipped-city', 'pass', 102, -4],
+  ['pyspark/sessionize-clicks', 'pass', 74, -10], ['datasci/best-equipped-city', 'pass', 102, -4],
   ['shell/latest-record-per-key', 'fail', 88, -12], ['python/dedupe-events', 'pass', 32, -8],
 ];
 

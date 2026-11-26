@@ -5,8 +5,9 @@ import { useApi, useCatalog } from '../lib/useApi.js';
 import { LoadState } from '../learn/components.jsx';
 import { PracticeTabs, Difficulty, StatusIcon } from './ui.jsx';
 import Dropdown from '../platform/Dropdown.jsx';
+import { DIFFICULTIES } from '../../shared/content/difficulty.js';
+import ModelingTrack from './modeling/ModelingTrack.jsx';
 
-const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
 const problemUrl = (track, p) => `/practice/${track.id}/${p.id}`;
 
 function TrackHeader({ track, children }) {
@@ -163,9 +164,10 @@ function CodingTrack({ track, courses }) {
                 <span>Status</span><span>Title</span><span className="pf-hide-sm">Skills · pattern</span><span className="pf-hide-sm">Acceptance</span><span>Difficulty</span>
               </div>
               {filtered.map((p) => (
-                <a key={p.id} href={user ? problemUrl(track, p) : `/login?next=${encodeURIComponent(problemUrl(track, p))}`} className="pf-prow" role="row">
+                <a key={p.id} href={user ? problemUrl(track, p) : `/login?next=${encodeURIComponent(problemUrl(track, p))}`} className={`pf-prow${p.original ? ' is-original' : ''}`} role="row">
                   <StatusIcon status={p.status} />
                   <span className="pf-prow-title">
+                    {p.original && <span className="pf-seal">◆ DataDrill Original</span>}
                     <b>{p.title}{p.caseStudy && <i className="pf-case-chip">case study · part {p.caseStudy.part}</i>}{!p.caseStudy && p.interview && <i className="pf-case-chip is-interview">interview</i>}</b>
                     <span>{p.summary}</span>
                     {p.companies?.length > 0 && <span className="pf-row-companies">Asked at {p.companies.join(', ')}</span>}
@@ -290,7 +292,7 @@ export default function TrackPage({ trackId }) {
   return (
     <PlatformLayout title={track?.title || 'Practice'}>
       <LoadState loading={catalog.loading} error={catalog.error} label="Loading track…">
-        {track && (track.kind === 'editor'
+        {track && (track.id === 'data-modeling' ? <ModelingTrack track={track} /> : track.kind === 'editor'
           ? <CodingTrack track={track} courses={catalog.data.courses} />
           : <ChallengeTrack track={track} />)}
       </LoadState>

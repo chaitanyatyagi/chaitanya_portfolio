@@ -13,6 +13,7 @@ import { COURSES } from '../content/courses.js';
 import { TRACKS } from '../content/tracks.js';
 import { CHALLENGE_TRACKS } from '../content/challenges.js';
 import { PROBLEMS, CASE_STUDIES } from '../content/problems/index.js';
+import { RETIRED_PROBLEMS } from '../content/retired-problems.js';
 import { syncDocs } from '../src/content/docs.js';
 
 await migrate();
@@ -28,9 +29,18 @@ const summary = await tx(async (db) => {
   let changed = 0;
   for (const [i, cs] of CASE_STUDIES.entries()) await upsertCaseStudy(cs, i, db);
   for (const [i, p] of PROBLEMS.entries()) if ((await upsertProblem(p, i, db)).changed) changed += 1;
+  // Tracks removed from content (e.g. 'pandas', folded into 'datasci') are
+  // deleted once nothing references them.
+  await db.query(
+    `DELETE FROM tracks t WHERE NOT (t.id = ANY($1))
+       AND NOT EXISTS (SELECT 1 FROM problems p WHERE p.track_id = t.id)
+       AND NOT EXISTS (SELECT 1 FROM case_studies c WHERE c.track_id = t.id)`, [TRACKS.map((t) => t.id)]);
+  // Problems removed from content (content/retired-problems.js) are
+  // unpublished, never deleted: their submissions, solves and points stay intact.
+  const { rowCount: retired } = await db.query('UPDATE problems SET published = false WHERE published AND id = ANY($1)', [RETIRED_PROBLEMS]);
   const docs = await syncDocs(db);
   await notifyContentChanged(db);
-  return { docs: docs.docs, courses: COURSES.length, modules: COURSES.reduce((n, c) => n + c.modules.length, 0), tracks: TRACKS.length, problems: PROBLEMS.length, problemsChanged: changed };
+  return { docs: docs.docs, courses: COURSES.length, modules: COURSES.reduce((n, c) => n + c.modules.length, 0), tracks: TRACKS.length, problems: PROBLEMS.length, problemsChanged: changed, problemsRetired: retired };
 });
 await pool.end();
 console.log('✓ content synced', summary);

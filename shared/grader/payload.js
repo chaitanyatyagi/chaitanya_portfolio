@@ -3,17 +3,19 @@
 // visible examples) and the server grader (Submit → every test), so both sides
 // grade with identical inputs.
 //
-// `problem` needs: track, entry, schema (sql/pyspark), outputColumns.
-// `tests`: [{ name, hidden, ordered, tables?: { table: rows[][] }, args?: [], files?: {path: text}, expected }]
+// `problem` needs: track, entry, schema (table modes), outputColumns.
+// `tests`: [{ name, hidden, ordered, tables?: { table: rows[][] }, args?: [], files?: {path: text}, check?, arg?, expected }]
+// Data Modeling drills (mode 'model') also send the problem's visible `spec`.
 // ---------------------------------------------------------------------------
 
-import { engineOf } from './runtime.js';
+import { engineOf, modeOf } from './runtime.js';
 
 // Test case → the harness's input shape (tables carry their column types).
 function caseInput(problem, test) {
-  const engine = engineOf(problem.track);
-  if (engine === 'python') return { args: test.args };
-  if (engine === 'shell') return { files: test.files || {}, ...(test.stdin != null ? { stdin: test.stdin } : {}) };
+  const mode = modeOf(problem);
+  if (mode === 'python') return { args: test.args };
+  if (mode === 'shell') return { files: test.files || {}, ...(test.stdin != null ? { stdin: test.stdin } : {}) };
+  if (mode === 'model') return { check: test.check, ...(test.arg !== undefined ? { arg: test.arg } : {}) };
   return {
     tables: problem.schema.map((t) => ({
       name: t.name,
@@ -24,15 +26,17 @@ function caseInput(problem, test) {
 }
 
 function caseExpected(problem, test) {
-  if (['python', 'shell'].includes(engineOf(problem.track))) return test.expected;
+  if (['python', 'shell', 'model'].includes(modeOf(problem))) return test.expected;
   return { columns: problem.outputColumns, rows: test.expected };
 }
 
 export function buildPayload(problem, tests, code) {
   return {
-    track: engineOf(problem.track),
+    track: modeOf(problem),          // harness mode
+    engine: engineOf(problem.track), // runtime to load (browser worker)
     entry: problem.entry,
     code,
+    ...(modeOf(problem) === 'model' ? { spec: problem.spec } : {}),
     tests: tests.map((t) => ({
       name: t.name,
       hidden: Boolean(t.hidden),

@@ -3,8 +3,8 @@ import { useAuth } from '../auth/AuthContext.jsx';
 import { useApi, useCatalog } from '../lib/useApi.js';
 import { PracticeTabs, Difficulty } from './ui.jsx';
 import { ProgressBar, LoadState } from '../learn/components.jsx';
+import { DIFFICULTIES } from '../../shared/content/difficulty.js';
 
-const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
 
 export default function PracticeHub() {
   const { user } = useAuth();

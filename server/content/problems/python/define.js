@@ -35,6 +35,7 @@ export function python(p) {
     roles: ['Data Engineer'],
     interview: companies.length > 0,
     ...p,
+    entry: p.entry || p.signature.split('(')[0],
     starter: p.starter || `def ${p.signature}:\n    # Write your solution here\n    pass\n`,
     golden: true, // expected values come from golden.json
   };

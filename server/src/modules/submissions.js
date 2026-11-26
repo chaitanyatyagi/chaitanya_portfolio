@@ -75,7 +75,7 @@ submissionsRouter.post('/submissions', requireAuth, handle(async (req, res) => {
   if (!data) throw notFound('Problem not found.');
   // The submission's track is its grader lane: DSA grades in the Python lane.
   const lane = engineOf(data.problem.track);
-  if (!['sql', 'python', 'pyspark', 'pandas', 'shell'].includes(lane)) throw badRequest('This problem is not graded by code.');
+  if (!['sql', 'python', 'pyspark', 'datasci', 'shell', 'model'].includes(lane)) throw badRequest('This problem is not graded by code.');
   if (!body.contestId) {
     const live = await liveContestFor({ query }, userId, body.problemId);
     if (live) throw conflict('This problem is in a contest you are playing — submit it from the contest page so it counts.');

@@ -18,6 +18,7 @@ import { handle, notFound, badRequest, conflict } from '../lib/errors.js';
 import { requireAuth } from '../middleware/auth.js';
 import { liveContestFor } from '../contests/guards.js';
 import { getCatalog, getTrack, getProblemList, getProblem, getProblemStats } from '../content/store.js';
+import { zeroByDifficulty, totalOf } from '../../../shared/content/difficulty.js';
 
 export const practiceRouter = express.Router();
 
@@ -114,7 +115,7 @@ practiceRouter.get('/practice/summary', requireAuth, handle(async (req, res) => 
            WHERE up.user_id = $1 AND up.status = 'attempted'
            ORDER BY up.updated_at DESC LIMIT 1`, [req.user.id]),
   ]);
-  const solved = { Easy: 0, Medium: 0, Hard: 0 };
+  const solved = zeroByDifficulty();
   const byTrack = {};
   let attempted = 0;
   for (const r of counts.rows) {
@@ -123,5 +124,5 @@ practiceRouter.get('/practice/summary', requireAuth, handle(async (req, res) => 
       byTrack[r.track_id] = (byTrack[r.track_id] || 0) + r.n;
     } else attempted += r.n;
   }
-  res.json({ solved, solvedTotal: solved.Easy + solved.Medium + solved.Hard, solvedByTrack: byTrack, attempted, resume: resume.rows[0] || null });
+  res.json({ solved, solvedTotal: totalOf(solved), solvedByTrack: byTrack, attempted, resume: resume.rows[0] || null });
 }));

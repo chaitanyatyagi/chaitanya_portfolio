@@ -82,6 +82,8 @@ export const runtimeLabel = (track) => TRACK_RUNTIME[track]?.label || track;
 
 // Loads the runtime for a track; safe to call repeatedly.
 export async function prepare(track) {
+  // Data Modeling drills are checked in plain JS on the main thread — no runtime to load.
+  if (track === 'model') { readyTracks.add(track); setState({ phase: 'ready', text: `${runtimeLabel(track)} ready` }); return; }
   if (readyTracks.has(track)) { setState({ phase: 'ready', text: `${runtimeLabel(track)} ready` }); return; }
   setState({ phase: 'loading', text: 'Starting runtime…' });
   try {
@@ -95,11 +97,15 @@ export async function prepare(track) {
 }
 
 export async function runTests(payload) {
-  await prepare(payload.track);
+  if ((payload.engine || payload.track) === 'model') {
+    const { runModel } = await import('../../../shared/grader/model.js');
+    return runModel(payload);
+  }
+  await prepare(payload.engine || payload.track);
   setState({ phase: 'running', text: 'Running tests…' });
   try {
     const { results } = await call({ type: 'run', payload }, RUN_TIMEOUT_MS);
-    setState({ phase: 'ready', text: `${runtimeLabel(payload.track)} ready` });
+    setState({ phase: 'ready', text: `${runtimeLabel(payload.engine || payload.track)} ready` });
     return results;
   } catch (err) {
     setState({ phase: err.timeout ? 'idle' : 'error', text: err.timeout ? 'Runtime restarted' : err.message });

@@ -46,7 +46,7 @@ import { createHash } from 'node:crypto';
 // Shared by every pack track: SQL tests carry `tables`, Python tests `args`
 // (undefined keys drop out of the JSON, so SQL hashes are unchanged by `args`).
 export const goldenHash = (p) => createHash('sha256')
-  .update(JSON.stringify({ schema: p.schema, solution: p.solution, tests: p.tests.map(({ name, tables, args }) => ({ name, tables, args })) }))
+  .update(JSON.stringify({ schema: p.schema, spec: p.spec, solution: p.solution, tests: p.tests.map(({ name, tables, args, files, stdin, check, arg }) => ({ name, tables, args, files, stdin, check, arg })) }))
   .digest('hex').slice(0, 16);
 
 // Multi-line markdown without template-literal escaping: md('line', 'line').

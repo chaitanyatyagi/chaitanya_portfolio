@@ -13,13 +13,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { loadPyodide } from 'pyodide';
 import { config, REPO_DIR } from '../src/config.js';
-import { SANDBOX_PACKAGES } from '../grader/packages.js';
+import { SANDBOX_PACKAGES, SANDBOX_WARMUP } from '../grader/packages.js';
 import { buildPayload } from '../../shared/grader/payload.js';
-import { engineOf } from '../../shared/grader/runtime.js';
+import { modeOf, TABLE_MODES } from '../../shared/grader/runtime.js';
 import { runShell } from '../../shared/grader/shell.js';
+import { runModel, checksFor } from '../../shared/grader/model.js';
 import { Bash } from 'just-bash';
 import { PROBLEMS, RAW_PACK_PROBLEMS, CASE_STUDIES, PACK_TRACKS, goldenPath } from '../content/problems/index.js';
 import { ROLES, goldenHash } from '../content/problems/sql/define.js';
+import { DIFFICULTIES, zeroByDifficulty } from '../../shared/content/difficulty.js';
 
 const py = await loadPyodide();
 await py.loadPackage([...new Set(Object.values(SANDBOX_PACKAGES).flat())], { messageCallback: () => {} });
@@ -28,22 +30,25 @@ const wheels = readdirSync(config.grader.wheelsDir).filter((f) => f.endsWith('.w
 if (!wheels.length) throw new Error('No wheels in grader/wheels — run `npm run grader:prepare` first.');
 for (const f of wheels) py.FS.writeFile(`/wheels/${f}`, readFileSync(path.join(config.grader.wheelsDir, f)));
 await py.runPythonAsync(`import micropip\nawait micropip.install(${JSON.stringify(wheels.map((f) => `emfs:/wheels/${f}`))}, deps=False)`);
+for (const warm of Object.values(SANDBOX_WARMUP)) py.runPython(warm);
 py.runPython(readFileSync(path.join(REPO_DIR, 'shared', 'grader', 'harness.py'), 'utf8'));
 const run = (problem, code) => {
   const payload = buildPayload(problem, problem.tests, code);
+  if (modeOf(problem) === 'model') return runModel(payload);
   return problem.track === 'shell' ? runShell(payload, Bash) : JSON.parse(py.globals.get('run')(JSON.stringify(payload)));
 };
 
 let failures = 0;
 const { TRACKS } = await import('../content/tracks.js');
-const TABLE_TRACKS = new Set(['sql', 'pyspark', 'pandas']);
 
 // Static audit: everything a problem needs, and tags that are honest.
 function audit(problem, track) {
   const errs = [];
   const need = (cond, msg) => { if (!cond) errs.push(msg); };
   for (const f of ['id', 'title', 'summary', 'description', 'starter', 'solution', 'explanation']) need(typeof problem[f] === 'string' && problem[f].trim(), `missing ${f}`);
-  need(['Easy', 'Medium', 'Hard'].includes(problem.difficulty), 'difficulty must be Easy/Medium/Hard');
+  need(DIFFICULTIES.includes(problem.difficulty), `difficulty must be ${DIFFICULTIES.join('/')}`);
+  need(problem.difficulty !== 'Extreme' || problem.original, 'Extreme problems must be DataDrill Originals (original: true)');
+  if (problem.difficulty === 'Extreme') need((problem.tests || []).filter((t) => t.hidden).length >= 3, 'Extreme problems need at least three hidden tests');
   need(problem.topics?.length, 'needs at least one topic');
   const badTopics = (problem.topics || []).filter((t) => !track.topics.includes(t));
   need(!badTopics.length, `topics not in the ${track.id} taxonomy: ${badTopics.join(', ')}`);
@@ -59,13 +64,27 @@ function audit(problem, track) {
 
   const tests = problem.tests || [];
   const visible = tests.filter((t) => !t.hidden);
-  need(visible.length >= 1, 'needs at least one visible example');
-  need(tests.length - visible.length >= 2, 'needs at least two hidden tests');
+  if (modeOf(problem) === 'model') {
+    // Drills: an answer-key check (the right option, the flawed column, a
+    // number) would give the answer away if visible, so those must be hidden;
+    // computed checks (normal form, lossless join, serializability…) may show.
+    const format = problem.spec?.format;
+    need(checksFor(format).length, `unknown drill format "${format}"`);
+    for (const t of tests) need(checksFor(format).includes(t.check), `test "${t.name}": unknown check "${t.check}" for ${format}`);
+    if (format === 'numeric') need(visible.length === 0, 'numeric drills must keep every test hidden');
+    need(tests.length - visible.length >= 1, 'needs at least one hidden test');
+    // Computed checks (fd, design, schedule) judge the answer itself: the
+    // reference must satisfy every one, so a frozen `false` is a broken answer.
+    if (format !== 'numeric') for (const t of tests) need(t.expected === true, `test "${t.name}": the reference answer fails this check`);
+  } else {
+    need(visible.length >= 1, 'needs at least one visible example');
+    need(tests.length - visible.length >= 2, 'needs at least two hidden tests');
+  }
   need(new Set(tests.map((t) => t.name)).size === tests.length, 'test names must be unique');
   for (const t of tests) need('expected' in t, `test "${t.name}" has no expected output`);
 
-  if (TABLE_TRACKS.has(problem.track)) {
-    need(problem.schema?.length && problem.outputColumns?.length, 'table tracks need schema and outputColumns');
+  if (TABLE_MODES.has(modeOf(problem))) {
+    need(problem.schema?.length && problem.outputColumns?.length, 'table problems need schema and outputColumns');
     for (const t of tests) {
       for (const table of problem.schema || []) {
         const rows = t.tables?.[table.name];
@@ -75,20 +94,21 @@ function audit(problem, track) {
       need(Array.isArray(t.expected) && t.expected.every((r) => r.length === problem.outputColumns.length), `test "${t.name}": expected rows must have ${problem.outputColumns?.length} columns`);
     }
   }
-  if (engineOf(problem.track) === 'python') {
+  if (modeOf(problem) === 'python') {
     need(problem.entry && problem.signature?.startsWith(`${problem.entry}(`), 'python needs entry + matching signature');
     for (const t of tests) need(Array.isArray(t.args), `test "${t.name}" needs args`);
     // A function that returns nothing must not pass: some test has to expect a value.
     need(tests.some((t) => t.expected != null), 'every test expects None — add a case that returns a value');
   }
-  if (problem.track === 'pyspark' || problem.track === 'pandas') need(problem.entry && problem.signature, 'needs entry + signature');
+  if (modeOf(problem) === 'pyspark' || modeOf(problem) === 'pandas') need(problem.entry && problem.signature, 'needs entry + signature');
   if (problem.track === 'shell') for (const t of tests) need(t.files && typeof t.expected === 'string', `test "${t.name}" needs files and a text expected`);
+  if (problem.track === 'shell') need(tests.some((t) => typeof t.expected === 'string' && t.expected.trim() !== ''), 'every test expects empty output — add data that produces some');
   for (const r of problem.roles || []) need(ROLES.includes(r), `unknown role "${r}" (allowed: ${ROLES.join(', ')})`);
   if (problem.caseStudy) need(CASE_STUDIES.some((c) => c.id === problem.caseStudy.id), `unknown case study ${problem.caseStudy.id}`);
   if (problem.interview) need(problem.roles?.length, 'interview problems need roles');
   // At least one test must expect a non-empty result, or a query returning
   // nothing could pass everything.
-  if (TABLE_TRACKS.has(problem.track)) need(tests.some((t) => Array.isArray(t.expected) && t.expected.length), 'every test expects an empty result — add data that produces rows');
+  if (TABLE_MODES.has(modeOf(problem))) need(tests.some((t) => Array.isArray(t.expected) && t.expected.length), 'every test expects an empty result — add data that produces rows');
   return errs;
 }
 
@@ -144,7 +164,7 @@ for (const problem of PROBLEMS) {
     failures += 1;
     console.log('    ✗ starter code passes every test — add a stricter case');
   }
-  const t = (summary[problem.track] ||= { problems: 0, Easy: 0, Medium: 0, Hard: 0, tests: 0, companyTagged: 0 });
+  const t = (summary[problem.track] ||= { problems: 0, ...zeroByDifficulty(), tests: 0, companyTagged: 0 });
   t.problems += 1; t[problem.difficulty] += 1; t.tests += problem.tests.length; t.companyTagged += problem.companies.length ? 1 : 0;
 }
 console.log('');

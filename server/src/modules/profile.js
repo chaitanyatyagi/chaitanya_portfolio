@@ -21,6 +21,7 @@ import { query } from '../db.js';
 import { handle, notFound } from '../lib/errors.js';
 import { requireAuth } from '../middleware/auth.js';
 import { createCache } from '../lib/cache.js';
+import { zeroByDifficulty, totalOf } from '../../../shared/content/difficulty.js';
 
 export const profileRouter = express.Router();
 
@@ -55,6 +56,7 @@ const BADGES = [
   { id: 'polyglot', name: 'Polyglot', description: 'Solve problems in 3 different tracks', test: (s) => s.tracksSolved >= 3 },
   { id: 'medium-rare', name: 'Medium Rare', description: 'Solve a Medium problem', test: (s) => s.solved.Medium >= 1 },
   { id: 'hard-mode', name: 'Hard Mode', description: 'Solve a Hard problem', test: (s) => s.solved.Hard >= 1 },
+  { id: 'extreme', name: 'Off the Charts', description: 'Solve an Extreme DataDrill Original', test: (s) => s.solved.Extreme >= 1 },
   { id: 'streak-3', name: 'On a Roll', description: 'Practise 3 days in a row', test: (s) => s.maxStreak >= 3 },
   { id: 'streak-7', name: 'Week Warrior', description: 'Practise 7 days in a row', test: (s) => s.maxStreak >= 7 },
   { id: 'scholar', name: 'Scholar', description: 'Complete 5 course modules', test: (s) => s.modulesCompleted >= 5 },
@@ -116,20 +118,20 @@ profileRouter.get('/users/:username/profile', handle(async (req, res) => {
   ]);
 
   // Solved vs available, by difficulty and by track.
-  const available = { Easy: 0, Medium: 0, Hard: 0 };
+  const available = zeroByDifficulty();
   const tracks = {};
   for (const r of totals.rows) {
     available[r.difficulty] += r.n;
     (tracks[r.track_id] ||= { id: r.track_id, title: r.title, position: r.position, total: 0, solved: 0, points: 0 }).total += r.n;
   }
-  const solved = { Easy: 0, Medium: 0, Hard: 0 };
+  const solved = zeroByDifficulty();
   let firstTry = 0;
   for (const r of solvedRows.rows) {
     solved[r.difficulty] += r.n;
     firstTry += r.first_try;
     if (tracks[r.track_id]) { tracks[r.track_id].solved += r.n; tracks[r.track_id].points += Number(r.points); }
   }
-  const solvedTotal = solved.Easy + solved.Medium + solved.Hard;
+  const solvedTotal = totalOf(solved);
 
   // Calendar: last 365 days (in the viewer-chosen zone), zero-filled client-side.
   const days = calendar.rows.map((r) => ({ date: r.day, count: r.n }));
@@ -149,7 +151,7 @@ profileRouter.get('/users/:username/profile', handle(async (req, res) => {
       rank: u.points > 0 ? rank.rows[0].rank : null,
       totalUsers: rank.rows[0].users,
       solved: { ...solved, total: solvedTotal },
-      available: { ...available, total: available.Easy + available.Medium + available.Hard },
+      available: { ...available, total: totalOf(available) },
       attempting: attempting.rows[0].n,
       submissions: subStats.rows[0].submissions,
       accepted: subStats.rows[0].accepted,

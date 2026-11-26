@@ -5455,5 +5455,1166 @@
     ]
    ]
   }
+ },
+ "xs-asof-valid-quote": {
+  "hash": "3c749e6bfec5ded2",
+  "columns": [
+   "trade_id",
+   "quote_ts",
+   "mid",
+   "status"
+  ],
+  "tests": {
+   "Example": [
+    [
+     3,
+     null,
+     null,
+     "no_quote"
+    ],
+    [
+     1,
+     8,
+     100,
+     "ok"
+    ],
+    [
+     2,
+     12,
+     null,
+     "stale"
+    ]
+   ],
+   "Same-second quotes": [
+    [
+     1,
+     100,
+     10.2,
+     "ok"
+    ]
+   ],
+   "Only crossed quotes": [
+    [
+     1,
+     null,
+     null,
+     "no_quote"
+    ],
+    [
+     2,
+     52,
+     null,
+     "stale"
+    ]
+   ],
+   "Five seconds is still fresh": [
+    [
+     1,
+     10,
+     1.25,
+     "ok"
+    ],
+    [
+     2,
+     10,
+     null,
+     "stale"
+    ]
+   ]
+  }
+ },
+ "xs-bom-levels": {
+  "hash": "318bbfaf47783e6f",
+  "columns": [
+   "material",
+   "units"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "tube",
+     30
+    ],
+    [
+     "spoke",
+     640
+    ],
+    [
+     "rim",
+     20
+    ]
+   ],
+   "Diamond counts both paths": [
+    [
+     "screw",
+     31
+    ],
+    [
+     "plate",
+     3
+    ]
+   ],
+   "Raw items ordered directly": [
+    [
+     "y",
+     5
+    ],
+    [
+     "z",
+     4
+    ]
+   ],
+   "Deep chain": [
+    [
+     "ore",
+     126
+    ]
+   ]
+  }
+ },
+ "xs-connected-components": {
+  "hash": "f2a3e01ad75f0baf",
+  "columns": [
+   "node_id",
+   "component"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "Long chain needs many rounds": [
+    [
+     9,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "Duplicates and a cycle": [
+    [
+     10,
+     10
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     30,
+     10
+    ],
+    [
+     40,
+     40
+    ]
+   ],
+   "No edges": [
+    [
+     3,
+     3
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "xs-exact-median": {
+  "hash": "682de33f1ea30da9",
+  "columns": [
+   "grp",
+   "n",
+   "median"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "a",
+     3,
+     2
+    ],
+    [
+     "b",
+     4,
+     3.5
+    ]
+   ],
+   "Nulls and an all-null group": [
+    [
+     "c",
+     1,
+     5
+    ],
+    [
+     "d",
+     0,
+     null
+    ]
+   ],
+   "Duplicates": [
+    [
+     "e",
+     4,
+     2
+    ]
+   ],
+   "Single values": [
+    [
+     "f",
+     1,
+     -1.5
+    ],
+    [
+     "g",
+     2,
+     0.125
+    ]
+   ]
+  }
+ },
+ "xs-fifo-allocation": {
+  "hash": "5662438431765388",
+  "columns": [
+   "sale_id",
+   "cogs",
+   "unfilled"
+  ],
+  "tests": {
+   "Example": [
+    [
+     102,
+     40,
+     2
+    ],
+    [
+     100,
+     16,
+     0
+    ],
+    [
+     101,
+     16,
+     0
+    ]
+   ],
+   "Spans three lots": [
+    [
+     1,
+     12,
+     0
+    ]
+   ],
+   "Time order beats id order": [
+    [
+     50,
+     2,
+     0
+    ],
+    [
+     40,
+     19,
+     0
+    ]
+   ],
+   "No stock for the SKU": [
+    [
+     2,
+     5,
+     0
+    ],
+    [
+     1,
+     0,
+     3
+    ]
+   ]
+  }
+ },
+ "xs-floored-balance": {
+  "hash": "c7c94a167be8274b",
+  "columns": [
+   "account",
+   "ts",
+   "amount",
+   "applied",
+   "balance"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "a",
+     1,
+     10,
+     10,
+     10
+    ],
+    [
+     "a",
+     2,
+     -30,
+     -10,
+     0
+    ],
+    [
+     "a",
+     3,
+     5,
+     5,
+     5
+    ],
+    [
+     "a",
+     4,
+     -3,
+     -3,
+     2
+    ],
+    [
+     "a",
+     5,
+     -10,
+     -2,
+     0
+    ]
+   ],
+   "Opens with a withdrawal": [
+    [
+     "z",
+     1,
+     -5,
+     0,
+     0
+    ],
+    [
+     "z",
+     2,
+     7,
+     7,
+     7
+    ],
+    [
+     "z",
+     3,
+     -7,
+     -7,
+     0
+    ],
+    [
+     "z",
+     4,
+     -1,
+     0,
+     0
+    ]
+   ],
+   "Two accounts": [
+    [
+     "p",
+     1,
+     100,
+     100,
+     100
+    ],
+    [
+     "p",
+     2,
+     -40,
+     -40,
+     60
+    ],
+    [
+     "p",
+     3,
+     -70,
+     -60,
+     0
+    ],
+    [
+     "p",
+     4,
+     15,
+     15,
+     15
+    ],
+    [
+     "q",
+     1,
+     -1,
+     0,
+     0
+    ],
+    [
+     "q",
+     2,
+     20,
+     20,
+     20
+    ],
+    [
+     "q",
+     3,
+     -5,
+     -5,
+     15
+    ]
+   ],
+   "Never declined": [
+    [
+     "m",
+     1,
+     50,
+     50,
+     50
+    ],
+    [
+     "m",
+     2,
+     -10,
+     -10,
+     40
+    ],
+    [
+     "m",
+     3,
+     -10,
+     -10,
+     30
+    ]
+   ]
+  }
+ },
+ "xs-friend-triangles": {
+  "hash": "d7a4f6c4d4c368f1",
+  "columns": [
+   "user_id",
+   "triangles"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "Messy duplicates": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "Complete graph on four": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "Square only": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ]
+  }
+ },
+ "xs-golden-records": {
+  "hash": "3afdb141dfeb4df0",
+  "columns": [
+   "cluster_id",
+   "records",
+   "name",
+   "email",
+   "phone"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     3,
+     "Ann B",
+     "ann@x.io",
+     "555-1"
+    ],
+    [
+     4,
+     1,
+     "Bob",
+     "bob@y.io",
+     "555-9"
+    ],
+    [
+     5,
+     1,
+     "Rob",
+     "rob@z.io",
+     null
+    ]
+   ],
+   "Transitive chain": [
+    [
+     10,
+     5,
+     "c",
+     "e2",
+     "p2"
+    ]
+   ],
+   "All nulls stay apart": [
+    [
+     1,
+     1,
+     "x",
+     null,
+     null
+    ],
+    [
+     2,
+     1,
+     "y",
+     null,
+     null
+    ]
+   ],
+   "Tie on update time": [
+    [
+     1,
+     2,
+     "second",
+     "m@m",
+     null
+    ]
+   ]
+  }
+ },
+ "xs-grace-streak": {
+  "hash": "6b243d472f2a3ae8",
+  "columns": [
+   "user_id",
+   "start_day",
+   "length"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "2024-01-01",
+     4
+    ],
+    [
+     2,
+     "2024-03-10",
+     1
+    ]
+   ],
+   "Two missed days break it": [
+    [
+     7,
+     "2024-05-04",
+     4
+    ]
+   ],
+   "Earliest on ties": [
+    [
+     3,
+     "2024-01-01",
+     3
+    ]
+   ],
+   "Leap-year boundary": [
+    [
+     4,
+     "2024-02-27",
+     6
+    ]
+   ]
+  }
+ },
+ "xs-histogram-grid": {
+  "hash": "cdd5cf889dc31ffe",
+  "columns": [
+   "sensor",
+   "bucket",
+   "readings"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "t1",
+     1,
+     2
+    ],
+    [
+     "t1",
+     5,
+     2
+    ],
+    [
+     "t2",
+     1,
+     2
+    ],
+    [
+     "t1",
+     2,
+     0
+    ],
+    [
+     "t1",
+     3,
+     0
+    ],
+    [
+     "t1",
+     4,
+     0
+    ],
+    [
+     "t2",
+     2,
+     0
+    ],
+    [
+     "t2",
+     3,
+     0
+    ],
+    [
+     "t2",
+     4,
+     0
+    ],
+    [
+     "t2",
+     5,
+     0
+    ]
+   ],
+   "Bucket edges": [
+    [
+     "e",
+     1,
+     1
+    ],
+    [
+     "e",
+     2,
+     1
+    ],
+    [
+     "e",
+     3,
+     1
+    ],
+    [
+     "e",
+     4,
+     1
+    ],
+    [
+     "e",
+     5,
+     2
+    ]
+   ],
+   "Negative range": [
+    [
+     "n",
+     1,
+     2
+    ],
+    [
+     "n",
+     5,
+     1
+    ],
+    [
+     "n",
+     2,
+     0
+    ],
+    [
+     "n",
+     3,
+     0
+    ],
+    [
+     "n",
+     4,
+     0
+    ]
+   ],
+   "Single reading": [
+    [
+     "one",
+     1,
+     1
+    ],
+    [
+     "one",
+     2,
+     0
+    ],
+    [
+     "one",
+     3,
+     0
+    ],
+    [
+     "one",
+     4,
+     0
+    ],
+    [
+     "one",
+     5,
+     0
+    ]
+   ]
+  }
+ },
+ "xs-leaderboard-movement": {
+  "hash": "d3796e34e38391cd",
+  "columns": [
+   "player",
+   "rank",
+   "movement"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "ann",
+     1,
+     "+1"
+    ],
+    [
+     "bob",
+     2,
+     "-1"
+    ],
+    [
+     "cy",
+     3,
+     "="
+    ],
+    [
+     "dee",
+     2,
+     "new"
+    ]
+   ],
+   "Skipped week": [
+    [
+     "x",
+     1,
+     "+1"
+    ],
+    [
+     "y",
+     2,
+     "-1"
+    ]
+   ],
+   "Only one week": [
+    [
+     "solo",
+     1,
+     "new"
+    ],
+    [
+     "duo",
+     1,
+     "new"
+    ]
+   ],
+   "Points summed within a week": [
+    [
+     "a",
+     1,
+     "+1"
+    ],
+    [
+     "b",
+     2,
+     "-1"
+    ]
+   ]
+  }
+ },
+ "xs-pareto-cutoff": {
+  "hash": "61338a0ee8f6a092",
+  "columns": [
+   "region",
+   "customers",
+   "top_k",
+   "pct_customers"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "US",
+     2,
+     2,
+     100
+    ],
+    [
+     "EU",
+     4,
+     2,
+     50
+    ]
+   ],
+   "Exactly 80 percent": [
+    [
+     "X",
+     4,
+     2,
+     50
+    ]
+   ],
+   "Refunds remove customers": [
+    [
+     "R",
+     2,
+     2,
+     100
+    ]
+   ],
+   "Single customer": [
+    [
+     "S",
+     1,
+     1,
+     100
+    ]
+   ]
+  }
+ },
+ "xs-peak-concurrency": {
+  "hash": "2485832d382e8403",
+  "columns": [
+   "user_id",
+   "max_concurrent",
+   "first_at"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     3,
+     12
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "Back-to-back never overlap": [
+    [
+     3,
+     1,
+     0
+    ]
+   ],
+   "Peak reached twice": [
+    [
+     4,
+     2,
+     1
+    ]
+   ],
+   "Nested": [
+    [
+     5,
+     4,
+     30
+    ]
+   ]
+  }
+ },
+ "xs-scd2-batch-merge": {
+  "hash": "d978e294c9877b9d",
+  "columns": [
+   "customer_id",
+   "tier",
+   "valid_from",
+   "valid_to",
+   "is_current"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "basic",
+     "2023-01-01",
+     "2024-01-01",
+     false
+    ],
+    [
+     3,
+     "basic",
+     "2024-06-04",
+     null,
+     true
+    ],
+    [
+     1,
+     "plus",
+     "2024-01-01",
+     "2024-06-01",
+     false
+    ],
+    [
+     1,
+     "gold",
+     "2024-06-01",
+     "2024-06-05",
+     false
+    ],
+    [
+     1,
+     "basic",
+     "2024-06-05",
+     null,
+     true
+    ],
+    [
+     2,
+     "gold",
+     "2024-02-01",
+     null,
+     true
+    ]
+   ],
+   "Empty batch": [
+    [
+     5,
+     "x",
+     "2024-01-01",
+     null,
+     true
+    ]
+   ],
+   "Change back and forth": [
+    [
+     7,
+     "a",
+     "2024-01-01",
+     "2024-03-01",
+     false
+    ],
+    [
+     7,
+     "b",
+     "2024-03-01",
+     "2024-03-02",
+     false
+    ],
+    [
+     7,
+     "a",
+     "2024-03-02",
+     "2024-03-03",
+     false
+    ],
+    [
+     7,
+     "b",
+     "2024-03-03",
+     null,
+     true
+    ]
+   ],
+   "New key with a no-op repeat": [
+    [
+     9,
+     "p",
+     "2024-05-01",
+     "2024-05-03",
+     false
+    ],
+    [
+     9,
+     "q",
+     "2024-05-03",
+     null,
+     true
+    ]
+   ]
+  }
+ },
+ "xs-windowed-funnel": {
+  "hash": "885627821a224fab",
+  "columns": [
+   "step",
+   "users"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "view",
+     3
+    ],
+    [
+     "cart",
+     1
+    ],
+    [
+     "buy",
+     1
+    ]
+   ],
+   "Second attempt succeeds": [
+    [
+     "view",
+     1
+    ],
+    [
+     "cart",
+     1
+    ],
+    [
+     "buy",
+     1
+    ]
+   ],
+   "Deadline is anchored at the view": [
+    [
+     "view",
+     2
+    ],
+    [
+     "cart",
+     2
+    ],
+    [
+     "buy",
+     1
+    ]
+   ],
+   "No views at all": [
+    [
+     "view",
+     0
+    ],
+    [
+     "cart",
+     0
+    ],
+    [
+     "buy",
+     0
+    ]
+   ]
+  }
  }
 }

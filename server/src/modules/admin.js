@@ -18,6 +18,7 @@ import { query, tx } from '../db.js';
 import { handle, notFound, badRequest } from '../lib/errors.js';
 import { requireRole } from '../middleware/auth.js';
 import { upsertProblem, upsertCourse, upsertModule, notifyContentChanged } from '../content/store.js';
+import { DIFFICULTIES } from '../../../shared/content/difficulty.js';
 
 export const adminRouter = express.Router();
 adminRouter.use(requireRole('admin'));
@@ -55,9 +56,9 @@ adminRouter.patch('/users/:id', handle(async (req, res) => {
 
 const tableSchema = z.array(z.object({ name: z.string(), columns: z.array(z.tuple([z.string(), z.string(), z.string().optional()])) }));
 const problemSchema = z.object({
-  track: z.enum(['sql', 'python', 'dsa', 'pyspark']),
+  track: z.enum(['sql', 'python', 'dsa', 'pyspark', 'datasci', 'mlai']),
   title: z.string().min(1),
-  difficulty: z.enum(['Easy', 'Medium', 'Hard']),
+  difficulty: z.enum(DIFFICULTIES),
   topics: z.array(z.string()),
   summary: z.string(),
   description: z.string(),

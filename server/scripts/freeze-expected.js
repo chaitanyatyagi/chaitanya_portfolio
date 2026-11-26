@@ -6,16 +6,21 @@
 // Runs each reference solution on each test in the same Pyodide harness the
 // grader uses and stores the result in content/problems/<track>/golden.json:
 //   sql, pyspark  { hash, columns, tests: { name: rows } }
-//   python, dsa  { hash, tests: { name: value } }      (value as the grader normalises it)
+//   python, dsa  { hash, tests: { name: value } }
+//   shell   { hash, tests: { name: stdout } }       (normalised: no trailing spaces / blank lines)
+//   data-modeling { hash, tests: { name: check value } } (drills: shared/grader/model.js)
 // A solution that errors stops that problem's freeze.
 // ---------------------------------------------------------------------------
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { loadPyodide } from 'pyodide';
 import { config, REPO_DIR } from '../src/config.js';
-import { SANDBOX_PACKAGES } from '../grader/packages.js';
+import { SANDBOX_PACKAGES, SANDBOX_WARMUP, wheelsFor } from '../grader/packages.js';
 import { buildPayload } from '../../shared/grader/payload.js';
-import { engineOf } from '../../shared/grader/runtime.js';
+import { runShell, normalizeOutput } from '../../shared/grader/shell.js';
+import { runModel } from '../../shared/grader/model.js';
+import { Bash } from 'just-bash';
+import { engineOf, modeOf, TABLE_MODES } from '../../shared/grader/runtime.js';
 import { RAW_PACK_PROBLEMS, PACK_TRACKS, goldenPath } from '../content/problems/index.js';
 import { goldenHash } from '../content/problems/sql/define.js';
 
@@ -26,25 +31,31 @@ const golden = Object.fromEntries(PACK_TRACKS.map((t) => [t, JSON.parse(readFile
 
 const todo = RAW_PACK_PROBLEMS.filter((p) => (only ? only.has(p.id) : golden[p.track][p.id]?.hash !== goldenHash(p)));
 const py = await loadPyodide();
-const tracks = new Set(todo.map((p) => p.track));
-const packages = [...new Set([...tracks].flatMap((t) => SANDBOX_PACKAGES[engineOf(t)] || []))];
+const engines = new Set(todo.map((p) => engineOf(p.track)));
+const packages = [...new Set([...engines].flatMap((e) => SANDBOX_PACKAGES[e] || []))];
 if (packages.length) await py.loadPackage(packages, { messageCallback: () => {} });
-if (tracks.has('pyspark')) {
-  // Same sqlframe wheels the grader's PySpark sandboxes install (npm run grader:prepare).
+// Same wheels the grader's sandboxes install (npm run grader:prepare): sqlframe for PySpark, seaborn for data science.
+const allWheels = readdirSync(config.grader.wheelsDir).filter((f) => f.endsWith('.whl'));
+const wheels = [...engines].flatMap((e) => wheelsFor(allWheels, e));
+if (wheels.length) {
   py.FS.mkdirTree('/wheels');
-  const wheels = readdirSync(config.grader.wheelsDir).filter((f) => f.endsWith('.whl'));
   for (const f of wheels) py.FS.writeFile(`/wheels/${f}`, readFileSync(path.join(config.grader.wheelsDir, f)));
   await py.runPythonAsync(`import micropip\nawait micropip.install(${JSON.stringify(wheels.map((f) => `emfs:/wheels/${f}`))}, deps=False)`);
 }
+for (const e of engines) if (SANDBOX_WARMUP[e]) py.runPython(SANDBOX_WARMUP[e]);
 py.runPython(readFileSync(path.join(REPO_DIR, 'shared', 'grader', 'harness.py'), 'utf8'));
 
 let frozen = 0;
 let failed = 0;
 for (const p of todo) {
-  const table = p.track === 'sql' || p.track === 'pyspark';
+  const table = TABLE_MODES.has(modeOf(p));
   const tests = p.tests.map((t) => ({ ...t, expected: table ? [] : null }));
   const payload = buildPayload(table ? { ...p, outputColumns: [] } : p, tests, p.solution);
-  const results = JSON.parse(py.globals.get('run')(JSON.stringify(payload)));
+  // Shell scripts run in just-bash (shared/grader/shell.js), everything else in the Pyodide harness.
+  const results = modeOf(p) === 'model' ? runModel(payload)
+    : p.track === 'shell'
+      ? (await runShell(payload, Bash)).map((r) => ({ ...r, actual: normalizeOutput(r.actual ?? '') }))
+      : JSON.parse(py.globals.get('run')(JSON.stringify(payload)));
   const broken = results.filter((r) => r.status === 'error');
   if (broken.length) {
     failed += 1;

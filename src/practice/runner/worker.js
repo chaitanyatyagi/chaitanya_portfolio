@@ -28,8 +28,9 @@ function getPyodide() {
 let bashPromise = null;
 const getBash = () => (bashPromise ||= Promise.all([import('just-bash'), import('../../../shared/grader/shell.js')]));
 
-const LOADING = { sql: 'Loading DuckDB…', pyspark: 'Loading DuckDB engine…', pandas: 'Loading pandas…' };
-const WARMING = { pyspark: 'Starting Spark session…', pandas: 'Importing pandas…' };
+const LOADING = { sql: 'Loading DuckDB…', pyspark: 'Loading DuckDB engine…', datasci: 'Loading pandas, NumPy, scikit-learn, matplotlib…' };
+const INSTALLING = { pyspark: 'Installing the PySpark API (sqlframe)…', datasci: 'Installing seaborn…' };
+const WARMING = { pyspark: 'Starting Spark session…', datasci: 'Importing pandas and NumPy…' };
 
 function prepare(track) {
   if (!prepared.has(track)) {
@@ -46,7 +47,7 @@ function prepare(track) {
         await py.loadPackage(rt.packages, { messageCallback: () => {} });
       }
       if (rt.pip.length) {
-        status('Installing the PySpark API (sqlframe)…');
+        status(INSTALLING[track] || 'Installing packages…');
         await py.pyimport('micropip').install(rt.pip);
       }
       if (rt.warmup) {
@@ -65,7 +66,8 @@ self.onmessage = async ({ data }) => {
       await prepare(data.track);
       self.postMessage({ id, ok: true });
     } else if (type === 'run') {
-      await prepare(data.payload.track);
+      // The engine decides what to load; the payload's track is the harness mode.
+      await prepare(data.payload.engine || data.payload.track);
       let results;
       if (data.payload.track === 'shell') {
         const [{ Bash }, { runShell }] = await getBash();

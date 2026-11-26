@@ -1,0 +1,578 @@
+{
+ "sh-alnum-distinct": {
+  "hash": "62c660d8b49980f5",
+  "tests": {
+   "Example": "A12\nzz9\nQ",
+   "Underscore is not alphanumeric": "ab\nAB",
+   "Nothing valid": ""
+  }
+ },
+ "sh-archive-old-logs": {
+  "hash": "1c6f38ea89f6a310",
+  "tests": {
+   "Example": "app-2024-03-08.log\napp-2024-03-14.log\n--\napp-2024-03-01.log.gz\napp-2024-03-07.log.gz",
+   "Nothing old": "app-2024-01-09.log\n--",
+   "Across a month": "--\napp-2024-02-22.log.gz\napp-2024-02-23.log.gz"
+  }
+ },
+ "sh-assoc-array-counts": {
+  "hash": "cb882300d28b779d",
+  "tests": {
+   "Example": "ann 3\nbob 2\ncy 1",
+   "Blank lines": "x 2",
+   "All tied": "a 1\nb 1\nc 1"
+  }
+ },
+ "sh-awk-company-cost": {
+  "hash": "24187f57c9ae2667",
+  "tests": {
+   "Example": "27.50",
+   "No rows for Acme": "0.00",
+   "Acme in another column": "1.00"
+  }
+ },
+ "sh-awk-group-stats": {
+  "hash": "f22230ba3b78d572",
+  "tests": {
+   "Example": "books n=2 sum=19.50 min=7.50 max=12.00\ntoys n=2 sum=42.25 min=10.00 max=32.25",
+   "Negative refunds": "x n=2 sum=-6.00 min=-5.00 max=-1.00",
+   "Single row": "solo n=1 sum=3.00 min=3.00 max=3.00"
+  }
+ },
+ "sh-between-markers": {
+  "hash": "1aefb219a5c2a1d8",
+  "tests": {
+   "Example": "1:a\n1:b\n2:c",
+   "Unterminated": "1:x\n1:y",
+   "Marker text inside lines": "1:the END is near"
+  }
+ },
+ "sh-case-and-squeeze": {
+  "hash": "50e225bb9f717ffe",
+  "tests": {
+   "Example": "AB-12X\nSKU99\nQ-W",
+   "Only junk": "\nOK",
+   "Already normal": "A-1"
+  }
+ },
+ "sh-column-align": {
+  "hash": "d0866c59f9abdb7b",
+  "tests": {
+   "Example": "sku  name        qty\nA1   Widget      10\nB22  Gadget Pro  3",
+   "Single column": "x\nyy",
+   "Wide values": "k                v\na-very-long-key  1"
+  }
+ },
+ "sh-comm-set-ops": {
+  "hash": "77b1a206c227b93f",
+  "tests": {
+   "Example": "removed:\na\nadded:\nd\nkept:\nb\nc",
+   "Identical": "removed:\nadded:\nkept:\nx\ny",
+   "Disjoint": "removed:\n1\nadded:\n2\nkept:"
+  }
+ },
+ "sh-config-values": {
+  "hash": "71360a009f93d870",
+  "tests": {
+   "Example": "host=db.internal\nport=9090\nurl=postgres://u:p@h/db?x=1",
+   "Indented comments and blanks": "a=1\nb=2",
+   "Empty value": "flag=\nz=last"
+  }
+ },
+ "sh-count-error-lines": {
+  "hash": "c59413ae5eec9dcb",
+  "tests": {
+   "Example": "2",
+   "ERROR in the message only": "1",
+   "None": "0"
+  }
+ },
+ "sh-crlf-cleanup": {
+  "hash": "0a5c00fc7b4c601a",
+  "tests": {
+   "Example": "id, name\n1, Ann\n2,Bob\nlines=3",
+   "Tabs and blanks only": "x\nlines=1",
+   "Already clean": "a b\nc\nlines=2"
+  }
+ },
+ "sh-cut-columns": {
+  "hash": "2452013dc609568a",
+  "tests": {
+   "Example": "1|IN\n22|US\n333|\n--\n1|An\n22|B\n333|",
+   "Missing trailing fields": "7\n--\n7|Ze",
+   "Long ids": "123456|DE\n--\n1234"
+  }
+ },
+ "sh-dedupe-keep-order": {
+  "hash": "3920f7ecc8e031ab",
+  "tests": {
+   "Example": "Ann@X.io\nbob@y.io\ncy@z.io",
+   "All unique": "a\nb",
+   "All the same": "Q"
+  }
+ },
+ "sh-duplicates-report": {
+  "hash": "1a4e6a2578cc06e1",
+  "tests": {
+   "Example": "A1 x3\nB2 x2",
+   "None": "no duplicates",
+   "Tie on count": "a1 x2\nz9 x2"
+  }
+ },
+ "sh-epoch-durations": {
+  "hash": "05930025dab17c1a",
+  "tests": {
+   "Example": "ingest 00:45:30\nrebuild 01:30:05 SLOW",
+   "Exactly an hour": "j 01:00:00",
+   "More than a day": "long 48:00:01 SLOW"
+  }
+ },
+ "sh-file-permissions": {
+  "hash": "5b0348a54fb3b0b1",
+  "tests": {
+   "Example": "run.sh file 750\ndata dir 755\nlatest link 777",
+   "No permissions": "locked file 000",
+   "Write only": "odd file 222"
+  }
+ },
+ "sh-fixed-width-report": {
+  "hash": "71ca6e4e0db235f3",
+  "tests": {
+   "Example": "Name        Hours\n-----------------\nann           7.5\nbob           8.0\nchristina    12.2\n-----------------\nTotal        27.7",
+   "Single row": "Name        Hours\n-----------------\nx             0.0\n-----------------\nTotal         0.0",
+   "Large numbers": "Name        Hours\n-----------------\na          1000.0\nb           234.6\n-----------------\nTotal      1234.6"
+  }
+ },
+ "sh-folder-sizes": {
+  "hash": "0e09d5954fedf296",
+  "tests": {
+   "Example": "500 alpha\n450 beta\n10 gamma",
+   "Tie by name": "2 a\n2 b",
+   "Deep nesting": "42 one"
+  }
+ },
+ "sh-functions-validate": {
+  "hash": "a043047728a03eb7",
+  "tests": {
+   "Example": "ok ann\nbad bob: email,age,country\nok cy\nvalid=2 invalid=1\nexit=1",
+   "All valid": "ok z\nvalid=1 invalid=0\nexit=0",
+   "Everything wrong": "bad q: email,age,country\nvalid=0 invalid=1\nexit=1"
+  }
+ },
+ "sh-getopts-cli": {
+  "hash": "cef30f458335975b",
+  "tests": {
+   "Example": "limit=3 sort=desc\n30\n12\n7",
+   "Defaults": "1\n2\n4",
+   "Unknown option": "error: unknown option --fast",
+   "Bad limit": "error: bad limit ten"
+  }
+ },
+ "sh-grep-context": {
+  "hash": "559b7fb2a2b6b890",
+  "tests": {
+   "Example": "step compile\ncompile FAILED\n--\nstep lint\nlint FAILED",
+   "Adjacent failures merge": "setup\na FAILED\nb FAILED",
+   "Failure on the first line": "FAILED early"
+  }
+ },
+ "sh-group-concat": {
+  "hash": "ea2d751a1132a68d",
+  "tests": {
+   "Example": "ann: ink,pad\nbob: cap,pen",
+   "Single customer": "z: a",
+   "Products repeat across customers": "a: x\nb: x,y"
+  }
+ },
+ "sh-heredoc-template": {
+  "hash": "8accf8823de3d755",
+  "tests": {
+   "Example": "== dev.ini\n[db]\nhost=localhost\nport=6543\nurl=postgres://localhost:6543/app\n== prod.ini\n[db]\nhost=db1\nport=5432\nurl=postgres://db1:5432/app",
+   "Single env": "== qa.ini\n[db]\nhost=q.internal\nport=1\nurl=postgres://q.internal:1/app",
+   "Blank lines skipped": "== a.ini\n[db]\nhost=h\nport=2\nurl=postgres://h:2/app"
+  }
+ },
+ "sh-ip-extract": {
+  "hash": "5919dd3cd06653ef",
+  "tests": {
+   "Example": "10.0.0.1 2\n10.0.0.2 1\n192.168.1.10 1",
+   "Version numbers look like IPs": "1.2.3.4 2\n255.255.255.255 1",
+   "No IPs": ""
+  }
+ },
+ "sh-join-command": {
+  "hash": "0e0c2e18e59b0b89",
+  "tests": {
+   "Example": "a 1 x\nc 3 z\n--\na 1 x\nb 2 NULL\nc 3 z",
+   "No overlap": "--\np 1 NULL",
+   "All match": "k1 v1 w1\nk2 v2 w2\n--\nk1 v1 w1\nk2 v2 w2"
+  }
+ },
+ "sh-jq-filter-select": {
+  "hash": "67698e63c2b73861",
+  "tests": {
+   "Example": "p1 250",
+   "Boundary amount": "b 100.5",
+   "Missing fields": "y 101"
+  }
+ },
+ "sh-jq-group-totals": {
+  "hash": "b0f5283fe150b530",
+  "tests": {
+   "Example": "IN 30\nDE 25\nUS 25",
+   "Single country": "X 3",
+   "Decimals": "A 0.5\nB 0.25"
+  }
+ },
+ "sh-jq-to-csv": {
+  "hash": "cfff1737811ddc5f",
+  "tests": {
+   "Example": "order_id,customer,sku,qty\n1,Ann,A,2\n1,Ann,B,1\n2,unknown,C,5",
+   "No items": "order_id,customer,sku,qty\n4,\"Q, Jr\",D,1",
+   "Missing items key": "order_id,customer,sku,qty"
+  }
+ },
+ "sh-last-n-lines-range": {
+  "hash": "a78269ebab737a23",
+  "tests": {
+   "Example": "l3\nl4\nl5\n--\nl6\nl7",
+   "Short file": "--\nonly\ntwo",
+   "Exactly five": "c\nd\ne\n--\nd\ne"
+  }
+ },
+ "sh-latest-per-key": {
+  "hash": "fa9599628aa33fac",
+  "tests": {
+   "Example": "1,2024-02-01T00:00:00,b@x\n2,2024-03-01T00:00:00,c@x",
+   "Tie keeps the later line": "5,2024-05-05T05:05:05,second",
+   "Numeric id order": "9,2024-01-01T00:00:00,n\n10,2024-01-01T00:00:00,t"
+  }
+ },
+ "sh-longest-lines": {
+  "hash": "ba4461347cf8c435",
+  "tests": {
+   "Example": "12\na longer one\nsame length!",
+   "Single line": "4\nonly",
+   "All empty": "0"
+  }
+ },
+ "sh-masking-sed": {
+  "hash": "14e355f453366245",
+  "tests": {
+   "Example": "user a***@corp.io paid with **** **** **** 1234\nrefund to **** **** **** 0004 for b***@x.org",
+   "Plain 16 digits": "card=**** **** **** 0002 ok",
+   "Shorter numbers untouched": "order 12345678 and phone 555-1234"
+  }
+ },
+ "sh-move-by-extension": {
+  "hash": "b83f0826f06252c5",
+  "tests": {
+   "Example": "./csv/a.csv\n./csv/b.CSV\n./gz/x.tar.gz\n./jpg/photo.JPG\n./other/README",
+   "Single file": "./txt/only.txt",
+   "No extensions": "./other/LICENSE\n./other/Makefile"
+  }
+ },
+ "sh-multi-key-sort": {
+  "hash": "c10d5b533050fda2",
+  "tests": {
+   "Example": "name,dept,salary\ncy,eng,150\nann,eng,120\ndee,eng,120\nbob,ops,90",
+   "Numeric, not lexical": "name,dept,salary\nc,x,100\nb,x,10\na,x,9",
+   "Header only": "name,dept,salary"
+  }
+ },
+ "sh-number-nonblank": {
+  "hash": "e5e9cef3d5113817",
+  "tests": {
+   "Example": "  1: alpha\n\n  2: beta\n\n  3: gamma",
+   "More than nine lines": "  1: row1\n  2: row2\n  3: row3\n  4: row4\n  5: row5\n  6: row6\n  7: row7\n  8: row8\n  9: row9\n 10: row10\n 11: row11",
+   "Only blanks": ""
+  }
+ },
+ "sh-param-expansion": {
+  "hash": "3fe6dd9e68bbbd39",
+  "tests": {
+   "Example": "lake|raw/2024|events.json.gz|events.json|GZ|33\nlake||readme.md|readme|MD|19",
+   "No extension": "b|x|Makefile|Makefile||17",
+   "Dots in directories": "b|v1.2|data.v3.csv|data.v3|CSV|23"
+  }
+ },
+ "sh-paste-columns": {
+  "hash": "801d9b3233bf3b28",
+  "tests": {
+   "Example": "ann,90\nbob,75\ncy,88\nann;bob;cy",
+   "Uneven lengths": "a,1\nb,\na;b",
+   "Single name": "solo,1\nsolo"
+  }
+ },
+ "sh-percentile-sorted": {
+  "hash": "8a2c7ff4f9a74a3f",
+  "tests": {
+   "Example": "p50=105 p90=300 p99=2000 max=2000",
+   "Single request": "p50=42 p90=42 p99=42 max=42",
+   "Hundred values": "p50=50 p90=90 p99=99 max=100"
+  }
+ },
+ "sh-pipe-failure": {
+  "hash": "405cdb04e4460533",
+  "tests": {
+   "Example": "default=0\npipefail=1\nok=2",
+   "Single line": "default=0\npipefail=1\nok=1",
+   "No ok lines": "default=0\npipefail=1\nok=0"
+  }
+ },
+ "sh-pivot-month": {
+  "hash": "a49d2de5f01e6d4b",
+  "tests": {
+   "Example": "region,2024-01,2024-02\nEU,11,5\nUS,7,0",
+   "Gap month": "region,2024-01,2024-03\nA,1,0\nB,0,2",
+   "Single cell": "region,2023-12\nX,9"
+  }
+ },
+ "sh-quoted-csv": {
+  "hash": "eae5fde3cf00fa32",
+  "tests": {
+   "Example": "total=14.75 rows=3",
+   "Quoted numbers": "total=5.00 rows=2",
+   "Header only": "total=0.00 rows=0"
+  }
+ },
+ "sh-rename-preview": {
+  "hash": "81e31feaf334dd73",
+  "tests": {
+   "Example": "a.JPG -> a.jpeg\nb.JPG -> b.jpeg\na.jpeg\nb.jpeg\nc.jpg\nnotes.txt",
+   "Names with spaces": "my photo.JPG -> my photo.jpeg\nmy photo.jpeg\nx.JPEG",
+   "Nothing to rename": "readme.md"
+  }
+ },
+ "sh-retry-loop": {
+  "hash": "a011fea674f5b90c",
+  "tests": {
+   "Example": "attempt 1 wait=0 -> fail\nattempt 2 wait=1 -> fail\nattempt 3 wait=2 -> ok\nstatus=success total_wait=3",
+   "Never succeeds": "attempt 1 wait=0 -> fail\nattempt 2 wait=1 -> fail\nattempt 3 wait=2 -> fail\nattempt 4 wait=4 -> fail\nattempt 5 wait=8 -> fail\nstatus=gave_up total_wait=15",
+   "First try": "attempt 1 wait=0 -> ok\nstatus=success total_wait=0"
+  }
+ },
+ "sh-reverse-words": {
+  "hash": "1bcb6a628dd8873c",
+  "tests": {
+   "Example": "fun is drill data\none",
+   "Extra spaces and blank lines": "c b a\n\ny x",
+   "Punctuation stays attached": "world! hello,"
+  }
+ },
+ "sh-running-total": {
+  "hash": "675f57d89e0a56f9",
+  "tests": {
+   "Example": "2024-01-01 10 10 10.0%\n2024-01-02 30 40 40.0%\n2024-01-03 60 100 100.0%",
+   "Single day": "d 5 5 100.0%",
+   "Uneven": "a 1 1 33.3%\nb 1 2 66.7%\nc 1 3 100.0%"
+  }
+ },
+ "sh-sed-date-reformat": {
+  "hash": "0f010edba0381c66",
+  "tests": {
+   "Example": "paid 2024-03-05 and 2023-12-31\niso 2024-01-01 stays",
+   "Not quite dates": "1/2/2024 and 123/45/67890\nok 2025-02-01",
+   "Nothing to change": "no dates"
+  }
+ },
+ "sh-sed-insert-header": {
+  "hash": "bbbcaf64cea09452",
+  "tests": {
+   "Example": "row,id,amount\n1,a1,10\n2,b2,20",
+   "Only trailer": "row,id,amount",
+   "Many rows": "row,id,amount\n1,x,1\n2,y,2\n3,z,3\n4,w,4"
+  }
+ },
+ "sh-status-histogram": {
+  "hash": "9c2d3eff38eea7f6",
+  "tests": {
+   "Example": "2xx 2\n3xx 1\n4xx 1\n5xx 1",
+   "Garbage status": "5xx 1",
+   "Single class": "2xx 2"
+  }
+ },
+ "sh-top-words": {
+  "hash": "559b6d580279bd94",
+  "tests": {
+   "Example": "3 the\n2 a\n2 cat",
+   "Ties alphabetical": "2 a\n2 b\n2 c",
+   "Fewer than three words": "2 hello"
+  }
+ },
+ "sh-total-size-by-ext": {
+  "hash": "f13db6ee2dbc56dd",
+  "tests": {
+   "Example": "2 files, 150 bytes",
+   "No PDFs": "0 files, 0 bytes",
+   "Spaces in names": "1 files, 3 bytes"
+  }
+ },
+ "sh-transpose-matrix": {
+  "hash": "7bc7a4d1d44c450c",
+  "tests": {
+   "Example": "name ann bob\nage 30 25",
+   "Single row": "a\nb\nc",
+   "Single column": "x y z"
+  }
+ },
+ "sh-two-file-lookup": {
+  "hash": "7827de4729004e9b",
+  "tests": {
+   "Example": "o1,2,US,10\no2,3,??,5\no3,1,IN,7",
+   "Duplicate lookup rows — last wins": "x,1,FR,1",
+   "No matches": "a,1,??,2\nb,2,??,3"
+  }
+ },
+ "sh-version-sort": {
+  "hash": "dd0df313bf74f445",
+  "tests": {
+   "Example": "v0.9\nv1.2.11\nv1.9.3\nv1.10.0\nlatest=v1.10.0",
+   "Double digits everywhere": "v9.99.99\nv10.0.0\nv10.0.2\nv10.0.10\nlatest=v10.0.10",
+   "Single tag": "v3\nlatest=v3"
+  }
+ },
+ "sh-word-occurrences": {
+  "hash": "75e27a0ad276ccfb",
+  "tests": {
+   "Example": "2\nthe sky is a sky\nclouds and cloudy days\nCloud with a capital",
+   "Punctuation boundaries": "3\nsky, sky. (sky)\nxcloud cloudx",
+   "No match": "0\nsun only"
+  }
+ },
+ "xh-bigint-arith": {
+  "hash": "1cad3932bb641ed1",
+  "tests": {
+   "Example": "a+b=1111111110111111111011111111100 a-b=-864197532086419753208641975320\na+b=1001 a-b=999",
+   "Leading zeros and zero": "a+b=0 a-b=0\na+b=10 a-b=0",
+   "Carry across many digits": "a+b=100000000000000000000000 a-b=99999999999999999999998\na+b=100000000000000000000001 a-b=-99999999999999999999999",
+   "Equal lengths": "a+b=10000000000000000000000000000 a-b=2"
+  }
+ },
+ "xh-cron-next-run": {
+  "hash": "738e4847f79b9988",
+  "tests": {
+   "Example": "quarter 10:15\nhourly_business 11:00\nnightly 02:30 +1d\ntwice 10:10",
+   "Just after midnight wrap": "every_minute 00:00 +1d\nmidnight 00:00 +1d\nsame_minute 23:59 +1d",
+   "Stepped ranges": "stepped 00:10\nfrom_seven 03:07",
+   "Never": "bad_minute never\nbad_hour never"
+  }
+ },
+ "xh-fifo-stock-awk": {
+  "hash": "fd7a03459d820b48",
+  "tests": {
+   "Example": "sell 1 cost=16.00 unfilled=0\nsell 2 cost=16.00 unfilled=0\nsell 3 cost=4.50 unfilled=0\nremaining=3 value=4.50",
+   "Sell before any stock": "sell 1 cost=0.00 unfilled=3\nsell 2 cost=10.00 unfilled=3\nremaining=0 value=0.00",
+   "Exact lot boundaries": "sell 1 cost=3.00 unfilled=0\nsell 2 cost=3.00 unfilled=0\nremaining=0 value=0.00",
+   "Nothing sold": "remaining=3 value=0.30"
+  }
+ },
+ "xh-heartbeat-downtime": {
+  "hash": "47b3318de3604b8d",
+  "tests": {
+   "Example": "web1 down 180 400 220\ndb1 availability 100.00%\nweb1 availability 52.17%",
+   "Duplicates and disorder": "a down 240 300 60\na down 420 600 180\na availability 60.00%",
+   "Single beat": "solo availability 100.00%",
+   "Exactly 120 s is fine": "h down 240 241 1\nh availability 99.59%"
+  }
+ },
+ "xh-ini-to-json": {
+  "hash": "b891dadbee9d1a16",
+  "tests": {
+   "Example": "{\"api\":{\"name\":\"my \\\"app\\\"\",\"token\":\"007\"},\"db\":{\"host\":\"db.internal\",\"port\":5432,\"ratio\":0.75},\"global\":{\"debug\":true}}",
+   "Duplicate keys and sections": "{\"a\":{\"x\":2},\"b\":{\"y\":\"no\"}}",
+   "Only comments": "{}",
+   "Equals inside value": "{\"conn\":{\"off\":false,\"url\":\"a=b=c\"}}"
+  }
+ },
+ "xh-justify-text": {
+  "hash": "4e7805ddc7082c79",
+  "tests": {
+   "Example": "This    is    an\nexample  of text\njustification.",
+   "Long word": "a\nsupercalifragilistic\nb c",
+   "Uneven gaps": "What     must     be\nacknowledgment shall\nbe",
+   "Everything fits": "short text"
+  }
+ },
+ "xh-lowercase-collisions": {
+  "hash": "5b888b9bee025b39",
+  "tests": {
+   "Example": "Data.CSV -> data.csv\nREADME.md -> readme-1.md\nReadme.MD -> readme-2.md\ndata.csv\nnotes\nreadme-1.md\nreadme-2.md\nreadme.md",
+   "No extension collisions": "LICENSE -> license-1\nLicense -> license-2\nlicense\nlicense-1\nlicense-2",
+   "Nothing to do": "a.txt\nb",
+   "Chain of collisions": "X.TXT -> x.txt\nx.Txt -> x-2.txt\nx-1.txt\nx-2.txt\nx.txt"
+  }
+ },
+ "xh-merge-rotated-logs": {
+  "hash": "c3d6c4603137c270",
+  "tests": {
+   "Example": "100 boot\n160 ready\n200 job a\n-- gap 700s --\n900 job b\n950 job c",
+   "Double-digit rotations": "1 oldest\n2 older\n3 newest",
+   "Same second keeps order": "5 first\n5 second\n5 third",
+   "Only current file": "10 a\n-- gap 390s --\n400 b\n401 c"
+  }
+ },
+ "xh-normalize-paths": {
+  "hash": "3e4c29f746e62692",
+  "tests": {
+   "Example": "/a/b/d\n../b\nx\n/",
+   "Empty results": ".\n/\n.\n/",
+   "Many parents": "../../y\n/",
+   "Already normal": "/usr/local/bin\nrel/path"
+  }
+ },
+ "xh-sessionize-capped": {
+  "hash": "89f4aa3ffd3aea67",
+  "tests": {
+   "Example": "u1 1 0 1200 3 2\nu1 2 3600 4000 3 2\nu2 1 100 100 1 1",
+   "Cap splits a busy session": "a 1 0 3599 5 4\na 2 3600 4000 2 1",
+   "Exactly 30 minutes apart stays together": "z 1 0 1800 2 2\nz 2 3601 3601 1 1",
+   "Single event": "solo 1 42 42 1 1"
+  }
+ },
+ "xh-sliding-window-peak": {
+  "hash": "32627967bcd74d8e",
+  "tests": {
+   "Example": "1.1.1.1 3\n2.2.2.2 1",
+   "Boundary of 59 seconds": "a 2",
+   "Unsorted burst": "x 4\ny 1",
+   "Identical timestamps": "q 3"
+  }
+ },
+ "xh-snapshot-diff": {
+  "hash": "163ba2ea4615bb82",
+  "tests": {
+   "Example": "1 ~ email,plan\n2 -\n10 +",
+   "Identical": "no changes",
+   "Everything replaced": "5 -\n6 -\n7 +",
+   "Numeric id order": "9 ~ v\n10 ~ v"
+  }
+ },
+ "xh-task-order": {
+  "hash": "46531ab1f2af97e0",
+  "tests": {
+   "Example": "order: audit extract transform load report",
+   "Cycle": "order: d\nstuck: a b c",
+   "Duplicate edges": "order: y x",
+   "Independent tasks": "order: a b c"
+  }
+ },
+ "xh-template-render": {
+  "hash": "a50c15163bff3a5e",
+  "tests": {
+   "Example": "host=db.internal:5432\ndsn=postgres://u:p@h/db?x=1\npool=10 literal={{host}}\nexit=0",
+   "Missing variables": "error: missing b at line 1\nerror: missing c at line 3\nexit=1",
+   "Empty default and empty value": "[][]\nexit=0",
+   "Unclosed placeholder stays": "1 and {{y\nexit=0"
+  }
+ },
+ "xh-throttle-kept": {
+  "hash": "917296c22efe7c59",
+  "tests": {
+   "Example": "0 cpu high\n6 cpu high\n8 disk full\n11 cpu high\n--\ncpu kept=3 suppressed=2\ndisk kept=1 suppressed=1",
+   "Burst every second": "0 k a\n5 k a\n10 k a\n--\nk kept=3 suppressed=5",
+   "Single alert": "42 only one\n--\nonly kept=1 suppressed=0",
+   "Many keys": "0 b x\n0 a x\n5 b x\n9 a x\n--\na kept=2 suppressed=1\nb kept=2 suppressed=0"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 export default {
   id: 'moving-revenue',
-  track: 'pandas',
+  track: 'datasci',
   title: 'Three-Month Moving Revenue',
   difficulty: 'Medium',
   topics: ['Window & Rolling', 'Datetime', 'GroupBy & Aggregation', 'Selection & Filtering'],

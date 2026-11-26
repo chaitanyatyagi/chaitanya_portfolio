@@ -10515,6 +10515,969 @@
    }
   }
  },
+ "xp-bitemporal-lookup": {
+  "hash": "3dc4dcbfe6a2d4be",
+  "tests": {
+   "Example": [
+    10,
+    12,
+    10,
+    11
+   ],
+   "Retraction": [
+    "a",
+    null,
+    "a"
+   ],
+   "Before anything was known": [
+    null,
+    1,
+    null
+   ],
+   "Same recording time, list order wins": [
+    "second"
+   ]
+  }
+ },
+ "xp-business-hours-sla": {
+  "hash": "e2f8de0ad0337a9e",
+  "tests": {
+   "Example": [
+    "2024-03-04 11:00",
+    "2024-03-05 09:30",
+    "2024-03-11 10:00",
+    "2024-03-11 09:30"
+   ],
+   "Exactly at close": [
+    "2024-03-04 17:00",
+    "2024-03-04 17:00",
+    "2024-03-05 09:00"
+   ],
+   "Holidays and long spans": [
+    "2024-12-27 15:00",
+    "2024-12-24 09:01"
+   ],
+   "Night and weekend starts": [
+    "2024-03-06 09:01",
+    "2024-03-11 09:00",
+    "2024-03-12 09:01"
+   ]
+  }
+ },
+ "xp-consistent-hash-moves": {
+  "hash": "a9479731eeac3811",
+  "tests": {
+   "Example": {
+    "before": {
+     "a": 15,
+     "b": 11,
+     "c": 14
+    },
+    "after": {
+     "a": 14,
+     "b": 8,
+     "c": 9,
+     "d": 9
+    },
+    "moved": 9,
+    "moved_only_to_new": true
+   },
+   "Single node grows to two": {
+    "before": {
+     "solo": 30
+    },
+    "after": {
+     "duo": 1,
+     "solo": 29
+    },
+    "moved": 1,
+    "moved_only_to_new": true
+   },
+   "Many virtual nodes": {
+    "before": {
+     "n1": 17,
+     "n2": 12,
+     "n3": 17,
+     "n4": 14
+    },
+    "after": {
+     "n1": 14,
+     "n2": 9,
+     "n3": 12,
+     "n4": 6,
+     "n5": 19
+    },
+    "moved": 19,
+    "moved_only_to_new": true
+   },
+   "One virtual node each": {
+    "before": {
+     "p": 3,
+     "q": 17
+    },
+    "after": {
+     "p": 3,
+     "q": 12,
+     "r": 5
+    },
+    "moved": 5,
+    "moved_only_to_new": true
+   }
+  }
+ },
+ "xp-csv-state-machine": {
+  "hash": "288736048850e2ff",
+  "tests": {
+   "Example": [
+    [
+     "id",
+     "name",
+     "note"
+    ],
+    [
+     "1",
+     "Smith, J",
+     "said \"hi\""
+    ],
+    [
+     "2",
+     "Lee",
+     ""
+    ]
+   ],
+   "Embedded newline and CRLF": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "line1\nline2",
+     "x"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "Unterminated quote": "unterminated quote at line 2",
+   "Stray quotes": "stray quote at line 2",
+   "Text after closing quote": "stray quote at line 2",
+   "Empty fields and blank line": [
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "last"
+    ]
+   ]
+  }
+ },
+ "xp-event-sourced-accounts": {
+  "hash": "578f77f66e96e256",
+  "tests": {
+   "Example": {
+    "a": {
+     "state": "closed",
+     "balance": 20,
+     "applied": 4,
+     "rejected": 2,
+     "pending": []
+    }
+   },
+   "Duplicates and conflict": {
+    "b": {
+     "state": "corrupt",
+     "balance": 10,
+     "applied": 2,
+     "rejected": 0,
+     "pending": []
+    }
+   },
+   "Gap never filled": {
+    "c": {
+     "state": "open",
+     "balance": 0,
+     "applied": 1,
+     "rejected": 0,
+     "pending": [
+      3,
+      4
+     ]
+    }
+   },
+   "Not opened first": {
+    "d": {
+     "state": "new",
+     "balance": 0,
+     "applied": 0,
+     "rejected": 2,
+     "pending": []
+    },
+    "e": {
+     "state": "new",
+     "balance": 0,
+     "applied": 0,
+     "rejected": 0,
+     "pending": [
+      2
+     ]
+    }
+   },
+   "Conflict with a buffered version": {
+    "f": {
+     "state": "corrupt",
+     "balance": 0,
+     "applied": 1,
+     "rejected": 0,
+     "pending": [
+      3
+     ]
+    }
+   }
+  }
+ },
+ "xp-expression-evaluator": {
+  "hash": "7c970c7ca045a17c",
+  "tests": {
+   "Example": [
+    7,
+    9,
+    512,
+    -4,
+    3.5
+   ],
+   "Functions and unary chains": [
+    9,
+    3,
+    0.5,
+    6
+   ],
+   "Errors": [
+    "division by zero",
+    "division by zero",
+    "unknown variable a",
+    "unknown function sqrt",
+    "syntax error at 0"
+   ],
+   "Syntax positions": [
+    "syntax error at 4",
+    "syntax error at 6",
+    "syntax error at 2",
+    "syntax error at 2",
+    "syntax error at 0"
+   ],
+   "Floats": [
+    0.3,
+    2,
+    7.25
+   ]
+  }
+ },
+ "xp-itinerary-all-tickets": {
+  "hash": "36def6aabd123b4d",
+  "tests": {
+   "Example": [
+    "JFK",
+    "ATL",
+    "JFK",
+    "SFO",
+    "ATL",
+    "SFO"
+   ],
+   "Greedy dead end": [
+    "JFK",
+    "NRT",
+    "JFK",
+    "KUL"
+   ],
+   "Duplicate tickets": [
+    "A",
+    "B",
+    "A",
+    "B",
+    "A"
+   ],
+   "Impossible from this start": [],
+   "No tickets": [
+    "Z"
+   ]
+  }
+ },
+ "xp-jsonpath-engine": {
+  "hash": "51be539af33fe86e",
+  "tests": {
+   "Example": [
+    [
+     "A"
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     12,
+     20
+    ],
+    [
+     {
+      "title": "B",
+      "price": 12
+     }
+    ]
+   ],
+   "Quoted keys": [
+    [
+     1
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     1,
+     [
+      10,
+      20,
+      30
+     ]
+    ]
+   ],
+   "Nested descent order": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "Misses and slices": [
+    [],
+    [
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [],
+    []
+   ]
+  }
+ },
+ "xp-memo-unhashable-ttl": {
+  "hash": "2922a6cfa9db4f26",
+  "tests": {
+   "Example": [
+    [
+     [
+      "1",
+      "2",
+      "()",
+      []
+     ],
+     1
+    ],
+    [
+     [
+      "1",
+      "2",
+      "()",
+      []
+     ],
+     1
+    ],
+    [
+     [
+      "1",
+      "2",
+      "()",
+      []
+     ],
+     1
+    ],
+    [
+     [
+      "[1, 2]",
+      "2",
+      "()",
+      []
+     ],
+     2
+    ],
+    [
+     [
+      "[1, 2]",
+      "2",
+      "()",
+      []
+     ],
+     2
+    ]
+   ],
+   "Equal but different types": [
+    [
+     [
+      "1",
+      "2",
+      "()",
+      []
+     ],
+     1
+    ],
+    [
+     [
+      "True",
+      "2",
+      "()",
+      []
+     ],
+     2
+    ],
+    [
+     [
+      "1.0",
+      "2",
+      "()",
+      []
+     ],
+     3
+    ],
+    [
+     [
+      "(1,)",
+      "2",
+      "()",
+      []
+     ],
+     4
+    ],
+    [
+     [
+      "[1]",
+      "2",
+      "()",
+      []
+     ],
+     5
+    ]
+   ],
+   "TTL expiry": [
+    [
+     [
+      "'x'",
+      "2",
+      "()",
+      []
+     ],
+     1
+    ],
+    [
+     [
+      "'x'",
+      "2",
+      "()",
+      []
+     ],
+     1
+    ],
+    [
+     [
+      "'x'",
+      "2",
+      "()",
+      []
+     ],
+     2
+    ],
+    [
+     [
+      "'x'",
+      "2",
+      "()",
+      []
+     ],
+     2
+    ]
+   ],
+   "Dicts, varargs and kwargs order": [
+    [
+     [
+      "{'z': 1, 'y': [2]}",
+      "2",
+      "()",
+      [
+       "j",
+       "k"
+      ]
+     ],
+     1
+    ],
+    [
+     [
+      "{'z': 1, 'y': [2]}",
+      "2",
+      "()",
+      [
+       "j",
+       "k"
+      ]
+     ],
+     1
+    ],
+    [
+     [
+      "1",
+      "2",
+      "(3,)",
+      []
+     ],
+     2
+    ],
+    [
+     [
+      "1",
+      "2",
+      "(3, 4)",
+      []
+     ],
+     3
+    ]
+   ]
+  }
+ },
+ "xp-mini-regex": {
+  "hash": "e6cf3ffe63a72d42",
+  "tests": {
+   "Example": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "Escapes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "Negated classes and literal dash": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "Catastrophic backtracking": [
+    false,
+    false
+   ],
+   "Must consume everything": [
+    false,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ "xp-no-triple-booking": {
+  "hash": "41b5c084cd887eb7",
+  "tests": {
+   "Example": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "Touching edges are fine": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "Nested": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "Disjoint": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "xp-spreadsheet-engine": {
+  "hash": "7818d2ad3d5edebb",
+  "tests": {
+   "Example": {
+    "A1": 5,
+    "A2": 10,
+    "A3": 15,
+    "B1": "label",
+    "B2": 2
+   },
+   "Cycle and dependants": {
+    "A1": "#CYCLE!",
+    "B1": "#CYCLE!",
+    "C1": "#CYCLE!",
+    "D1": 7,
+    "E1": 6
+   },
+   "Errors propagate": {
+    "A1": "#DIV/0!",
+    "A2": "#DIV/0!",
+    "B1": "text",
+    "B2": "#VALUE!",
+    "C1": "#DIV/0!"
+   },
+   "Two-dimensional range": {
+    "A1": 1,
+    "A2": 3,
+    "B1": 2,
+    "B2": 4,
+    "C3": 10,
+    "D1": -1
+   },
+   "Self reference": {
+    "Z1": "#CYCLE!",
+    "Z2": 5,
+    "Z3": 1.25
+   }
+  }
+ },
+ "xp-token-bucket-exact": {
+  "hash": "5abdeac7978c1475",
+  "tests": {
+   "Example": [
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     0
+    ],
+    [
+     false,
+     0
+    ],
+    [
+     false,
+     0.5
+    ],
+    [
+     true,
+     0
+    ]
+   ],
+   "Fractional rate boundary": [
+    [
+     true,
+     0
+    ],
+    [
+     false,
+     0.03
+    ],
+    [
+     false,
+     0.06
+    ],
+    [
+     false,
+     0.09
+    ],
+    [
+     false,
+     0.12
+    ],
+    [
+     false,
+     0.15
+    ],
+    [
+     false,
+     0.18
+    ],
+    [
+     false,
+     0.21
+    ],
+    [
+     false,
+     0.24
+    ],
+    [
+     false,
+     0.27
+    ],
+    [
+     true,
+     0
+    ],
+    [
+     false,
+     0.72
+    ]
+   ],
+   "Rejected requests cost nothing": [
+    [
+     true,
+     1
+    ],
+    [
+     false,
+     1
+    ],
+    [
+     true,
+     0
+    ],
+    [
+     false,
+     0
+    ]
+   ],
+   "Never above capacity": [
+    [
+     true,
+     0
+    ],
+    [
+     true,
+     0
+    ],
+    [
+     false,
+     0
+    ]
+   ],
+   "Tiny increments": [
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     1
+    ],
+    [
+     true,
+     0.9
+    ],
+    [
+     true,
+     0.91
+    ],
+    [
+     true,
+     0.92
+    ],
+    [
+     true,
+     0.93
+    ],
+    [
+     true,
+     0.94
+    ],
+    [
+     true,
+     0.95
+    ],
+    [
+     true,
+     0.96
+    ],
+    [
+     true,
+     0.97
+    ],
+    [
+     true,
+     0.98
+    ],
+    [
+     true,
+     0.99
+    ],
+    [
+     true,
+     0.9
+    ],
+    [
+     true,
+     0.91
+    ],
+    [
+     true,
+     0.92
+    ],
+    [
+     true,
+     0.93
+    ],
+    [
+     true,
+     0.94
+    ],
+    [
+     true,
+     0.95
+    ],
+    [
+     true,
+     0.96
+    ],
+    [
+     true,
+     0.97
+    ],
+    [
+     true,
+     0.98
+    ],
+    [
+     true,
+     0.99
+    ],
+    [
+     true,
+     0.9
+    ]
+   ]
+  }
+ },
+ "xp-trap-water-2d": {
+  "hash": "65cc2f53cac42798",
+  "tests": {
+   "Example": 4,
+   "Bowl": 10,
+   "Leak in the wall": 1,
+   "Too small to hold water": 0,
+   "Inner island": 68
+  }
+ },
+ "xp-version-resolver": {
+  "hash": "a40e8c2d317e61ed",
+  "tests": {
+   "Example — must downgrade": {
+    "app": "1.0.0",
+    "db": "3.0.0",
+    "util": "2.0.0",
+    "web": "2.0.0"
+   },
+   "Numeric version order": {
+    "a": "1.9.0"
+   },
+   "Unsatisfiable": "conflict",
+   "Later choice invalidates earlier": {
+    "a": "1.0.0",
+    "b": "1.0.0"
+   },
+   "Dropped dependency disappears": {
+    "lib": "1.0.0",
+    "top": "1.0.0"
+   }
+  }
+ },
+ "xp-watermark-merge": {
+  "hash": "8a5c6780518e6800",
+  "tests": {
+   "Example": [
+    [
+     "b",
+     "a",
+     "c",
+     "d",
+     "f"
+    ],
+    [
+     "e"
+    ]
+   ],
+   "Silent stream holds everything": [
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    []
+   ],
+   "Lateness allowance": [
+    [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ],
+   "Ties ordered by id": [
+    [
+     "a",
+     "z",
+     "k"
+    ],
+    []
+   ]
+  }
+ },
  "yield-from-tree-paths": {
   "hash": "4b784c828fa7dcc5",
   "tests": {

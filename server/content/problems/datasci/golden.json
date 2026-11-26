@@ -1,0 +1,5564 @@
+{
+ "ds-ab-z-test": {
+  "hash": "562a3506dfcb83a2",
+  "tests": {
+   "Example": {
+    "z": 2.384,
+    "p": 0.0171,
+    "abs_lift": 0.005,
+    "rel_lift": 0.25,
+    "ci_low": 0.0009,
+    "ci_high": 0.0091,
+    "significant": true
+   },
+   "Too small": {
+    "error": "insufficient sample"
+   },
+   "Negative lift": {
+    "z": -2.1478,
+    "p": 0.0317,
+    "abs_lift": -0.005,
+    "rel_lift": -0.0833,
+    "ci_low": -0.0096,
+    "ci_high": -0.0004,
+    "significant": true
+   }
+  }
+ },
+ "ds-account-growth-rate": {
+  "hash": "657950ad421aec2e",
+  "columns": [
+   "account_id",
+   "growth"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     1.5
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "February only is excluded": [
+    [
+     4,
+     1
+    ]
+   ],
+   "Other months ignored": [
+    [
+     5,
+     0
+    ]
+   ]
+  }
+ },
+ "ds-age-buckets": {
+  "hash": "f41395adcec65e86",
+  "columns": [
+   "band",
+   "customers",
+   "share",
+   "avg_spend"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "18-24",
+     2,
+     0.25,
+     50
+    ],
+    [
+     "25-34",
+     2,
+     0.25,
+     100
+    ],
+    [
+     "35-49",
+     1,
+     0.125,
+     200
+    ],
+    [
+     "50+",
+     1,
+     0.125,
+     55
+    ],
+    [
+     "unknown",
+     2,
+     0.25,
+     20
+    ]
+   ],
+   "Empty bands": [
+    [
+     "18-24",
+     0,
+     0,
+     null
+    ],
+    [
+     "25-34",
+     0,
+     0,
+     null
+    ],
+    [
+     "35-49",
+     0,
+     0,
+     null
+    ],
+    [
+     "50+",
+     2,
+     1,
+     10
+    ],
+    [
+     "unknown",
+     0,
+     0,
+     null
+    ]
+   ],
+   "Boundaries": [
+    [
+     "18-24",
+     1,
+     0.3333,
+     1
+    ],
+    [
+     "25-34",
+     0,
+     0,
+     null
+    ],
+    [
+     "35-49",
+     1,
+     0.3333,
+     2
+    ],
+    [
+     "50+",
+     0,
+     0,
+     null
+    ],
+    [
+     "unknown",
+     1,
+     0.3333,
+     3
+    ]
+   ]
+  }
+ },
+ "ds-asof-price-join": {
+  "hash": "d272ba8cbc477e52",
+  "columns": [
+   "trade_id",
+   "symbol",
+   "qty",
+   "price",
+   "notional"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "AAA",
+     10,
+     101.75,
+     1017.5
+    ],
+    [
+     2,
+     "BBB",
+     5,
+     55.25,
+     276.25
+    ],
+    [
+     3,
+     "AAA",
+     2,
+     null,
+     null
+    ]
+   ],
+   "Trade before any quote": [
+    [
+     1,
+     "X",
+     3,
+     null,
+     null
+    ]
+   ],
+   "Exactly five minutes": [
+    [
+     1,
+     "Y",
+     4,
+     2.5,
+     10
+    ]
+   ]
+  }
+ },
+ "ds-autocorrelation": {
+  "hash": "5200d5cb35106d8a",
+  "tests": {
+   "Example": [
+    [
+     0.248,
+     -0.3929,
+     -0.2807,
+     -0.3063,
+     -0.3198,
+     0.2288,
+     0.6558,
+     0.1594
+    ],
+    7
+   ],
+   "Alternating": [
+    [
+     -0.875,
+     0.75,
+     -0.625,
+     0.5
+    ],
+    2
+   ],
+   "Trend": [
+    [
+     0.7,
+     0.4121,
+     0.1485
+    ],
+    2
+   ]
+  }
+ },
+ "ds-backtest-splits": {
+  "hash": "b641fbe84bb17ccc",
+  "tests": {
+   "Example": [
+    [
+     0,
+     6,
+     6,
+     8
+    ],
+    [
+     0,
+     8,
+     8,
+     10
+    ],
+    [
+     0,
+     10,
+     10,
+     12
+    ]
+   ],
+   "With gap and window": [
+    [
+     3,
+     8,
+     9,
+     12
+    ],
+    [
+     6,
+     11,
+     12,
+     15
+    ],
+    [
+     9,
+     14,
+     15,
+     18
+    ]
+   ],
+   "Too short": []
+  }
+ },
+ "ds-biased-coin-posterior": {
+  "hash": "311a3d811246e41c",
+  "tests": {
+   "Example": "8/9",
+   "Tails rules out a two-headed coin": "0/1",
+   "Mild bias": "9/25"
+  }
+ },
+ "ds-birthday-threshold": {
+  "hash": "511fcdfcadb16b02",
+  "tests": {
+   "Example": [
+    [
+     23,
+     0.5073
+    ],
+    [
+     57,
+     0.9901
+    ]
+   ],
+   "Hash buckets": [
+    [
+     1178,
+     0.5002
+    ]
+   ],
+   "Tiny space": [
+    [
+     2,
+     0.5
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  }
+ },
+ "ds-bootstrap-median-ci": {
+  "hash": "7f9e17041ccda079",
+  "tests": {
+   "Example": [
+    4.55,
+    3.6,
+    6.8
+   ],
+   "Small sample": [
+    3,
+    1,
+    5
+   ],
+   "Heavy tail": [
+    2,
+    1,
+    2.5
+   ]
+  }
+ },
+ "ds-budget-per-employee": {
+  "hash": "7ac416747b764fc2",
+  "columns": [
+   "title",
+   "budget_per_employee"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "Atlas",
+     10000
+    ],
+    [
+     "Beacon",
+     10000
+    ]
+   ],
+   "Rounding down": [
+    [
+     "X",
+     3
+    ]
+   ],
+   "Tie by title": [
+    [
+     "a",
+     10
+    ],
+    [
+     "b",
+     10
+    ]
+   ]
+  }
+ },
+ "ds-channel-cost-per-customer": {
+  "hash": "94882f3498ceff95",
+  "columns": [
+   "channel",
+   "cost_per_customer"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "tv",
+     40
+    ],
+    [
+     "radio",
+     50
+    ]
+   ],
+   "Ratio of sums": [
+    [
+     "x",
+     10.1
+    ]
+   ],
+   "Ties by name": [
+    [
+     "a",
+     10
+    ],
+    [
+     "b",
+     10
+    ]
+   ]
+  }
+ },
+ "ds-cheapest-per-city": {
+  "hash": "ee0fa77ea9b9aab9",
+  "columns": [
+   "city",
+   "min_price",
+   "listing_id"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "Oslo",
+     210,
+     3
+    ],
+    [
+     "Rome",
+     95.5,
+     2
+    ]
+   ],
+   "City with only missing prices": [
+    [
+     "Y",
+     10,
+     2
+    ]
+   ],
+   "Single listing": [
+    [
+     "Lima",
+     33.3,
+     7
+    ]
+   ]
+  }
+ },
+ "ds-chi-square-independence": {
+  "hash": "e4fac06188590b36",
+  "columns": [
+   "chi2",
+   "dof",
+   "p_value",
+   "min_expected"
+  ],
+  "tests": {
+   "Example": [
+    [
+     2.7429,
+     2,
+     0.2537,
+     1.6667
+    ]
+   ],
+   "2x2 uses Yates": [
+    [
+     1.6,
+     1,
+     0.2059,
+     2.5
+    ]
+   ],
+   "Perfect independence": [
+    [
+     0,
+     2,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "ds-clean-messy-orders": {
+  "hash": "fd37f0660b9cb4a4",
+  "columns": [
+   "id",
+   "order_date",
+   "amount",
+   "country"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "2024-03-05",
+     1234.5,
+     "US"
+    ],
+    [
+     2,
+     "2024-03-05",
+     99,
+     "Germany"
+    ],
+    [
+     3,
+     "2024-03-05",
+     -12.5,
+     "UK"
+    ]
+   ],
+   "Null country kept": [
+    [
+     1,
+     "2024-01-02",
+     3,
+     null
+    ]
+   ],
+   "Thousands and negatives": [
+    [
+     1,
+     "2023-01-31",
+     12000000,
+     "US"
+    ],
+    [
+     2,
+     "2023-01-31",
+     -1000,
+     "UK"
+    ]
+   ]
+  }
+ },
+ "ds-clt-sampling": {
+  "hash": "e452b2bcd1789795",
+  "tests": {
+   "Example": [
+    1.9958,
+    0.371,
+    0.3651,
+    0.3912
+   ],
+   "Tiny samples stay skewed": [
+    1.0028,
+    0.7069,
+    0.7071,
+    1.3766
+   ],
+   "Large samples": [
+    5.0029,
+    0.3489,
+    0.3536,
+    0.1258
+   ]
+  }
+ },
+ "ds-cohort-retention": {
+  "hash": "7d7482a19acf2e4c",
+  "columns": [
+   "cohort",
+   "size",
+   "w0",
+   "w1",
+   "w2",
+   "w3"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "2024-01-01",
+     3,
+     1,
+     0.3333,
+     0.3333,
+     0.3333
+    ],
+    [
+     "2024-01-08",
+     2,
+     1,
+     0.5,
+     0,
+     0
+    ]
+   ],
+   "Single cohort": [
+    [
+     "2024-03-04",
+     2,
+     1,
+     0.5,
+     0,
+     0
+    ]
+   ],
+   "Gap weeks": [
+    [
+     "2024-06-03",
+     2,
+     1,
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  }
+ },
+ "ds-coin-fairness-test": {
+  "hash": "3e9362e617161f92",
+  "tests": {
+   "Example": [
+    [
+     0.0569,
+     "keep"
+    ],
+    [
+     0.3438,
+     "keep"
+    ]
+   ],
+   "Extreme": [
+    [
+     0.002,
+     "reject"
+    ],
+    [
+     1,
+     "keep"
+    ]
+   ],
+   "Large sample small bias": [
+    [
+     0.0001,
+     "reject"
+    ]
+   ]
+  }
+ },
+ "ds-consecutive-fives": {
+  "hash": "3a3f2dd34a1e892d",
+  "tests": {
+   "Example": 42,
+   "Coin, three heads in a row": 14,
+   "Single occurrence": 6
+  }
+ },
+ "ds-coupon-collector": {
+  "hash": "1e85ca85ceb0e736",
+  "tests": {
+   "Example": [
+    14.7,
+    14.65
+   ],
+   "Two items": [
+    3,
+    3
+   ],
+   "Ten items": [
+    29.2897,
+    30.02
+   ]
+  }
+ },
+ "ds-ctr-by-variant": {
+  "hash": "78ffe9a398b24027",
+  "columns": [
+   "variant",
+   "impressions",
+   "clicks",
+   "ctr"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "image",
+     3,
+     1,
+     0.3333
+    ],
+    [
+     "video",
+     2,
+     1,
+     0.5
+    ]
+   ],
+   "Clicks without impressions": [
+    [
+     "a",
+     0,
+     1,
+     0
+    ],
+    [
+     "b",
+     1,
+     0,
+     0
+    ]
+   ],
+   "Duplicated impressions": [
+    [
+     "x",
+     2,
+     1,
+     0.5
+    ]
+   ]
+  }
+ },
+ "ds-cuped": {
+  "hash": "0c2a24c092646220",
+  "tests": {
+   "Example": [
+    1.05,
+    2,
+    1.475,
+    0.945
+   ],
+   "Uncorrelated covariate": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "Perfectly predictive": [
+    2,
+    4.5,
+    0,
+    1
+   ]
+  }
+ },
+ "ds-customers-without-orders": {
+  "hash": "4a578ba95c60c979",
+  "columns": [
+   "customer_id",
+   "name"
+  ],
+  "tests": {
+   "Example": [
+    [
+     2,
+     "Bob"
+    ],
+    [
+     3,
+     "Cy"
+    ]
+   ],
+   "Everyone ordered": [],
+   "No orders": [
+    [
+     5,
+     "p"
+    ],
+    [
+     6,
+     "q"
+    ]
+   ]
+  }
+ },
+ "ds-daily-ctr-cpc": {
+  "hash": "29d90d78fd87f372",
+  "columns": [
+   "campaign",
+   "day",
+   "impressions",
+   "clicks",
+   "cost",
+   "ctr",
+   "cpc"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "brand",
+     "2024-05-01",
+     4000,
+     60,
+     30,
+     0.015,
+     0.5
+    ],
+    [
+     "brand",
+     "2024-05-02",
+     500,
+     0,
+     0,
+     0,
+     null
+    ],
+    [
+     "promo",
+     "2024-05-01",
+     200,
+     10,
+     8,
+     0.05,
+     0.8
+    ]
+   ],
+   "No impressions": [
+    [
+     "c",
+     "2024-01-01",
+     0,
+     0,
+     1.25,
+     null,
+     null
+    ]
+   ],
+   "Crosses midnight": [
+    [
+     "x",
+     "2024-02-28",
+     10,
+     1,
+     0.5,
+     0.1,
+     0.5
+    ],
+    [
+     "x",
+     "2024-02-29",
+     10,
+     3,
+     0.9,
+     0.3,
+     0.3
+    ]
+   ]
+  }
+ },
+ "ds-dau-mau-stickiness": {
+  "hash": "5c6d2266017eb275",
+  "columns": [
+   "day",
+   "dau",
+   "mau",
+   "stickiness"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "2024-01-01",
+     2,
+     2,
+     1
+    ],
+    [
+     "2024-01-02",
+     1,
+     2,
+     0.5
+    ],
+    [
+     "2024-01-03",
+     0,
+     2,
+     0
+    ],
+    [
+     "2024-01-04",
+     2,
+     3,
+     0.6667
+    ]
+   ],
+   "Window edge": [
+    [
+     "2024-01-01",
+     1,
+     1,
+     1
+    ],
+    [
+     "2024-01-02",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-03",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-04",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-05",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-06",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-07",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-08",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-09",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-10",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-11",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-12",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-13",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-14",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-15",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-16",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-17",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-18",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-19",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-20",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-21",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-22",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-23",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-24",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-25",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-26",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-27",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-28",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-29",
+     0,
+     1,
+     0
+    ],
+    [
+     "2024-01-30",
+     1,
+     2,
+     0.5
+    ],
+    [
+     "2024-01-31",
+     1,
+     1,
+     1
+    ]
+   ],
+   "Duplicate rows": [
+    [
+     "2024-05-05",
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "ds-delta-method-ratio": {
+  "hash": "b92bd3bd50fbe03c",
+  "tests": {
+   "Example": [
+    2.2381,
+    0.1938,
+    0.4211
+   ],
+   "Equal sessions": [
+    1.25,
+    0.2113,
+    0.3227
+   ],
+   "Heavy user": [
+    2.7391,
+    0.1436,
+    0.3025
+   ]
+  }
+ },
+ "ds-department-salary-gap": {
+  "hash": "e8807dd5e79e428f",
+  "columns": [
+   "difference"
+  ],
+  "tests": {
+   "Example": [
+    [
+     34000
+    ]
+   ],
+   "Missing department": [
+    [
+     null
+    ]
+   ],
+   "Marketing earns more": [
+    [
+     30
+    ]
+   ]
+  }
+ },
+ "ds-driver-churn-yoy": {
+  "hash": "5d44a5c2a3a1788f",
+  "columns": [
+   "year",
+   "churned",
+   "trend"
+  ],
+  "tests": {
+   "Example": [
+    [
+     2020,
+     1,
+     "first"
+    ],
+    [
+     2021,
+     2,
+     "increase"
+    ],
+    [
+     2022,
+     1,
+     "decrease"
+    ]
+   ],
+   "Flat churn": [
+    [
+     2021,
+     1,
+     "first"
+    ],
+    [
+     2022,
+     1,
+     "same"
+    ]
+   ],
+   "Gap year listed as previous": [
+    [
+     2019,
+     2,
+     "first"
+    ],
+    [
+     2023,
+     1,
+     "decrease"
+    ]
+   ]
+  }
+ },
+ "ds-earnings-weekday-hour": {
+  "hash": "b9d06380a9473152",
+  "columns": [
+   "weekday",
+   "hour",
+   "avg_earnings"
+  ],
+  "tests": {
+   "Example": [
+    [
+     0,
+     12,
+     25
+    ],
+    [
+     6,
+     18,
+     40
+    ]
+   ],
+   "Midnight": [
+    [
+     1,
+     0,
+     10
+    ]
+   ],
+   "Same slot different weeks": [
+    [
+     2,
+     9,
+     15
+    ]
+   ]
+  }
+ },
+ "ds-email-activity-correlation": {
+  "hash": "ef885dbec3cab834",
+  "columns": [
+   "r"
+  ],
+  "tests": {
+   "Example": [
+    [
+     -0.9966
+    ]
+   ],
+   "Perfect negative": [
+    [
+     -1
+    ]
+   ],
+   "Days without both are dropped": [
+    [
+     1
+    ]
+   ]
+  }
+ },
+ "ds-explode-tags": {
+  "hash": "507e5e8480681019",
+  "columns": [
+   "category",
+   "tag",
+   "posts"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "food",
+     "vegan",
+     2
+    ],
+    [
+     "food",
+     "baking",
+     1
+    ],
+    [
+     "tech",
+     "python",
+     3
+    ],
+    [
+     "tech",
+     "sql",
+     2
+    ]
+   ],
+   "Empty strings": [
+    [
+     "x",
+     "a",
+     1
+    ]
+   ],
+   "Ties": [
+    [
+     "c",
+     "c",
+     2
+    ],
+    [
+     "c",
+     "a",
+     1
+    ]
+   ]
+  }
+ },
+ "ds-flag-outliers": {
+  "hash": "48442111ce4a142f",
+  "columns": [
+   "id",
+   "service",
+   "ms",
+   "tukey",
+   "robust_z"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "api",
+     100,
+     false,
+     false
+    ],
+    [
+     2,
+     "api",
+     104,
+     false,
+     false
+    ],
+    [
+     3,
+     "api",
+     98,
+     false,
+     false
+    ],
+    [
+     4,
+     "api",
+     101,
+     false,
+     false
+    ],
+    [
+     5,
+     "api",
+     450,
+     true,
+     true
+    ],
+    [
+     6,
+     "db",
+     10,
+     false,
+     false
+    ],
+    [
+     7,
+     "db",
+     11,
+     false,
+     false
+    ],
+    [
+     8,
+     "db",
+     9,
+     false,
+     false
+    ],
+    [
+     9,
+     "db",
+     30,
+     true,
+     true
+    ]
+   ],
+   "Zero MAD": [
+    [
+     1,
+     "s",
+     5,
+     false,
+     false
+    ],
+    [
+     2,
+     "s",
+     5,
+     false,
+     false
+    ],
+    [
+     3,
+     "s",
+     5,
+     false,
+     false
+    ],
+    [
+     4,
+     "s",
+     9,
+     true,
+     false
+    ]
+   ],
+   "No outliers": [
+    [
+     1,
+     "q",
+     1,
+     false,
+     false
+    ],
+    [
+     2,
+     "q",
+     2,
+     false,
+     false
+    ],
+    [
+     3,
+     "q",
+     3,
+     false,
+     false
+    ],
+    [
+     4,
+     "q",
+     4,
+     false,
+     false
+    ]
+   ]
+  }
+ },
+ "ds-forecast-metrics": {
+  "hash": "f3063bff39fa8f8e",
+  "tests": {
+   "Example": {
+    "mae": 7.5,
+    "rmse": 7.9057,
+    "mape": 8.0556,
+    "smape": 8.1295,
+    "mase": 1.5789
+   },
+   "Zero actuals": {
+    "mae": 1,
+    "rmse": 1.291,
+    "mape": 20,
+    "smape": 74.0741,
+    "mase": 0.75
+   },
+   "Perfect": {
+    "mae": 0,
+    "rmse": 0,
+    "mape": 0,
+    "smape": 0,
+    "mase": 0
+   }
+  }
+ },
+ "ds-generous-reviewers": {
+  "hash": "d7b9fb0b059205e2",
+  "columns": [
+   "segment",
+   "avg_score"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "business",
+     9.5
+    ],
+    [
+     "leisure",
+     7.5
+    ]
+   ],
+   "Single segment": [
+    [
+     "x",
+     5
+    ]
+   ],
+   "Tie": [
+    [
+     "a",
+     6
+    ],
+    [
+     "b",
+     6
+    ]
+   ]
+  }
+ },
+ "ds-holt-forecast": {
+  "hash": "ea18bcccdbd15c97",
+  "tests": {
+   "Example": {
+    "ses": [
+     16.375,
+     16.375,
+     16.375
+    ],
+    "holt": [
+     19.6999,
+     21.3308,
+     22.9618
+    ]
+   },
+   "Flat series": {
+    "ses": [
+     5,
+     5
+    ],
+    "holt": [
+     5,
+     5
+    ]
+   },
+   "Noisy decline": {
+    "ses": [
+     84.7568,
+     84.7568,
+     84.7568,
+     84.7568
+    ],
+    "holt": [
+     76.9385,
+     73.9548,
+     70.971,
+     67.9873
+    ]
+   }
+  }
+ },
+ "ds-housing-units-by-year": {
+  "hash": "a5321abd7af6dfd0",
+  "columns": [
+   "year",
+   "condo",
+   "house",
+   "loft",
+   "total"
+  ],
+  "tests": {
+   "Example": [
+    [
+     2021,
+     120,
+     40,
+     0,
+     160
+    ],
+    [
+     2022,
+     80,
+     0,
+     12,
+     92
+    ]
+   ],
+   "One type": [
+    [
+     2020,
+     0,
+     7,
+     0,
+     7
+    ]
+   ],
+   "Year with mixed types": [
+    [
+     2019,
+     2,
+     0,
+     1,
+     3
+    ],
+    [
+     2023,
+     3,
+     0,
+     0,
+     3
+    ]
+   ]
+  }
+ },
+ "ds-interaction-effect": {
+  "hash": "bcc9a6b117095c26",
+  "tests": {
+   "Example": [
+    [
+     52,
+     9,
+     -11,
+     -8
+    ],
+    9,
+    1
+   ],
+   "No interaction": [
+    [
+     10.5,
+     5,
+     10,
+     0
+    ],
+    5,
+    5
+   ],
+   "Opposite effects": [
+    [
+     5,
+     4,
+     4,
+     -8
+    ],
+    4,
+    -4
+   ]
+  }
+ },
+ "ds-latest-page-state": {
+  "hash": "aa4a575bc9f1aace",
+  "columns": [
+   "page_id"
+  ],
+  "tests": {
+   "Example": [
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "Same-second flip": [
+    [
+     9
+    ]
+   ],
+   "All off": [
+    [
+     5
+    ]
+   ]
+  }
+ },
+ "ds-latest-record-per-key": {
+  "hash": "66fca98bc2b2f39e",
+  "columns": [
+   "employee_id",
+   "name",
+   "salary"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "Ana",
+     76000
+    ],
+    [
+     2,
+     "Bo",
+     85000
+    ],
+    [
+     3,
+     "Cy",
+     50000
+    ]
+   ],
+   "Duplicate top version": [
+    [
+     4,
+     "Di",
+     12
+    ]
+   ],
+   "Unsorted input": [
+    [
+     8,
+     "Y",
+     4
+    ],
+    [
+     9,
+     "Z",
+     5
+    ]
+   ]
+  }
+ },
+ "ds-logistic-odds": {
+  "hash": "dff1b6d35afad835",
+  "tests": {
+   "Example": [
+    [
+     [
+      "days_inactive",
+      1.047,
+      2.849
+     ],
+     [
+      "tickets",
+      0.3266,
+      1.3862
+     ]
+    ],
+    0.49
+   ],
+   "One strong feature": [
+    [
+     [
+      "logins",
+      0.6018,
+      1.8254
+     ]
+    ],
+    0.5
+   ],
+   "Three features": [
+    [
+     [
+      "c",
+      -0.9954,
+      0.3696
+     ],
+     [
+      "a",
+      0.9582,
+      2.607
+     ],
+     [
+      "b",
+      -0.0973,
+      0.9073
+     ]
+    ],
+    0.4785
+   ]
+  }
+ },
+ "ds-markov-stationary": {
+  "hash": "bdd65f69ebd47938",
+  "tests": {
+   "Example": [
+    [
+     0.2222,
+     0.5556,
+     0.2222
+    ],
+    4.5
+   ],
+   "Two states": [
+    [
+     0.8333,
+     0.1667
+    ],
+    1.2
+   ],
+   "Cycle": [
+    [
+     0.3333,
+     0.3333,
+     0.3333
+    ],
+    3
+   ]
+  }
+ },
+ "ds-melt-survey": {
+  "hash": "1d094188e6dd4e2d",
+  "columns": [
+   "question",
+   "segment",
+   "responses",
+   "mean",
+   "top2_share"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "q1",
+     "free",
+     2,
+     4.5,
+     1
+    ],
+    [
+     "q1",
+     "paid",
+     2,
+     3.5,
+     0.5
+    ],
+    [
+     "q2",
+     "free",
+     2,
+     2.5,
+     0
+    ],
+    [
+     "q2",
+     "paid",
+     3,
+     4.33,
+     1
+    ],
+    [
+     "q3",
+     "free",
+     1,
+     1,
+     0
+    ],
+    [
+     "q3",
+     "paid",
+     3,
+     4,
+     0.6667
+    ]
+   ],
+   "All missing for a question": [
+    [
+     "q1",
+     "a",
+     2,
+     3.5,
+     0.5
+    ],
+    [
+     "q3",
+     "a",
+     1,
+     5,
+     1
+    ]
+   ],
+   "Single respondent": [
+    [
+     "q1",
+     "s",
+     1,
+     1,
+     0
+    ],
+    [
+     "q2",
+     "s",
+     1,
+     2,
+     0
+    ],
+    [
+     "q3",
+     "s",
+     1,
+     3,
+     0
+    ]
+   ]
+  }
+ },
+ "ds-messenger-top-users": {
+  "hash": "5d7ca6a44094b7cf",
+  "columns": [
+   "user",
+   "total"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "bob",
+     15
+    ],
+    [
+     "ann",
+     12
+    ],
+    [
+     "cy",
+     6
+    ]
+   ],
+   "Ties": [
+    [
+     "w",
+     4
+    ],
+    [
+     "x",
+     4
+    ],
+    [
+     "y",
+     4
+    ]
+   ],
+   "Self-thread counts twice": [
+    [
+     "solo",
+     6
+    ],
+    [
+     "a",
+     5
+    ],
+    [
+     "b",
+     5
+    ]
+   ]
+  }
+ },
+ "ds-min-two-uniforms": {
+  "hash": "947e3d2decdd21eb",
+  "tests": {
+   "Example": [
+    "1/3",
+    0.3343
+   ],
+   "Single variable": [
+    "1/2",
+    0.5001
+   ],
+   "Five variables": [
+    "1/6",
+    0.1667
+   ]
+  }
+ },
+ "ds-mle-vs-posterior": {
+  "hash": "4362b10137557709",
+  "tests": {
+   "Example": [
+    0.03,
+    0.0194,
+    0.0406,
+    0.0309,
+    0.0211,
+    0.0425
+   ],
+   "Zero clicks": [
+    0,
+    0,
+    0,
+    0.0455,
+    0.0012,
+    0.1611
+   ],
+   "Informative prior": [
+    0.2,
+    0,
+    0.4479,
+    0.1048,
+    0.0672,
+    0.1495
+   ]
+  }
+ },
+ "ds-mom-percent-change": {
+  "hash": "a166eda2f8c0ff1b",
+  "columns": [
+   "month",
+   "revenue",
+   "pct_change"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "2024-01",
+     150,
+     null
+    ],
+    [
+     "2024-02",
+     120,
+     -20
+    ],
+    [
+     "2024-03",
+     0,
+     -100
+    ],
+    [
+     "2024-04",
+     60,
+     null
+    ]
+   ],
+   "Single month": [
+    [
+     "2024-05",
+     10,
+     null
+    ]
+   ],
+   "Decline": [
+    [
+     "2023-11",
+     200,
+     null
+    ],
+    [
+     "2023-12",
+     50,
+     -75
+    ]
+   ]
+  }
+ },
+ "ds-monty-hall": {
+  "hash": "eb61a70766c3a0f2",
+  "tests": {
+   "Example": [
+    "1/3",
+    "2/3",
+    0.3324,
+    0.6676
+   ],
+   "Ten doors, eight opened": [
+    "1/10",
+    "9/10",
+    0.1007,
+    0.8993
+   ],
+   "Five doors, one opened": [
+    "1/5",
+    "4/15",
+    0.1968,
+    0.27
+   ]
+  }
+ },
+ "ds-multiple-testing": {
+  "hash": "9ba9d098b7d9002c",
+  "tests": {
+   "Example": {
+    "bonferroni": [
+     0
+    ],
+    "holm": [
+     0
+    ],
+    "bh": [
+     0,
+     1
+    ]
+   },
+   "Nothing significant": {
+    "bonferroni": [],
+    "holm": [],
+    "bh": []
+   },
+   "BH rescues a middle rank": {
+    "bonferroni": [
+     0
+    ],
+    "holm": [
+     0
+    ],
+    "bh": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ },
+ "ds-nonparametric-choice": {
+  "hash": "bb35067037eb6a82",
+  "tests": {
+   "Example": [
+    "mannwhitney",
+    0.0003,
+    0.9688
+   ],
+   "Normal-looking groups": [
+    "welch",
+    0.0001,
+    -2.9099
+   ],
+   "Identical groups": [
+    "mannwhitney",
+    1,
+    0
+   ]
+  }
+ },
+ "ds-novelty-effect": {
+  "hash": "48ede1dea5776dcb",
+  "columns": [
+   "week",
+   "control",
+   "treatment",
+   "lift",
+   "fading"
+  ],
+  "tests": {
+   "Example": [
+    [
+     0,
+     5,
+     7.5,
+     0.5,
+     true
+    ],
+    [
+     1,
+     5,
+     5,
+     0,
+     true
+    ]
+   ],
+   "Durable lift": [
+    [
+     0,
+     2,
+     3,
+     0.5,
+     false
+    ],
+    [
+     1,
+     2,
+     3,
+     0.5,
+     false
+    ]
+   ],
+   "Negative start": [
+    [
+     0,
+     5,
+     4,
+     -0.2,
+     false
+    ],
+    [
+     1,
+     5,
+     1,
+     -0.8,
+     false
+    ]
+   ]
+  }
+ },
+ "ds-np-clip-replace": {
+  "hash": "bcb393aca830903e",
+  "tests": {
+   "Example": [
+    [
+     1.45,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     59.05
+    ],
+    2,
+    1.45,
+    59.05
+   ],
+   "No outliers": [
+    [
+     5,
+     5,
+     5
+    ],
+    0,
+    5,
+    5
+   ],
+   "Negative tail": [
+    [
+     -40,
+     0,
+     1,
+     2,
+     2.8
+    ],
+    2,
+    -40,
+    2.8
+   ]
+  }
+ },
+ "ds-np-cosine-matrix": {
+  "hash": "b6c358de49f1dda2",
+  "tests": {
+   "Example": [
+    [
+     1,
+     0.7071,
+     0
+    ],
+    [
+     0.7071,
+     1,
+     0.7071
+    ],
+    [
+     0,
+     0.7071,
+     1
+    ]
+   ],
+   "Zero vector": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "Opposite": [
+    [
+     1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ]
+   ]
+  }
+ },
+ "ds-np-histogram": {
+  "hash": "51c5445cd511d4e8",
+  "tests": {
+   "Example": [
+    [
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3
+    ],
+    [
+     1,
+     2,
+     2,
+     2
+    ]
+   ],
+   "All children": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0
+    ]
+   ],
+   "Boundaries only": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "ds-np-least-squares": {
+  "hash": "c4c78264dde564e1",
+  "tests": {
+   "Example": [
+    1,
+    2,
+    1
+   ],
+   "Noisy": [
+    1.04,
+    1.98,
+    0.9976
+   ],
+   "Negative slope": [
+    6.3333,
+    -0.15,
+    0.9643
+   ]
+  }
+ },
+ "ds-np-moving-average": {
+  "hash": "3f2556cde0ce8390",
+  "tests": {
+   "Example": [
+    1.5,
+    2.5,
+    3.5,
+    4.5
+   ],
+   "Window equals length": [
+    4
+   ],
+   "k = 1": [
+    5,
+    7
+   ]
+  }
+ },
+ "ds-np-nan-aware-stats": {
+  "hash": "0fdf619b70113403",
+  "tests": {
+   "Example": [
+    [
+     3,
+     3,
+     2
+    ],
+    [
+     1,
+     4,
+     null
+    ],
+    [
+     1,
+     5,
+     null
+    ]
+   ],
+   "All present": [
+    [
+     2,
+     3,
+     1.4142
+    ],
+    [
+     2,
+     6,
+     2.8284
+    ]
+   ],
+   "Column all missing": [
+    [
+     0,
+     null,
+     null
+    ],
+    [
+     2,
+     1.5,
+     0.7071
+    ]
+   ]
+  }
+ },
+ "ds-np-one-hot": {
+  "hash": "f7ddf5b65e303a01",
+  "tests": {
+   "Example": [
+    [
+     "bird",
+     "cat",
+     "dog"
+    ],
+    [
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ],
+   "Single class": [
+    [
+     "x"
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "Numbers as strings sort lexically": [
+    [
+     "10",
+     "2",
+     "9"
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "ds-np-pairwise-distances": {
+  "hash": "425855cdcbf58632",
+  "tests": {
+   "Example": [
+    [
+     [
+      0,
+      10,
+      3
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "One dimension": [
+    [
+     [
+      1,
+      3,
+      9
+     ],
+     [
+      3,
+      1,
+      5
+     ]
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "Ties pick the first": [
+    [
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "ds-np-sliding-windows": {
+  "hash": "503a479ab59506fb",
+  "tests": {
+   "Example": [
+    [
+     3,
+     5,
+     5
+    ],
+    [
+     2,
+     3.3333,
+     3.6667
+    ]
+   ],
+   "k = 1": [
+    [
+     9,
+     8
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "Whole array": [
+    [
+     4
+    ],
+    [
+     3
+    ]
+   ]
+  }
+ },
+ "ds-np-solve-system": {
+  "hash": "82621cb66da48d77",
+  "tests": {
+   "Example": [
+    [
+     0.8,
+     1.4
+    ],
+    "none",
+    "infinite"
+   ],
+   "Overdetermined but consistent": [
+    [
+     2,
+     3
+    ]
+   ],
+   "3 × 3": [
+    [
+     1,
+     2,
+     3
+    ]
+   ]
+  }
+ },
+ "ds-np-standardize-columns": {
+  "hash": "9aa05bf7f5cdf29b",
+  "tests": {
+   "Example": [
+    [
+     -1.2247,
+     -1.2247,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1.2247,
+     1.2247,
+     0
+    ]
+   ],
+   "Single row": [
+    [
+     0,
+     0
+    ]
+   ],
+   "Negative values": [
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ]
+  }
+ },
+ "ds-np-topk-rows": {
+  "hash": "ede2294e40f8a17a",
+  "tests": {
+   "Example": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "Ties": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "k equals width": [
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ },
+ "ds-ols-inference": {
+  "hash": "2fe79c2bdb34c314",
+  "tests": {
+   "Example": {
+    "coef": [
+     1.8286,
+     1.7229,
+     0.54
+    ],
+    "se": [
+     0.0804,
+     0.0205,
+     0.0258
+    ],
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "r2": 0.9998,
+    "adj_r2": 0.9996
+   },
+   "One feature": {
+    "coef": [
+     0.21,
+     1.93
+    ],
+    "se": [
+     0.1367,
+     0.0412
+    ],
+    "p": [
+     0.2222,
+     0
+    ],
+    "r2": 0.9986,
+    "adj_r2": 0.9982
+   },
+   "Noise feature": {
+    "coef": [
+     0.1069,
+     0.9783,
+     -0.1725
+    ],
+    "se": [
+     0.1265,
+     0.0316,
+     0.1786
+    ],
+    "p": [
+     0.4601,
+     0.0001,
+     0.4054
+    ],
+    "r2": 0.9971,
+    "adj_r2": 0.9952
+   }
+  }
+ },
+ "ds-ordered-funnel": {
+  "hash": "25b53e0477312467",
+  "columns": [
+   "step",
+   "users",
+   "step_conversion",
+   "overall_conversion"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "view",
+     4,
+     1,
+     1
+    ],
+    [
+     "cart",
+     2,
+     0.5,
+     0.5
+    ],
+    [
+     "checkout",
+     1,
+     0.5,
+     0.25
+    ],
+    [
+     "purchase",
+     1,
+     1,
+     0.25
+    ]
+   ],
+   "Purchase without checkout": [
+    [
+     "view",
+     1,
+     1,
+     1
+    ],
+    [
+     "cart",
+     1,
+     1,
+     1
+    ],
+    [
+     "checkout",
+     0,
+     0,
+     0
+    ],
+    [
+     "purchase",
+     0,
+     0,
+     0
+    ]
+   ],
+   "Repeat cart later": [
+    [
+     "view",
+     1,
+     1,
+     1
+    ],
+    [
+     "cart",
+     1,
+     1,
+     1
+    ],
+    [
+     "checkout",
+     1,
+     1,
+     1
+    ],
+    [
+     "purchase",
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "ds-paired-vs-unpaired": {
+  "hash": "5dfac915b1020999",
+  "tests": {
+   "Example": [
+    0.0009,
+    0.9072
+   ],
+   "No consistent change": [
+    1,
+    1
+   ],
+   "Large consistent drop": [
+    0,
+    0.1071
+   ]
+  }
+ },
+ "ds-peeking-false-positives": {
+  "hash": "9011352df692bb49",
+  "tests": {
+   "Example": [
+    0.054,
+    0.19
+   ],
+   "Single look": [
+    0.048,
+    0.048
+   ],
+   "Many looks": [
+    0.047,
+    0.311
+   ]
+  }
+ },
+ "ds-permutation-test": {
+  "hash": "8673b1e0c00ac738",
+  "tests": {
+   "Example": [
+    4,
+    0.0215
+   ],
+   "No difference": [
+    0,
+    1
+   ],
+   "Unequal sizes": [
+    1.7333,
+    0.0107
+   ]
+  }
+ },
+ "ds-pizza-businesses": {
+  "hash": "7ce0def346bec1eb",
+  "columns": [
+   "city",
+   "pizza_places"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "Austin",
+     1
+    ],
+    [
+     "Boston",
+     1
+    ]
+   ],
+   "Upper case and spaces": [
+    [
+     "X",
+     2
+    ]
+   ],
+   "None": []
+  }
+ },
+ "ds-ppv-base-rate": {
+  "hash": "c7f4126f107a838f",
+  "tests": {
+   "Example": [
+    0.0902,
+    0.5,
+    0.9167
+   ],
+   "Perfect specificity": [
+    1
+   ],
+   "Coin-flip test": [
+    0.2,
+    0.7
+   ]
+  }
+ },
+ "ds-product-vs-square": {
+  "hash": "bf498cd7673e566e",
+  "tests": {
+   "Example": [
+    "49/4",
+    "91/6",
+    "35/12"
+   ],
+   "Coin-like": [
+    "9/4",
+    "5/2",
+    "1/4"
+   ],
+   "d20": [
+    "441/4",
+    "287/2",
+    "133/4"
+   ]
+  }
+ },
+ "ds-proportion-ci-compare": {
+  "hash": "86e5a27e65ded858",
+  "tests": {
+   "Example": [
+    [
+     0.3525,
+     0.5475,
+     0.3561,
+     0.5476
+    ],
+    [
+     -0.0455,
+     0.1455,
+     0.0089,
+     0.2361
+    ]
+   ],
+   "Zero and all": [
+    [
+     0,
+     0,
+     0,
+     0.2039
+    ],
+    [
+     1,
+     1,
+     0.7961,
+     1
+    ]
+   ],
+   "Large n": [
+    [
+     0.5112,
+     0.5308,
+     0.5112,
+     0.5308
+    ]
+   ]
+  }
+ },
+ "ds-rank-guests-by-age": {
+  "hash": "61ea7826d9afd68b",
+  "columns": [
+   "guest_id",
+   "age",
+   "rank"
+  ],
+  "tests": {
+   "Example": [
+    [
+     2,
+     51,
+     1
+    ],
+    [
+     6,
+     51,
+     1
+    ],
+    [
+     1,
+     34,
+     2
+    ],
+    [
+     3,
+     34,
+     2
+    ],
+    [
+     4,
+     22,
+     3
+    ],
+    [
+     5,
+     null,
+     null
+    ]
+   ],
+   "All same age": [
+    [
+     1,
+     40,
+     1
+    ],
+    [
+     2,
+     40,
+     1
+    ],
+    [
+     3,
+     40,
+     1
+    ]
+   ],
+   "All missing": [
+    [
+     1,
+     null,
+     null
+    ],
+    [
+     2,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "ds-robust-summary": {
+  "hash": "37fb5dca396cb298",
+  "columns": [
+   "region",
+   "n",
+   "mean",
+   "median",
+   "iqr",
+   "mad"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "EU",
+     4,
+     243.75,
+     27.5,
+     223.75,
+     5
+    ],
+    [
+     "US",
+     3,
+     12,
+     12,
+     2,
+     2
+    ]
+   ],
+   "Single order region": [
+    [
+     "A",
+     1,
+     5,
+     5,
+     0,
+     0
+    ],
+    [
+     "B",
+     2,
+     2,
+     2,
+     1,
+     1
+    ]
+   ],
+   "Constant values": [
+    [
+     "Z",
+     4,
+     7,
+     7,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "ds-rolling-anomaly": {
+  "hash": "899547c9f65f48a0",
+  "columns": [
+   "day",
+   "signups",
+   "z",
+   "anomaly"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "2024-01-01",
+     100,
+     null,
+     false
+    ],
+    [
+     "2024-01-02",
+     104,
+     null,
+     false
+    ],
+    [
+     "2024-01-03",
+     98,
+     null,
+     false
+    ],
+    [
+     "2024-01-04",
+     101,
+     null,
+     false
+    ],
+    [
+     "2024-01-05",
+     99,
+     null,
+     false
+    ],
+    [
+     "2024-01-06",
+     103,
+     null,
+     false
+    ],
+    [
+     "2024-01-07",
+     97,
+     null,
+     false
+    ],
+    [
+     "2024-01-08",
+     160,
+     23.29,
+     true
+    ],
+    [
+     "2024-01-09",
+     102,
+     -0.3,
+     false
+    ]
+   ],
+   "Flat baseline": [
+    [
+     "2024-02-01",
+     5,
+     null,
+     false
+    ],
+    [
+     "2024-02-02",
+     5,
+     null,
+     false
+    ],
+    [
+     "2024-02-03",
+     5,
+     null,
+     false
+    ],
+    [
+     "2024-02-04",
+     5,
+     null,
+     false
+    ],
+    [
+     "2024-02-05",
+     5,
+     null,
+     false
+    ],
+    [
+     "2024-02-06",
+     5,
+     null,
+     false
+    ],
+    [
+     "2024-02-07",
+     5,
+     null,
+     false
+    ],
+    [
+     "2024-02-08",
+     9,
+     null,
+     false
+    ]
+   ],
+   "Drop anomaly": [
+    [
+     "2024-03-01",
+     50,
+     null,
+     false
+    ],
+    [
+     "2024-03-02",
+     52,
+     null,
+     false
+    ],
+    [
+     "2024-03-03",
+     49,
+     null,
+     false
+    ],
+    [
+     "2024-03-04",
+     51,
+     null,
+     false
+    ],
+    [
+     "2024-03-05",
+     50,
+     null,
+     false
+    ],
+    [
+     "2024-03-06",
+     48,
+     null,
+     false
+    ],
+    [
+     "2024-03-07",
+     52,
+     null,
+     false
+    ],
+    [
+     "2024-03-08",
+     10,
+     -26.93,
+     true
+    ]
+   ]
+  }
+ },
+ "ds-running-new-users": {
+  "hash": "282c87265988a9ee",
+  "columns": [
+   "day",
+   "active",
+   "new",
+   "returning",
+   "cumulative_users"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "2024-01-01",
+     2,
+     2,
+     0,
+     2
+    ],
+    [
+     "2024-01-02",
+     2,
+     1,
+     1,
+     3
+    ],
+    [
+     "2024-01-04",
+     3,
+     1,
+     2,
+     4
+    ]
+   ],
+   "Duplicate rows": [
+    [
+     "2024-03-01",
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     "2024-03-02",
+     1,
+     0,
+     1,
+     1
+    ]
+   ],
+   "All new": [
+    [
+     "2024-01-01",
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     "2024-01-02",
+     1,
+     1,
+     0,
+     2
+    ],
+    [
+     "2024-01-03",
+     1,
+     1,
+     0,
+     3
+    ]
+   ]
+  }
+ },
+ "ds-salary-vs-dept-avg": {
+  "hash": "09bc338f37a111c1",
+  "columns": [
+   "department",
+   "name",
+   "salary",
+   "dept_avg",
+   "vs_avg"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "Eng",
+     "Ann",
+     120,
+     105,
+     15
+    ],
+    [
+     "Eng",
+     "Bob",
+     100,
+     105,
+     -5
+    ],
+    [
+     "Ops",
+     "Cy",
+     70,
+     70,
+     0
+    ],
+    [
+     "Eng",
+     "Dee",
+     95,
+     105,
+     -10
+    ]
+   ],
+   "Single-person department": [
+    [
+     "Solo",
+     "Q",
+     50,
+     50,
+     0
+    ]
+   ],
+   "Non-terminating mean": [
+    [
+     "X",
+     "a",
+     1,
+     1.33,
+     -0.33
+    ],
+    [
+     "X",
+     "b",
+     1,
+     1.33,
+     -0.33
+    ],
+    [
+     "X",
+     "c",
+     2,
+     1.33,
+     0.67
+    ]
+   ]
+  }
+ },
+ "ds-sample-ratio-mismatch": {
+  "hash": "2e1967ba7fe7ce4f",
+  "tests": {
+   "Example": [
+    14.5749,
+    0.0001,
+    "srm"
+   ],
+   "Healthy split": [
+    0.5,
+    0.4795,
+    "ok"
+   ],
+   "Three arms": [
+    2.0795,
+    0.3535,
+    "ok"
+   ]
+  }
+ },
+ "ds-sample-size-power": {
+  "hash": "3692cc9b4aeea6ab",
+  "tests": {
+   "Example": [
+    14751
+   ],
+   "Smaller lift": [
+    57763,
+    80682
+   ],
+   "Higher power": [
+    28162
+   ]
+  }
+ },
+ "ds-score-spread": {
+  "hash": "ff8bcb7b79ea73ab",
+  "columns": [
+   "spread"
+  ],
+  "tests": {
+   "Example": [
+    [
+     115
+    ]
+   ],
+   "One student": [
+    [
+     0
+    ]
+   ],
+   "Negative adjustments": [
+    [
+     2
+    ]
+   ]
+  }
+ },
+ "ds-session-length": {
+  "hash": "0f85193163f186cd",
+  "columns": [
+   "user_id",
+   "avg_seconds"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     600
+    ]
+   ],
+   "Exit before load ignored": [
+    [
+     3,
+     150
+    ]
+   ],
+   "Two exits keeps the first": [
+    [
+     4,
+     120
+    ]
+   ]
+  }
+ },
+ "ds-sessionize-clicks": {
+  "hash": "c0818ca3ed2965eb",
+  "columns": [
+   "user_id",
+   "session",
+   "start",
+   "events",
+   "duration_s"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     1,
+     "2024-01-01 10:00:00",
+     2,
+     600
+    ],
+    [
+     1,
+     2,
+     "2024-01-01 10:45:00",
+     2,
+     1500
+    ],
+    [
+     2,
+     1,
+     "2024-01-01 09:00:00",
+     1,
+     0
+    ],
+    [
+     2,
+     2,
+     "2024-01-01 12:00:00",
+     1,
+     0
+    ]
+   ],
+   "Exactly thirty minutes": [
+    [
+     3,
+     1,
+     "2024-01-01 00:00:00",
+     2,
+     1800
+    ],
+    [
+     3,
+     2,
+     "2024-01-01 01:00:01",
+     1,
+     0
+    ]
+   ],
+   "Unsorted": [
+    [
+     4,
+     1,
+     "2024-01-01 07:00:00",
+     1,
+     0
+    ],
+    [
+     4,
+     2,
+     "2024-01-01 08:00:00",
+     2,
+     1200
+    ]
+   ]
+  }
+ },
+ "ds-ship-decision": {
+  "hash": "6eacd41ab21aa3f2",
+  "tests": {
+   "Example": [
+    "ship",
+    []
+   ],
+   "Guardrail breach": [
+    "roll back",
+    [
+     "crash_rate",
+     "retention"
+    ]
+   ],
+   "SRM and inconclusive": [
+    "invalid",
+    [
+     "sample ratio mismatch"
+    ]
+   ]
+  }
+ },
+ "ds-simpsons-paradox": {
+  "hash": "437100c693b0bfd3",
+  "columns": [
+   "segment",
+   "rate_a",
+   "rate_b",
+   "winner",
+   "paradox"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "desktop",
+     0.75,
+     0.6667,
+     "A",
+     true
+    ],
+    [
+     "mobile",
+     0.1,
+     0,
+     "A",
+     true
+    ],
+    [
+     "ALL",
+     0.2857,
+     0.5714,
+     "B",
+     true
+    ]
+   ],
+   "No paradox": [
+    [
+     "x",
+     0.5,
+     1,
+     "B",
+     false
+    ],
+    [
+     "y",
+     0,
+     1,
+     "B",
+     false
+    ],
+    [
+     "ALL",
+     0.3333,
+     1,
+     "B",
+     false
+    ]
+   ],
+   "Tie segment": [
+    [
+     "p",
+     1,
+     1,
+     "tie",
+     false
+    ],
+    [
+     "q",
+     0,
+     0.5,
+     "B",
+     false
+    ],
+    [
+     "ALL",
+     0.5,
+     0.6667,
+     "B",
+     false
+    ]
+   ]
+  }
+ },
+ "ds-top-ranked-tracks": {
+  "hash": "a15a00c4f997e7e2",
+  "columns": [
+   "track",
+   "days_at_one"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "Drift",
+     2
+    ],
+    [
+     "Echo",
+     2
+    ],
+    [
+     "Alto",
+     1
+    ]
+   ],
+   "Fewer than three": [
+    [
+     "Solo",
+     1
+    ]
+   ],
+   "Ties at the cut": [
+    [
+     "A",
+     1
+    ],
+    [
+     "B",
+     1
+    ],
+    [
+     "C",
+     1
+    ]
+   ]
+  }
+ },
+ "ds-unique-neighbourhoods": {
+  "hash": "bf556a8cfcfa0c19",
+  "columns": [
+   "neighbourhood"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "Mission"
+    ],
+    [
+     "Soho"
+    ]
+   ],
+   "All missing but one": [
+    [
+     "Zed"
+    ]
+   ],
+   "Case is kept distinct": [
+    [
+     "East"
+    ],
+    [
+     "east"
+    ]
+   ]
+  }
+ },
+ "ds-vif": {
+  "hash": "356bc687cd3065dd",
+  "tests": {
+   "Example": [
+    [
+     551.99,
+     551.08,
+     1.06
+    ],
+    [
+     "sqft"
+    ]
+   ],
+   "Perfect collinearity": [
+    [
+     null,
+     null,
+     1.09
+    ],
+    [
+     "a"
+    ]
+   ],
+   "Independent features": [
+    [
+     2.78,
+     2.78
+    ],
+    []
+   ]
+  }
+ },
+ "ds-viz-annotate-peak": {
+  "hash": "fd37aa4322c447b2",
+  "tests": {
+   "Example": [
+    {
+     "title": "Requests per hour",
+     "xlabel": "hour",
+     "ylabel": "requests",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "requests",
+       "x": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "y": [
+        120,
+        180,
+        240,
+        210,
+        260,
+        190
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": [
+      "peak: 260 at 13:00"
+     ]
+    }
+   ],
+   "Tie keeps the first": [
+    {
+     "title": "Requests per hour",
+     "xlabel": "hour",
+     "ylabel": "requests",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "requests",
+       "x": [
+        1,
+        2,
+        3
+       ],
+       "y": [
+        50,
+        10,
+        50
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": [
+      "peak: 50 at 1:00"
+     ]
+    }
+   ],
+   "Single hour": [
+    {
+     "title": "Requests per hour",
+     "xlabel": "hour",
+     "ylabel": "requests",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "requests",
+       "x": [
+        0
+       ],
+       "y": [
+        7
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": [
+      "peak: 7 at 0:00"
+     ]
+    }
+   ]
+  }
+ },
+ "ds-viz-correlation-heatmap": {
+  "hash": "51b528fbd5351684",
+  "tests": {
+   "Example": [
+    {
+     "title": "Correlation",
+     "xlabel": "",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [],
+     "points": 1,
+     "xticklabels": [
+      "price",
+      "ads",
+      "sales"
+     ],
+     "legend": [],
+     "texts": [
+      "1.00",
+      "0.82",
+      "0.79",
+      "0.82",
+      "1.00",
+      "1.00",
+      "0.79",
+      "1.00",
+      "1.00"
+     ]
+    }
+   ],
+   "Perfect negatives": [
+    {
+     "title": "Correlation",
+     "xlabel": "",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [],
+     "points": 1,
+     "xticklabels": [
+      "a",
+      "b"
+     ],
+     "legend": [],
+     "texts": [
+      "1.00",
+      "-1.00",
+      "-1.00",
+      "1.00"
+     ]
+    }
+   ],
+   "Three uncorrelated-ish": [
+    {
+     "title": "Correlation",
+     "xlabel": "",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [],
+     "points": 1,
+     "xticklabels": [
+      "x",
+      "y",
+      "z"
+     ],
+     "legend": [],
+     "texts": [
+      "1.00",
+      "-0.30",
+      "-0.19",
+      "-0.30",
+      "1.00",
+      "-0.61",
+      "-0.19",
+      "-0.61",
+      "1.00"
+     ]
+    }
+   ]
+  }
+ },
+ "ds-viz-histogram-bins": {
+  "hash": "db3179e2c2d487a2",
+  "tests": {
+   "Example": [
+    {
+     "title": "Session length",
+     "xlabel": "minutes",
+     "ylabel": "sessions",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      3,
+      3,
+      2,
+      0,
+      1
+     ],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Exact multiple": [
+    {
+     "title": "Session length",
+     "xlabel": "minutes",
+     "ylabel": "sessions",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      1,
+      1,
+      1
+     ],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Single value": [
+    {
+     "title": "Session length",
+     "xlabel": "minutes",
+     "ylabel": "sessions",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      1
+     ],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-viz-log-scale": {
+  "hash": "15b96d82437b577b",
+  "tests": {
+   "Example": [
+    {
+     "title": "Users (log scale)",
+     "xlabel": "week",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "log",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "y": [
+        10,
+        40,
+        160,
+        700,
+        2900
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Linear range": [
+    {
+     "title": "Users",
+     "xlabel": "week",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2,
+        3
+       ],
+       "y": [
+        50,
+        60,
+        75
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Exactly 100x": [
+    {
+     "title": "Users (log scale)",
+     "xlabel": "week",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "log",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2
+       ],
+       "y": [
+        1,
+        100
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-viz-scatter-fit": {
+  "hash": "83cb5f04edeeea0e",
+  "tests": {
+   "Example": [
+    {
+     "title": "y = 1.99x + 1.05",
+     "xlabel": "spend",
+     "ylabel": "revenue",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "fit",
+       "x": [
+        1,
+        5
+       ],
+       "y": [
+        3.04,
+        11
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 5,
+     "xticklabels": [],
+     "legend": [
+      "fit"
+     ],
+     "texts": []
+    }
+   ],
+   "Negative slope": [
+    {
+     "title": "y = -1.98x + 10.07",
+     "xlabel": "spend",
+     "ylabel": "revenue",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "fit",
+       "x": [
+        0,
+        3
+       ],
+       "y": [
+        10.07,
+        4.13
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 4,
+     "xticklabels": [],
+     "legend": [
+      "fit"
+     ],
+     "texts": []
+    }
+   ],
+   "Noisy": [
+    {
+     "title": "y = 1.08x + -3.40",
+     "xlabel": "spend",
+     "ylabel": "revenue",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "fit",
+       "x": [
+        10,
+        60
+       ],
+       "y": [
+        7.429,
+        61.571
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 6,
+     "xticklabels": [],
+     "legend": [
+      "fit"
+     ],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-viz-seaborn-bar": {
+  "hash": "96ef7f6195d49e22",
+  "tests": {
+   "Example": [
+    {
+     "title": "Orders by weekday",
+     "xlabel": "weekday",
+     "ylabel": "orders",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      7,
+      6,
+      2,
+      9
+     ],
+     "points": 0,
+     "xticklabels": [
+      "Mon",
+      "Wed",
+      "Fri",
+      "Sun"
+     ],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "All days": [
+    {
+     "title": "Orders by weekday",
+     "xlabel": "weekday",
+     "ylabel": "orders",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ],
+     "points": 0,
+     "xticklabels": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "One day": [
+    {
+     "title": "Orders by weekday",
+     "xlabel": "weekday",
+     "ylabel": "orders",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      10
+     ],
+     "points": 0,
+     "xticklabels": [
+      "Tue"
+     ],
+     "legend": [],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-viz-small-multiples": {
+  "hash": "f599c64e392bbfad",
+  "tests": {
+   "Example": [
+    {
+     "title": "APAC",
+     "xlabel": "month",
+     "ylabel": "users",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2,
+        3
+       ],
+       "y": [
+        2,
+        5,
+        9
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    },
+    {
+     "title": "EU",
+     "xlabel": "month",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2,
+        3
+       ],
+       "y": [
+        10,
+        14,
+        19
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    },
+    {
+     "title": "US",
+     "xlabel": "month",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2,
+        3
+       ],
+       "y": [
+        30,
+        28,
+        35
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Single region": [
+    {
+     "title": "X",
+     "xlabel": "month",
+     "ylabel": "users",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2
+       ],
+       "y": [
+        3,
+        4
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Unsorted months": [
+    {
+     "title": "A",
+     "xlabel": "month",
+     "ylabel": "users",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2,
+        3
+       ],
+       "y": [
+        4,
+        2,
+        6
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    },
+    {
+     "title": "B",
+     "xlabel": "month",
+     "ylabel": "",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "users",
+       "x": [
+        1,
+        2,
+        3
+       ],
+       "y": [
+        3,
+        5,
+        1
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-viz-sorted-bars": {
+  "hash": "0e11a262bcd7b88d",
+  "tests": {
+   "Example": [
+    {
+     "title": "Top categories",
+     "xlabel": "",
+     "ylabel": "revenue",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      200,
+      150,
+      95,
+      95,
+      95
+     ],
+     "points": 0,
+     "xticklabels": [
+      "garden",
+      "books",
+      "games",
+      "tools",
+      "toys"
+     ],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Fewer than five": [
+    {
+     "title": "Top categories",
+     "xlabel": "",
+     "ylabel": "revenue",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      2,
+      1
+     ],
+     "points": 0,
+     "xticklabels": [
+      "b",
+      "a"
+     ],
+     "legend": [],
+     "texts": []
+    }
+   ],
+   "Ties at the cut": [
+    {
+     "title": "Top categories",
+     "xlabel": "",
+     "ylabel": "revenue",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "points": 0,
+     "xticklabels": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ],
+     "legend": [],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-viz-stacked-share": {
+  "hash": "93347ed5d40b1c48",
+  "tests": {
+   "Example": [
+    {
+     "title": "Traffic share",
+     "xlabel": "",
+     "ylabel": "share",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      0.3,
+      0.6,
+      0.2,
+      0,
+      0.5,
+      0.4
+     ],
+     "points": 0,
+     "xticklabels": [
+      "2024-01",
+      "2024-02"
+     ],
+     "legend": [
+      "ads",
+      "email",
+      "seo"
+     ],
+     "texts": []
+    }
+   ],
+   "One channel": [
+    {
+     "title": "Traffic share",
+     "xlabel": "",
+     "ylabel": "share",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      1,
+      1
+     ],
+     "points": 0,
+     "xticklabels": [
+      "2024-04",
+      "2024-05"
+     ],
+     "legend": [
+      "seo"
+     ],
+     "texts": []
+    }
+   ],
+   "Duplicates summed": [
+    {
+     "title": "Traffic share",
+     "xlabel": "",
+     "ylabel": "share",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [],
+     "bars": [
+      0.5,
+      0.5
+     ],
+     "points": 0,
+     "xticklabels": [
+      "m1"
+     ],
+     "legend": [
+      "a",
+      "b"
+     ],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-viz-trend-with-average": {
+  "hash": "7db15a6a40ff1733",
+  "tests": {
+   "Example": [
+    {
+     "title": "Revenue",
+     "xlabel": "day",
+     "ylabel": "revenue ($)",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "daily",
+       "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "y": [
+        100,
+        120,
+        90,
+        130,
+        110,
+        150,
+        95,
+        140,
+        160
+       ]
+      },
+      {
+       "label": "7-day avg",
+       "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "y": [
+        100,
+        110,
+        103.333,
+        110,
+        110,
+        116.667,
+        113.571,
+        119.286,
+        125
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [
+      "daily",
+      "7-day avg"
+     ],
+     "texts": []
+    }
+   ],
+   "Short series": [
+    {
+     "title": "Revenue",
+     "xlabel": "day",
+     "ylabel": "revenue ($)",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "daily",
+       "x": [
+        0,
+        1
+       ],
+       "y": [
+        5,
+        7
+       ]
+      },
+      {
+       "label": "7-day avg",
+       "x": [
+        0,
+        1
+       ],
+       "y": [
+        5,
+        6
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [
+      "daily",
+      "7-day avg"
+     ],
+     "texts": []
+    }
+   ],
+   "Flat": [
+    {
+     "title": "Revenue",
+     "xlabel": "day",
+     "ylabel": "revenue ($)",
+     "xscale": "linear",
+     "yscale": "linear",
+     "lines": [
+      {
+       "label": "daily",
+       "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "y": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ]
+      },
+      {
+       "label": "7-day avg",
+       "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "y": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ]
+      }
+     ],
+     "bars": [],
+     "points": 0,
+     "xticklabels": [],
+     "legend": [
+      "daily",
+      "7-day avg"
+     ],
+     "texts": []
+    }
+   ]
+  }
+ },
+ "ds-weekly-resample": {
+  "hash": "3e1d2c093ee453d5",
+  "columns": [
+   "week",
+   "revenue",
+   "orders",
+   "active_days"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "2024-01-01",
+     37.5,
+     3,
+     2
+    ],
+    [
+     "2024-01-08",
+     0,
+     0,
+     0
+    ],
+    [
+     "2024-01-15",
+     0,
+     0,
+     0
+    ],
+    [
+     "2024-01-22",
+     40,
+     1,
+     1
+    ]
+   ],
+   "Sunday belongs to the previous week": [
+    [
+     "2024-03-04",
+     1,
+     1,
+     1
+    ],
+    [
+     "2024-03-11",
+     2,
+     1,
+     1
+    ]
+   ],
+   "Single order": [
+    [
+     "2024-07-15",
+     9.99,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "ds-welch-t-test": {
+  "hash": "7b9a1a8a85b484ab",
+  "tests": {
+   "Example": [
+    4.1153,
+    8.9868,
+    0.0026
+   ],
+   "Unequal spread": [
+    1.047,
+    4.0002,
+    0.3542
+   ],
+   "Identical means": [
+    0,
+    4,
+    1
+   ]
+  }
+ },
+ "ds-yoy-by-month": {
+  "hash": "e8a7dbc9b15d2402",
+  "columns": [
+   "month",
+   "sales",
+   "yoy"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "2023-01",
+     100,
+     null
+    ],
+    [
+     "2023-02",
+     80,
+     null
+    ],
+    [
+     "2023-03",
+     90,
+     null
+    ],
+    [
+     "2023-04",
+     0,
+     null
+    ],
+    [
+     "2023-05",
+     0,
+     null
+    ],
+    [
+     "2023-06",
+     0,
+     null
+    ],
+    [
+     "2023-07",
+     0,
+     null
+    ],
+    [
+     "2023-08",
+     0,
+     null
+    ],
+    [
+     "2023-09",
+     0,
+     null
+    ],
+    [
+     "2023-10",
+     0,
+     null
+    ],
+    [
+     "2023-11",
+     0,
+     null
+    ],
+    [
+     "2023-12",
+     0,
+     null
+    ],
+    [
+     "2024-01",
+     130,
+     0.3
+    ],
+    [
+     "2024-02",
+     60,
+     -0.25
+    ],
+    [
+     "2024-03",
+     90,
+     0
+    ]
+   ],
+   "Gap year": [
+    [
+     "2022-06",
+     10,
+     null
+    ],
+    [
+     "2022-07",
+     0,
+     null
+    ],
+    [
+     "2022-08",
+     0,
+     null
+    ],
+    [
+     "2022-09",
+     0,
+     null
+    ],
+    [
+     "2022-10",
+     0,
+     null
+    ],
+    [
+     "2022-11",
+     0,
+     null
+    ],
+    [
+     "2022-12",
+     0,
+     null
+    ],
+    [
+     "2023-01",
+     0,
+     null
+    ],
+    [
+     "2023-02",
+     0,
+     null
+    ],
+    [
+     "2023-03",
+     0,
+     null
+    ],
+    [
+     "2023-04",
+     0,
+     null
+    ],
+    [
+     "2023-05",
+     0,
+     null
+    ],
+    [
+     "2023-06",
+     12,
+     0.2
+    ],
+    [
+     "2023-07",
+     0,
+     null
+    ],
+    [
+     "2023-08",
+     5,
+     null
+    ]
+   ],
+   "Zero last year": [
+    [
+     "2023-01",
+     0,
+     null
+    ],
+    [
+     "2023-02",
+     0,
+     null
+    ],
+    [
+     "2023-03",
+     0,
+     null
+    ],
+    [
+     "2023-04",
+     0,
+     null
+    ],
+    [
+     "2023-05",
+     0,
+     null
+    ],
+    [
+     "2023-06",
+     0,
+     null
+    ],
+    [
+     "2023-07",
+     0,
+     null
+    ],
+    [
+     "2023-08",
+     0,
+     null
+    ],
+    [
+     "2023-09",
+     0,
+     null
+    ],
+    [
+     "2023-10",
+     0,
+     null
+    ],
+    [
+     "2023-11",
+     0,
+     null
+    ],
+    [
+     "2023-12",
+     0,
+     null
+    ],
+    [
+     "2024-01",
+     7,
+     null
+    ]
+   ]
+  }
+ },
+ "xds-cluster-robust-se": {
+  "hash": "2d60f133ab66088a",
+  "tests": {
+   "Example": [
+    1.12,
+    0.42,
+    0.694,
+    1.6138
+   ],
+   "Mixed cluster": [
+    "invalid",
+    "x"
+   ],
+   "Highly correlated clusters": [
+    3.245,
+    2.5405,
+    3.9701,
+    0.8174
+   ],
+   "Singleton clusters": [
+    2.5,
+    0.8333,
+    0.7607,
+    3.2863
+   ]
+  }
+ },
+ "xds-diff-in-diff": {
+  "hash": "392c8050f9d744f3",
+  "columns": [
+   "did",
+   "pre_slope",
+   "verdict"
+  ],
+  "tests": {
+   "Example": [
+    [
+     3.25,
+     0,
+     "parallel"
+    ]
+   ],
+   "Diverging pre-trend": [
+    [
+     4,
+     2,
+     "violated"
+    ]
+   ],
+   "Single pre period": [
+    [
+     3,
+     null,
+     "parallel"
+    ]
+   ],
+   "Many rows for one unit": [
+    [
+     5,
+     null,
+     "parallel"
+    ]
+   ]
+  }
+ },
+ "xds-exact-prob-b-beats-a": {
+  "hash": "596808e244e8a107",
+  "tests": {
+   "Example": [
+    0.9476,
+    0.5
+   ],
+   "Large traffic": [
+    0.9551
+   ],
+   "Control larger alpha": [
+    0.0713
+   ],
+   "Zero conversions": [
+    0.7381,
+    0.9377
+   ]
+  }
+ },
+ "xds-ffill-staleness": {
+  "hash": "8d42caed6c320db0",
+  "columns": [
+   "sensor",
+   "minute",
+   "value",
+   "age"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "t1",
+     "10:00",
+     20.7,
+     0
+    ],
+    [
+     "t1",
+     "10:01",
+     20.7,
+     1
+    ],
+    [
+     "t1",
+     "10:02",
+     20.7,
+     2
+    ],
+    [
+     "t1",
+     "10:03",
+     20.7,
+     3
+    ],
+    [
+     "t1",
+     "10:04",
+     null,
+     null
+    ],
+    [
+     "t1",
+     "10:05",
+     null,
+     null
+    ],
+    [
+     "t1",
+     "10:06",
+     21,
+     0
+    ],
+    [
+     "t2",
+     "10:01",
+     5,
+     0
+    ],
+    [
+     "t2",
+     "10:02",
+     5,
+     1
+    ],
+    [
+     "t2",
+     "10:03",
+     6,
+     0
+    ]
+   ],
+   "Exactly three minutes": [
+    [
+     "s",
+     "00:00",
+     1,
+     0
+    ],
+    [
+     "s",
+     "00:01",
+     1,
+     1
+    ],
+    [
+     "s",
+     "00:02",
+     1,
+     2
+    ],
+    [
+     "s",
+     "00:03",
+     1,
+     3
+    ],
+    [
+     "s",
+     "00:04",
+     2,
+     0
+    ]
+   ],
+   "Single reading": [
+    [
+     "z",
+     "23:59",
+     9,
+     0
+    ]
+   ],
+   "Null-only sensor ignored": [
+    [
+     "m",
+     "00:00",
+     3,
+     0
+    ],
+    [
+     "m",
+     "00:01",
+     3,
+     1
+    ],
+    [
+     "m",
+     "00:02",
+     3,
+     2
+    ],
+    [
+     "m",
+     "00:03",
+     3,
+     3
+    ],
+    [
+     "m",
+     "00:04",
+     null,
+     null
+    ],
+    [
+     "m",
+     "00:05",
+     4,
+     0
+    ]
+   ]
+  }
+ },
+ "xds-kaplan-meier": {
+  "hash": "bc266573bbe256e2",
+  "columns": [
+   "day",
+   "at_risk",
+   "churned",
+   "censored",
+   "survival"
+  ],
+  "tests": {
+   "Example": [
+    [
+     10,
+     6,
+     2,
+     0,
+     0.6667
+    ],
+    [
+     20,
+     4,
+     0,
+     1,
+     0.6667
+    ],
+    [
+     30,
+     3,
+     2,
+     0,
+     0.2222
+    ],
+    [
+     39,
+     1,
+     0,
+     1,
+     0.2222
+    ]
+   ],
+   "Censored tie at an event time": [
+    [
+     5,
+     3,
+     1,
+     1,
+     0.6667
+    ],
+    [
+     10,
+     1,
+     1,
+     0,
+     0
+    ]
+   ],
+   "Future churn is censored": [
+    [
+     2,
+     2,
+     1,
+     0,
+     0.5
+    ],
+    [
+     9,
+     1,
+     0,
+     1,
+     0.5
+    ]
+   ],
+   "Bad rows dropped": [
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "xds-markov-attribution": {
+  "hash": "4c86e5e690111408",
+  "tests": {
+   "Example": {
+    "email": 2.4,
+    "search": 2.4,
+    "social": 1.2
+   },
+   "Self loops": {
+    "a": 1.7857,
+    "b": 3.2143
+   },
+   "Single channel": {
+    "tv": 7
+   },
+   "Whitespace and long path": {
+    "ads": 0.8824,
+    "email": 1.2941,
+    "seo": 0.8235
+   }
+  }
+ },
+ "xds-merge-moments": {
+  "hash": "bdaa9a68f6b624ae",
+  "tests": {
+   "Example": [
+    8,
+    4.5,
+    9,
+    6,
+    25,
+    0.9915
+   ],
+   "Empty and singleton shards": [
+    3,
+    12,
+    2,
+    4,
+    1,
+    0.5
+   ],
+   "Huge offset": [
+    5,
+    1000000003,
+    7.4,
+    2.5,
+    5.3,
+    0.8928
+   ],
+   "Zero variance": [
+    2,
+    3,
+    3,
+    0,
+    0,
+    null
+   ],
+   "Single row overall": [
+    1,
+    4,
+    2,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "xds-merged-histogram-quantiles": {
+  "hash": "405d44d482370c19",
+  "tests": {
+   "Example": [
+    12.903,
+    62.5,
+    92.5
+   ],
+   "Single server": [
+    1.75,
+    3.333,
+    7
+   ],
+   "Disjoint ranges": [
+    5,
+    150
+   ],
+   "All zero": [
+    null
+   ]
+  }
+ },
+ "xds-msprt-always-valid": {
+  "hash": "89aa2d16ed7dc923",
+  "tests": {
+   "Example": [
+    11,
+    0.0223
+   ],
+   "Null stream never stops": [
+    null,
+    1
+   ],
+   "Overflow guard": [
+    3,
+    0
+   ],
+   "Shifted null": [
+    null,
+    1
+   ]
+  }
+ },
+ "xds-point-in-time-features": {
+  "hash": "e4fdd8805ba10391",
+  "columns": [
+   "user_id",
+   "label_time",
+   "spend_30d",
+   "tickets"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "2024-03-01 00:00:00",
+     120,
+     2
+    ],
+    [
+     2,
+     "2024-03-01 00:00:00",
+     null,
+     null
+    ],
+    [
+     1,
+     "2024-04-01 00:00:00",
+     150,
+     5
+    ]
+   ],
+   "Duplicate labels": [
+    [
+     3,
+     "2024-01-05 00:00:00",
+     null,
+     1
+    ],
+    [
+     3,
+     "2024-01-05 00:00:00",
+     null,
+     1
+    ]
+   ],
+   "Same valid_from, later record wins": [
+    [
+     4,
+     "2024-06-01 12:00:00",
+     2,
+     null
+    ]
+   ],
+   "User without features": [
+    [
+     9,
+     "2024-01-01 00:00:00",
+     null,
+     null
+    ],
+    [
+     5,
+     "2024-01-01 00:00:00",
+     7,
+     null
+    ]
+   ]
+  }
+ }
+}

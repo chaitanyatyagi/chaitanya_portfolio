@@ -10,7 +10,7 @@
 // topics: the track's full skill taxonomy — every problem's `topics` must come from it.
 //
 // Problem tag vocabulary (see docs §8.12):
-//   difficulty  Easy | Medium | Hard           → base points 10 | 20 | 40
+//   difficulty  Easy | Medium | Hard | Extreme → base points 10 | 20 | 40 | 80 (Extreme = DataDrill Originals)
 //   topics      skills, from the track taxonomy below
 //   patterns    reusable technique, shared across tracks, e.g. 'Top-N per group',
 //               'Latest record per key', 'Filter → join → aggregate'
@@ -71,12 +71,33 @@ export const TRACKS = [
     ],
   },
   {
-    id: 'pandas', title: 'Pandas', short: 'Pandas', kind: 'editor', status: 'live', icon: 'pandas', course: null,
-    blurb: 'Clean, join, reshape and aggregate DataFrames — the analyst and DE workhorse, graded on the output frame.',
+    id: 'datasci', title: 'Data Science', short: 'Data Science', kind: 'editor', status: 'live', icon: 'pandas', course: null,
+    blurb: 'The data-scientist core: pandas and NumPy wrangling, probability, statistics, A/B testing, time series and charts — graded on real outputs.',
     topics: [
+      // pandas
       'Selection & Filtering', 'Missing Data', 'GroupBy & Aggregation', 'Merge & Join', 'Reshaping (Pivot / Melt)',
       'Sorting & Ranking', 'Deduplication', 'Datetime', 'String Methods', 'Window & Rolling', 'Apply & Vectorization',
       'Data Cleaning',
+      // NumPy
+      'NumPy Arrays & Broadcasting', 'Linear Algebra',
+      // statistics & experimentation
+      'Probability', 'Simulation (Monte Carlo)', 'Descriptive Statistics', 'Hypothesis Testing',
+      'Confidence Intervals & Bootstrap', 'A/B Testing & Experiments', 'Regression Analysis', 'Time Series',
+      // communication
+      'Visualization (matplotlib / seaborn)', 'Product Analytics',
+    ],
+  },
+  {
+    id: 'mlai', title: 'ML & AI', short: 'ML & AI', kind: 'editor', status: 'live', icon: 'bulb', course: null,
+    blurb: 'Machine learning from first principles in NumPy, scikit-learn workflows and evaluation, deep learning, NLP and the LLM / RAG building blocks AI interviews make you code.',
+    topics: [
+      // math & classical ML
+      'Linear Algebra', 'Probability & Statistics', 'ML from Scratch (NumPy)', 'scikit-learn Workflows', 'Feature Engineering', 'Model Evaluation & Metrics',
+      'Regression Models', 'Classification Models', 'Trees & Ensembles', 'Clustering', 'Dimensionality Reduction',
+      'Optimization',
+      // deep learning & AI
+      'Deep Learning (NumPy)', 'NLP', 'LLMs & Generative AI', 'Retrieval & RAG', 'Recommender Systems',
+      'Responsible AI & Monitoring',
     ],
   },
   {
@@ -85,15 +106,23 @@ export const TRACKS = [
     topics: [
       'Text Search (grep)', 'Field Extraction (cut / awk)', 'Sorting & Counting', 'Stream Editing (sed / tr)',
       'Pipes & Redirection', 'Variables & Loops', 'Conditionals & Exit Codes', 'Log Analysis', 'CSV Processing',
-      'JSON (jq)', 'File Operations',
+      'JSON (jq)', 'File Operations', 'awk Programming', 'Parameter Expansion & Arrays', 'Functions & Scripts',
+      'Text Joins (join / paste / comm)', 'Date & Time', 'Report Formatting (printf / column)', 'Data Validation',
+      'Regular Expressions',
     ],
   },
   {
-    id: 'data-modeling', title: 'Data Modeling', short: 'Modeling', kind: 'design', status: 'soon', icon: 'model', course: 'patterns',
-    blurb: 'Design relational and dimensional models for real products — facts, dims, grain, SCDs.',
+    id: 'data-modeling', title: 'Data Modeling', short: 'Modeling', kind: 'editor', status: 'live', icon: 'model', course: 'patterns',
+    blurb: 'Relational, dimensional, NoSQL and real-time models plus the DBMS internals SDE rounds ask about — interactive drills graded by computation, not guesswork.',
     topics: [
-      'Normalization', 'ER Modeling', 'Star Schema', 'Snowflake Schema', 'Fact Grain', 'SCD Types',
-      'Bridge Tables', 'Data Vault', 'Many-to-Many',
+      // relational & OLTP
+      'ER Modeling', 'Normalization & Keys', 'Constraints & Integrity', 'Indexing & Physical Design',
+      // analytical
+      'Dimensional Modeling', 'Warehouse & Lakehouse', 'Streaming & Events',
+      // distributed, NoSQL & real-time
+      'Key-Value & Wide-Column', 'Document, Graph & Search', 'Real-time OLAP', 'Distributed Databases',
+      // DBMS internals
+      'Storage & Query Processing', 'Transactions & Concurrency', 'Recovery & Durability',
     ],
   },
   {

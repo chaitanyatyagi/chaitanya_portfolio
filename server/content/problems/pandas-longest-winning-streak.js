@@ -1,6 +1,6 @@
 export default {
   id: 'longest-winning-streak',
-  track: 'pandas',
+  track: 'datasci',
   title: 'Longest Winning Streak',
   difficulty: 'Hard',
   topics: ['Window & Rolling', 'Sorting & Ranking', 'GroupBy & Aggregation', 'Apply & Vectorization'],

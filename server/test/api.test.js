@@ -287,7 +287,7 @@ test('end to end: a real grader grades a submission, hides hidden-test data, unl
 });
 
 async function waitFor(c, id) {
-  for (let i = 0; i < 200; i++) {
+  for (let i = 0; i < 400; i++) {
     const r = await c('GET', `/api/submissions/${id}`);
     if (r.body.submission.status === 'done' || r.body.submission.status === 'failed') return r.body.submission;
     await new Promise((res) => setTimeout(res, 300));
@@ -300,7 +300,7 @@ async function waitFor(c, id) {
 function startGrader() {
   return spawn(process.execPath, [path.join('grader', 'index.js')], {
     cwd: SERVER_DIR,
-    env: { ...process.env, NODE_ENV: 'test', GRADER_WARM_PYTHON: '0', GRADER_WARM_PYSPARK: '0', GRADER_WARM_PANDAS: '0',
+    env: { ...process.env, NODE_ENV: 'test', GRADER_WARM_PYTHON: '0', GRADER_WARM_PYSPARK: '0', GRADER_WARM_DATASCI: '0',
       GRADER_WARM_SQL: '1', GRADER_WARM_SHELL: '1', GRADER_POLL_MS: '300' },
     stdio: 'ignore',
   });
@@ -378,7 +378,7 @@ test('points: 100% / 50% / 0% by attempt, 0 after viewing the solution, awarded 
   }
 });
 
-test('shell and pandas tracks grade end to end; shell scripts are sandboxed', { timeout: 180_000 }, async () => {
+test('shell and data-science tracks grade end to end; shell scripts are sandboxed', { timeout: 180_000 }, async () => {
   const grader = startGrader();
   try {
     const { c } = await signedIn();
@@ -400,6 +400,45 @@ def solve(customers, orders):
 `);
     assert.equal(pd.verdict, 'Accepted');
     assert.equal(pd.passed, 6);
+  } finally {
+    grader.kill('SIGTERM');
+  }
+});
+
+test('data modeling: canvas schemas and drawn graphs grade by computation; answer keys stay hidden', { timeout: 120_000 }, async () => {
+  const grader = startGrader();
+  try {
+    const { c } = await signedIn();
+    const { table, doc } = await import('../content/problems/data-modeling/define.js');
+
+    // A relational case: the brief (data points, rules, "never" rules, queries) is visible; answers are not.
+    const detail = await c('GET', '/api/problems/dm-cinema-ticketing');
+    assert.equal(detail.body.problem.spec.format, 'schema');
+    assert.ok(detail.body.problem.spec.data.length >= 10);
+    assert.equal(detail.body.solution, null);
+    assert.ok(detail.body.problem.examples.every((e) => e.expected === true));
+
+    const tables = (bookingUniques) => doc(
+      table('film', 'table', ['film_id bigint pk', 'code text nn uq =movie_code', 'name text nn =movie_title', 'mins int nn =runtime']),
+      table('venue', 'table', ['venue_code text pk =cinema_code', 'name text nn =cinema_name', 'city text nn =city']),
+      table('auditorium', 'table', ['venue_code text pk fk:venue.venue_code', 'no int pk =screen_no', 'seats int nn =seat_count']),
+      table('screening', 'table', ['ref text pk =show_ref', 'film_id bigint nn fk:film.film_id', 'venue_code text nn fk:auditorium.venue_code', 'no int nn fk:auditorium.no', 'starts timestamptz nn =show_start'],
+        { uniques: [['venue_code', 'no', 'starts']] }),
+      table('ticket', 'table', ['ref text pk =booking_ref', 'screening_ref text nn fk:screening.ref', 'seat text nn =seat_label', 'email text nn =buyer_email', 'at timestamptz nn =booked_at', 'paid numeric nn =price_paid'],
+        bookingUniques ? { uniques: bookingUniques } : {}),
+    );
+    // No UNIQUE (show, seat): a seat could be sold twice — the failing check says so.
+    const bad = await submitAndWait(c, 'dm-cinema-ticketing', JSON.stringify(tables(null)));
+    assert.equal(bad.verdict, 'Wrong Answer');
+    assert.ok(bad.results.some((r) => r.status === 'failed' && /sold twice/.test(r.message)), 'should name the unenforced rule');
+    // A correct design that differs from the reference (natural composite keys, other names) passes.
+    assert.equal((await submitAndWait(c, 'dm-cinema-ticketing', JSON.stringify(tables([['screening_ref', 'seat']])))).verdict, 'Accepted');
+
+    // A drawn precedence graph with a cycle: the right edges and an empty order pass; a missing edge fails.
+    const edges = [['T1', 'T3'], ['T2', 'T1'], ['T3', 'T4'], ['T4', 'T2']];
+    assert.equal((await submitAndWait(c, 'dm-board-hidden-cycle', JSON.stringify({ edges, fields: { order: [] } }))).verdict, 'Accepted');
+    assert.equal((await submitAndWait(c, 'dm-board-hidden-cycle', JSON.stringify({ edges: edges.slice(1), fields: { order: ['T1', 'T3', 'T4', 'T2'] } }))).verdict, 'Wrong Answer');
+    assert.equal((await submitAndWait(c, 'dm-board-hidden-cycle', 'not json')).verdict, 'Runtime Error');
   } finally {
     grader.kill('SIGTERM');
   }
@@ -454,8 +493,9 @@ const groupSettings = { tracks: ['sql'], difficulties: ['Easy', 'Medium', 'Hard'
 
 test('contest creation: validation, feasibility and solo contests start immediately', async () => {
   const { c } = await signedIn();
-  const shellCount = PROBLEMS.filter((p) => p.track === 'shell').length;
-  const tooMany = await c('POST', '/api/contests', { mode: 'solo', tracks: ['shell'], difficulties: ['Easy', 'Medium', 'Hard'], count: 8, minutes: 30, pool: 'both' });
+  const shellCount = PROBLEMS.filter((p) => p.track === 'shell' && p.difficulty === 'Hard').length;
+  assert.ok(shellCount < 8, 'pick a slice with fewer than 8 problems for the feasibility check');
+  const tooMany = await c('POST', '/api/contests', { mode: 'solo', tracks: ['shell'], difficulties: ['Hard'], count: 8, minutes: 30, pool: 'both' });
   assert.equal(tooMany.status, 400);
   assert.match(tooMany.body.error.message, new RegExp(`Only ${shellCount} problems match`));
   assert.equal((await c('POST', '/api/contests', { ...groupSettings, mode: 'solo', topics: ['Not A Topic'] })).status, 400);
@@ -579,7 +619,7 @@ test('group contest end to end: invites, lobby, live standings with penalties, g
 
 test('every problem is served with complete tags, sourced company tags and no hidden-test leaks', async () => {
   const { c } = await signedIn();
-  for (const track of ['sql', 'python', 'pyspark', 'pandas', 'shell']) {
+  for (const track of ['sql', 'python', 'pyspark', 'datasci', 'mlai', 'shell', 'data-modeling']) {
     const list = await c('GET', `/api/problems?track=${track}`);
     assert.equal(list.status, 200);
     const fromContent = PROBLEMS.filter((p) => p.track === track);
@@ -612,7 +652,7 @@ test('contest validation: every bad input gets a specific, human message (never 
     [{}, 400, /Choose Solo or With friends|Pick at least one track/],
     [omit('tracks'), 400, /Pick at least one track/],
     [{ ...ok, tracks: [] }, 400, /Pick at least one track/],
-    [{ ...ok, tracks: ['cobol'] }, 400, /Tracks \(each item\) must be one of: sql, python, dsa, pyspark, pandas, shell/],
+    [{ ...ok, tracks: ['cobol'] }, 400, /Tracks \(each item\) must be one of: sql, python, dsa, pyspark, datasci, mlai, shell/],
     [omit('difficulties'), 400, /Pick at least one difficulty/],
     [{ ...ok, difficulties: ['Impossible'] }, 400, /Difficulty \(each item\) must be one of: Easy, Medium, Hard/],
     [omit('count'), 400, /Choose how many questions/],
@@ -632,7 +672,7 @@ test('contest validation: every bad input gets a specific, human message (never 
     [{ ...ok, invite: ['someone'] }, 400, /solo contest has no invitations/],
     [{ ...ok, mode: 'group', invite: ['bad name!'] }, 400, /Usernames are 3–24 letters/],
     [{ ...ok, mode: 'group', invite: ['nobody_called_this'] }, 400, /No user with username @nobody_called_this/],
-    [{ ...ok, tracks: ['pandas'], difficulties: ['Hard'], count: 8 }, 400, /Only 1 problem match/],
+    [{ ...ok, tracks: ['shell'], difficulties: ['Hard'], count: 8 }, 400, /Only 6 problems match/],
   ];
   for (const [body, status, message] of cases) {
     const r = await c('POST', '/api/contests', body);
@@ -724,4 +764,20 @@ test('interview prep: case studies with ordered parts, interview questions, case
   assert.deepEqual(detail.caseStudy, { id: r.body.caseStudies[0].id, part: 2 });
   assert.equal(detail.interview, true);
   assert.ok(detail.roles.length > 0);
+});
+
+test('Extreme DataDrill Originals: flagged in lists and details, worth 80 points, filterable in contests', async () => {
+  const { c } = await signedIn();
+  for (const track of ['sql', 'python', 'pyspark']) {
+    const { body } = await c('GET', `/api/problems?track=${track}`);
+    const extreme = body.problems.filter((p) => p.difficulty === 'Extreme');
+    assert.ok(extreme.length >= 15, `${track}: expected at least 15 Extreme problems`);
+    assert.ok(extreme.every((p) => p.original === true && p.points === 80), `${track}: Extreme problems must be originals worth 80`);
+    assert.ok(body.problems.filter((p) => p.difficulty !== 'Extreme').every((p) => p.original === false));
+  }
+  const detail = await c('GET', '/api/problems/xt-fifo-cogs');
+  assert.equal(detail.body.problem.original, true);
+  assert.equal(detail.body.problem.difficulty, 'Extreme');
+  const contest = await c('POST', '/api/contests', { mode: 'solo', tracks: ['sql'], difficulties: ['Extreme'], count: 2, minutes: 30, pool: 'both' });
+  assert.equal(contest.status, 201, JSON.stringify(contest.body));
 });

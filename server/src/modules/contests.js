@@ -36,6 +36,7 @@ import { getCatalog } from '../content/store.js';
 import { CODE_TRACKS, POOLS, PENALTY_MS, pickProblems } from '../contests/rules.js';
 import { refreshStandings } from '../contests/standings.js';
 import { publicSubmission } from './submissions.js';
+import { DIFFICULTIES } from '../../../shared/content/difficulty.js';
 
 export const contestsRouter = express.Router();
 contestsRouter.use('/contests', requireAuth);
@@ -134,7 +135,7 @@ contestsRouter.get('/contests/options', handle(async (req, res) => {
     tracks: tracks.filter((t) => CODE_TRACKS.includes(t.id)).map((t) => ({
       id: t.id, title: t.title, icon: t.icon,
       topics: t.topics.map((name) => ({ name, problems: topicRows.find((r) => r.track_id === t.id && r.topic === name)?.n || 0 })),
-      problems: Object.fromEntries(['Easy', 'Medium', 'Hard'].map((d) => {
+      problems: Object.fromEntries(DIFFICULTIES.map((d) => {
         const r = rows.find((x) => x.track_id === t.id && x.difficulty === d);
         return [d, { total: r?.n || 0, solved: r?.solved || 0 }];
       })),
@@ -147,7 +148,7 @@ const createSchema = z.object({
   mode: z.enum(['solo', 'group'], { required_error: 'Choose Solo or With friends.' }),
   title: z.string().trim().max(80).optional(),
   tracks: z.array(z.enum(CODE_TRACKS), { required_error: 'Pick at least one track.' }).min(1, 'Pick at least one track.'),
-  difficulties: z.array(z.enum(['Easy', 'Medium', 'Hard']), { required_error: 'Pick at least one difficulty.' }).min(1, 'Pick at least one difficulty.'),
+  difficulties: z.array(z.enum(DIFFICULTIES), { required_error: 'Pick at least one difficulty.' }).min(1, 'Pick at least one difficulty.'),
   topics: z.array(z.string().trim().min(1).max(60)).max(40).default([]),
   count: z.number({ required_error: 'Choose how many questions.' }).int().min(1, 'Choose at least 1 question.').max(C.maxProblems, `A contest can have at most ${C.maxProblems} questions.`),
   minutes: z.number({ required_error: 'Choose a duration.' }).int().min(5, 'A contest lasts at least 5 minutes.').max(180, 'A contest lasts at most 180 minutes.'),

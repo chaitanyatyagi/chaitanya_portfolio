@@ -3,12 +3,13 @@ import { PlatformLayout, Icon } from '../platform/Shell.jsx';
 import { useApi } from '../lib/useApi.js';
 import { LoadState } from '../learn/components.jsx';
 import { Difficulty, StatusIcon } from '../practice/ui.jsx';
+import { DIFFICULTIES } from '../../shared/content/difficulty.js';
 
 // /interview — interview prep (docs §8.14): multi-part case studies and
 // interview-tagged questions, filterable by data role. Lists are public;
 // solving needs sign-in (the workspace handles that).
-const TRACK_LABEL = { sql: 'SQL', python: 'Python', dsa: 'DSA', pyspark: 'PySpark', pandas: 'pandas', shell: 'Shell' };
-const DIFFS = ['All', 'Easy', 'Medium', 'Hard'];
+const TRACK_LABEL = { sql: 'SQL', python: 'Python', dsa: 'DSA', pyspark: 'PySpark', datasci: 'Data Science', mlai: 'ML & AI', shell: 'Shell' };
+const DIFFS = ['All', ...DIFFICULTIES];
 
 export default function InterviewHome() {
   const { data, loading, error } = useApi('/interview');

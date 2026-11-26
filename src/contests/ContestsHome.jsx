@@ -5,6 +5,7 @@ import { api } from '../lib/api.js';
 import { useApi } from '../lib/useApi.js';
 import { LoadState } from '../learn/components.jsx';
 import { POOL_LABEL, TRACK_LABEL } from './useContest.js';
+import { DIFFICULTIES } from '../../shared/content/difficulty.js';
 
 // /contests — create a contest (solo or with friends), answer invitations,
 // and see your running and finished contests (docs §12).
@@ -32,7 +33,7 @@ export default function ContestsHome() {
   );
 }
 
-const DIFFS = ['Easy', 'Medium', 'Hard'];
+const DIFFS = DIFFICULTIES;
 const toggle = (set, v) => { const n = new Set(set); if (n.has(v)) n.delete(v); else n.add(v); return n; };
 
 function CreateContest() {

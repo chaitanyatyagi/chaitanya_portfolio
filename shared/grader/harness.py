@@ -60,7 +60,11 @@ def _norm(v):
         return sorted(items, key=repr) if isinstance(v, set) else items
     if hasattr(v, "asDict"):  # Spark Row nested in a cell
         return _norm(v.asDict())
-    if hasattr(v, "item"):  # numpy scalar
+    if hasattr(v, "columns") and hasattr(v, "to_dict"):  # pandas DataFrame → {column: [values]}
+        return {str(c): _norm(v[c].tolist()) for c in v.columns}
+    if hasattr(v, "tolist"):  # numpy scalar / ndarray, pandas Series / Index
+        return _norm(v.tolist())
+    if hasattr(v, "item"):
         return _norm(v.item())
     return str(v)
 

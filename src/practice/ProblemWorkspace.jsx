@@ -5,10 +5,11 @@ import { api } from '../lib/api.js';
 import { useApi, useCatalog } from '../lib/useApi.js';
 import { renderModuleHtml, LoadState } from '../learn/components.jsx';
 import { buildPayload, verdictOf } from '../../shared/grader/payload.js';
-import { engineOf } from '../../shared/grader/runtime.js';
+import { engineOf, modeOf, TABLE_MODES } from '../../shared/grader/runtime.js';
 import { pointsFor, ordinal } from '../../shared/grader/points.js';
 import CodeEditor from './CodeEditor.jsx';
 import { prepare, runTests, subscribe, runtimeLabel } from './runner/client.js';
+import ModelingWorkspace from './modeling/ModelingWorkspace.jsx';
 import { loadDraft, saveDraft, clearDraft } from './store.js';
 import { Difficulty, DataTable, ValueBlock } from './ui.jsx';
 
@@ -64,8 +65,11 @@ function useDrag(axis, onMove) {
 
 // --- Inputs / outputs of one test case -----------------------------------------
 
-const isTableTrack = (track) => track === 'sql' || track === 'pyspark' || track === 'pandas';
-
+const isTableProblem = (problem) => TABLE_MODES.has(modeOf(problem));
+// Data Modeling (mode 'model') has its own studio (modeling/ModelingWorkspace.jsx);
+// isDrill only guards the shared panes below.
+const isDrill = (problem) => modeOf(problem) === 'model';
+const isCanvas = () => false;
 function TextBlock({ text, empty = '(empty)' }) {
   return <pre className="pf-value pf-textout">{text === '' || text == null ? <span className="pf-null">{empty}</span> : text}</pre>;
 }
@@ -85,7 +89,7 @@ function CaseInput({ problem, test }) {
       </>
     );
   }
-  if (engineOf(problem.track) === 'python') {
+  if (modeOf(problem) === 'python') {
     const names = problem.signature.match(/\(([^)]*)\)/)[1].split(',').map((s) => s.split(':')[0].trim()).filter(Boolean);
     return test.args.map((arg, i) => (
       <div key={i} className="pf-io-block">
@@ -103,7 +107,7 @@ function CaseInput({ problem, test }) {
 
 function Expected({ problem, test }) {
   if (problem.track === 'shell') return <TextBlock text={test.expected} empty="(no output)" />;
-  return engineOf(problem.track) === 'python'
+  return modeOf(problem) === 'python'
     ? <ValueBlock value={test.expected} />
     : <DataTable columns={problem.outputColumns} rows={test.expected} />;
 }
@@ -117,6 +121,7 @@ function ProblemTags({ problem, state, solved }) {
     <div className="pf-ws-meta">
       <dl className="pf-spec">
         <div><dt>Level</dt><dd><Difficulty level={problem.difficulty} /></dd></div>
+        {problem.original && <div><dt>Series</dt><dd><span className="pf-seal-inline">DataDrill Original</span></dd></div>}
         <div><dt>Points</dt><dd>{problem.points}{solved && <i> · +{state.points} earned</i>}</dd></div>
         <div><dt>Acceptance</dt><dd>{s?.acceptance != null ? `${s.acceptance}%` : '—'}</dd></div>
         <div><dt>Solved by</dt><dd>{s?.solvers ?? 0}</dd></div>
@@ -219,7 +224,7 @@ function DescriptionTab({ problem, solved, state, contest, onOpenHints }) {
   const examples = problem.examples;
   return (
     <div className="pf-ws-doc">
-      <div className="pf-brief-kicker">{runtimeLabel(problem.track)}{problem.interview && <span className="pf-interview-tag">Interview</span>}</div>
+      <div className="pf-brief-kicker">{runtimeLabel(engineOf(problem.track))}{problem.interview && <span className="pf-interview-tag">Interview</span>}</div>
       {problem.caseStudy && <CaseStudyBanner problem={problem} inContest={Boolean(contest)} />}
       <h1 className="pf-ws-title">{problem.title}</h1>
       <ProblemTags problem={problem} state={state} solved={!contest && solved} />
@@ -253,7 +258,7 @@ function DescriptionTab({ problem, solved, state, contest, onOpenHints }) {
         </>
       )}
 
-      {examples.map((t, i) => (
+      {!isDrill(problem) && examples.map((t, i) => (
         <div key={t.name} className="pf-example">
           <h3 className="pf-ws-h3">Example {i + 1} <span className="pf-meta">· {t.name}</span></h3>
           <div className="pf-io-label">Input</div>
@@ -271,14 +276,22 @@ function DescriptionTab({ problem, solved, state, contest, onOpenHints }) {
         </button>
       )}
 
+      {isDrill(problem) ? (
+        <div className="pf-runtime-note">
+          Build your answer in the panel on the right. {examples.length > 0 ? <><b>Check</b> gives instant feedback on {examples.length} structural check{examples.length === 1 ? '' : 's'}; </> : ''}
+          <b>Submit</b> grades every check{problem.hiddenCount ? `, including ${problem.hiddenCount} hidden` : ''}. Grading is computed (normal forms, lossless joins, precedence graphs…) — any correct answer passes, not just ours.
+        </div>
+      ) : (
       <div className="pf-runtime-note">
         <b>Run</b> checks the {examples.length} examples instantly in your browser; <b>Submit</b> is graded on our servers
-        against those plus {problem.hiddenCount} hidden test{problem.hiddenCount === 1 ? '' : 's'}. Both use <b>{runtimeLabel(problem.track)}</b>.
+        against those plus {problem.hiddenCount} hidden test{problem.hiddenCount === 1 ? '' : 's'}. Both use <b>{runtimeLabel(engineOf(problem.track))}</b>.
         {problem.track === 'pyspark' && ' Most of pyspark.sql (DataFrame, functions, Window) is supported; RDDs and the Spark UI are not.'}
         {problem.track === 'sql' && ' DuckDB speaks a PostgreSQL-style dialect, including QUALIFY.'}
         {problem.track === 'shell' && ' Your script runs in a sandboxed bash with the input files in the current directory: grep, awk, sed, sort, uniq, cut, tr, jq and friends work; there is no network and no real processes.'}
-        {problem.track === 'pandas' && ' Return a DataFrame — the index is ignored, columns are compared by name and order.'}
+        {modeOf(problem) === 'pandas' && ' Return a DataFrame — the index is ignored, columns are compared by name and order.'}
+        {engineOf(problem.track) === 'datasci' && modeOf(problem) === 'python' && ' pandas, NumPy, SciPy, scikit-learn, matplotlib and seaborn are available; plots are checked by inspecting the figure, not the image.'}
       </div>
+      )}
     </div>
   );
 }
@@ -331,6 +344,7 @@ function SolutionTab({ problem, solution, onReveal, onUse }) {
     );
   }
   const lang = problem.track === 'sql' ? 'sql' : problem.track === 'shell' ? 'bash' : 'python';
+
   return (
     <div className="pf-ws-doc">
       <h2 className="pf-ws-title" style={{ fontSize: 22 }}>Approach</h2>
@@ -359,7 +373,7 @@ function SubmissionsTab({ list, onLoad }) {
             <span className={`pf-verdict-text is-${s.verdict ? verdictTone(s.verdict) : 'pending'}`}>{s.verdict || (s.status === 'queued' ? 'Queued' : 'Grading…')}</span>
             <span className="pf-meta">{s.total != null ? `${s.passed}/${s.total} tests` : '—'}{s.attemptNo ? ` · ${ordinal(s.attemptNo)} try` : ''}{s.pointsAwarded > 0 ? ` · +${s.pointsAwarded} pts` : ''}</span>
             <span className="pf-meta">{timeAgo(new Date(s.createdAt).getTime())}</span>
-            <button className="pf-text-btn" onClick={() => onLoad(s.code)}>Load code</button>
+            <button className="pf-text-btn" onClick={() => onLoad(s.code)}>Load</button>
           </div>
         ))}
       </div>
@@ -373,6 +387,14 @@ function TestcasesPane({ problem }) {
   const examples = problem.examples;
   const [idx, setIdx] = useState(0);
   const test = examples[idx];
+  if (isDrill(problem)) {
+    return (
+      <div className="pf-drill-checks">
+        {examples.map((t) => <div key={t.name}>✓ {t.name} <span className="pf-meta">· checked on Run</span></div>)}
+        <div className="pf-meta">+ {problem.hiddenCount} hidden check{problem.hiddenCount === 1 ? '' : 's'} on Submit</div>
+      </div>
+    );
+  }
   return (
     <>
       <div className="pf-case-pills">
@@ -427,17 +449,17 @@ function ResultPane({ problem, run, busy, runtime, pending, contest }) {
   const r = results[idx];
   // Visible results line up with the examples by name; hidden ones carry no data.
   const test = r.hidden ? null : problem.examples.find((t) => t.name === r.name);
-  const isTable = isTableTrack(problem.track);
+  const isTable = isTableProblem(problem);
   let visibleNo = 0;
-  const labels = results.map((res) => (res.hidden ? res.name.replace('Hidden test', 'Hidden') : res.name === 'All tests' ? 'All tests' : `Case ${++visibleNo}`));
+  const labels = results.map((res) => (res.hidden ? res.name.replace('Hidden test', 'Hidden') : res.name === 'All tests' || isDrill(problem) ? res.name : `Case ${++visibleNo}`));
 
   return (
     <>
       <div className="pf-verdict-row">
         <span className={`pf-verdict is-${verdictTone(verdict)}`}>{verdict}</span>
-        <span className="pf-meta">{passed} / {results.length} test cases passed · {totalMs.toFixed(0)} ms</span>
+        <span className="pf-meta">{passed} / {results.length} {isDrill(problem) ? 'checks' : 'test cases'} passed · {totalMs.toFixed(0)} ms</span>
       </div>
-      {verdict === 'Examples Passed' && <div className="pf-tip">All examples pass. Submit to grade against the hidden test cases too.</div>}
+      {verdict === 'Examples Passed' && <div className="pf-tip">{isDrill(problem) ? 'These checks pass. Submit to grade the hidden checks too.' : 'All examples pass. Submit to grade against the hidden test cases too.'}</div>}
       {run.mode === 'submit' && (
         <div className="pf-meta" style={{ marginBottom: 10 }}>
           Graded on the server · {problem.hiddenCount} hidden tests included
@@ -462,7 +484,9 @@ function ResultPane({ problem, run, busy, runtime, pending, contest }) {
       {r.message && <div className={`pf-result-msg is-${r.status}`}>{r.message}</div>}
       {r.traceback && r.traceback !== r.message && <pre className="pf-trace">{r.traceback}</pre>}
 
-      {r.hidden ? (
+      {isDrill(problem) ? (
+        r.status !== 'passed' && r.hidden && <div className="pf-tip">Hidden checks only say pass or fail — re-read the brief and your answer.</div>
+      ) : r.hidden ? (
         <div className="pf-tip">Hidden test cases don't reveal their input — re-read the edge cases in the problem statement.</div>
       ) : !test ? null : (
         <>
@@ -546,7 +570,12 @@ function ProblemLoader({ trackId, problemId }) {
 //   {id, code, title, points, penaltyMinutes, ended, bar, onSubmitted}
 // — no solution tab, a separate local-only draft (your practice draft is left
 // alone), submissions carry the contestId, and `bar` replaces the breadcrumbs.
-export function ProblemView({ data, setData, track, contest = null }) {
+export function ProblemView(props) {
+  if (props.data.problem.track === 'data-modeling') return <ModelingWorkspace {...props} />;
+  return <CodeProblemView {...props} />;
+}
+
+function CodeProblemView({ data, setData, track, contest = null }) {
   const { problem, state, solution } = data;
   const solved = state.status === 'solved';
   const submissionsList = useApi(contest
@@ -558,13 +587,15 @@ export function ProblemView({ data, setData, track, contest = null }) {
   const [code, setCode] = useState(() => loadDraft(draftKey) ?? (contest ? problem.starter : state.draft ?? problem.starter));
   const [leftTab, setLeftTab] = useState('description');
   const [consoleTab, setConsoleTab] = useState('cases');
-  const [dockOpen, setDockOpen] = useState(true);
+  const [dockOpen, setDockOpen] = useState(() => !isCanvas(problem));
   const [run, setRun] = useState(null);
   const [busy, setBusy] = useState(null);
   const [pending, setPending] = useState(null);
   const [runtime, setRuntime] = useState({ phase: 'idle', text: '' });
   const [confirmReset, setConfirmReset] = useState(false);
-  const [leftPct, setLeftPct] = useState(42);
+  const canvasFirst = isCanvas(problem);
+  const [leftPct, setLeftPct] = useState(canvasFirst ? 30 : 42);
+  const [briefOpen, setBriefOpen] = useState(true);
   const [consoleH, setConsoleH] = useState(300);
   const busyRef = useRef(false);
   const codeRef = useRef(code);
@@ -572,7 +603,7 @@ export function ProblemView({ data, setData, track, contest = null }) {
 
   useEffect(() => subscribe(setRuntime), []);
   // Warm the in-browser runtime (for Run) as soon as the problem opens.
-  useEffect(() => { prepare(problem.track).catch(() => {}); }, [problem.track]);
+  useEffect(() => { prepare(engineOf(problem.track)).catch(() => {}); }, [problem.track]);
 
   // Server draft sync: debounced while typing, flushed when the tab closes.
   const saveTimer = useRef(null);
@@ -682,7 +713,9 @@ export function ProblemView({ data, setData, track, contest = null }) {
   const submissionCount = submissionsList.data?.submissions.length || 0;
   const problemHref = (id) => `/practice/${problem.track}/${id}`;
 
-  const fileName = { sql: 'query.sql', python: 'solution.py', dsa: 'solution.py', pyspark: 'job.py', pandas: 'analysis.py', shell: 'script.sh' }[problem.track];
+  const fileName = { sql: 'query.sql', python: 'solution.py', dsa: 'solution.py', pyspark: 'job.py', datasci: 'analysis.py', mlai: 'model.py', shell: 'script.sh', 'data-modeling': 'answer' }[problem.track];
+  const drill = isDrill(problem);
+  const canRun = !drill || problem.examples.length > 0;
   const panels = [
     ['description', 'Brief', 'doc'],
     ...(contest ? [] : [['hints', 'Hints', 'bulb', problem.hints.length]]),
@@ -710,11 +743,11 @@ export function ProblemView({ data, setData, track, contest = null }) {
           </div>
         )}
 
-        <div className="pf-ws-main" style={{ '--left': `${leftPct}%` }}>
+        <div className={`pf-ws-main${briefOpen ? '' : ' is-brief-closed'}`} style={{ '--left': briefOpen ? `${leftPct}%` : '64px' }}>
           <section className="pf-ws-left pf-wb-left">
             <nav className="pf-wb-rail" aria-label="Problem panels">
               {panels.map(([id, label, icon, count]) => (
-                <button key={id} className={leftTab === id ? 'is-active' : ''} aria-pressed={leftTab === id} onClick={() => setLeftTab(id)} title={label}>
+                <button key={id} className={leftTab === id ? 'is-active' : ''} aria-pressed={leftTab === id} onClick={() => { if (canvasFirst && leftTab === id && briefOpen) setBriefOpen(false); else { setLeftTab(id); setBriefOpen(true); } }} title={canvasFirst && leftTab === id && briefOpen ? `Hide ${label.toLowerCase()}` : label}>
                   <Icon name={icon} size={18} />
                   <span>{label}</span>
                   {count > 0 && <i>{count}</i>}
@@ -722,7 +755,7 @@ export function ProblemView({ data, setData, track, contest = null }) {
               ))}
             </nav>
             <div className="pf-wb-panel">
-              <div className="pf-wb-panel-head">{panelTitle}</div>
+              <div className="pf-wb-panel-head">{panelTitle}{canvasFirst && <button type="button" className="pf-text-btn pf-brief-hide" onClick={() => setBriefOpen(false)} title="Give the canvas the whole width">Hide ‹</button>}</div>
               <div className="pf-ws-scroll">
                 <PanelBoundary resetKey={leftTab}>
                   {leftTab === 'description' && <DescriptionTab problem={problem} solved={solved} state={state} contest={contest} onOpenHints={() => setLeftTab('hints')} />}
@@ -734,27 +767,29 @@ export function ProblemView({ data, setData, track, contest = null }) {
             </div>
           </section>
 
-          <div className="pf-ws-gutter-x" onPointerDown={dragX} role="separator" aria-orientation="vertical" aria-label="Resize panels" />
+          {briefOpen && <div className="pf-ws-gutter-x" onPointerDown={dragX} role="separator" aria-orientation="vertical" aria-label="Resize panels" />}
 
           <section className="pf-ws-right" style={{ '--console': dockOpen ? `${consoleH}px` : '40px' }}>
             <div className="pf-wb-toolbar">
               <span className="pf-wb-file"><span className={`pf-wb-file-dot is-${engineOf(problem.track)}`} />{fileName}</span>
               <span className={`pf-runtime ${runtimeDot} pf-hide-sm`} title={runtime.text}>
-                <span className="pf-runtime-dot" />{runtime.text || runtimeLabel(problem.track)}
+                <span className="pf-runtime-dot" />{runtime.text || runtimeLabel(engineOf(problem.track))}
               </span>
               <span className="pf-wb-toolbar-right">
                 {confirmReset ? (
                   <span className="pf-confirm">
-                    Reset to starter?
+                    {drill ? 'Clear your answer?' : 'Reset to starter?'}
                     <button className="pf-text-btn" onClick={() => { clearDraft(draftKey); replaceCode(problem.starter); setConfirmReset(false); }}>Reset</button>
                     <button className="pf-text-btn" style={{ color: 'var(--muted)' }} onClick={() => setConfirmReset(false)}>Cancel</button>
                   </span>
                 ) : (
-                  <button className="pf-wb-icon-btn" title="Reset to starter code" onClick={() => setConfirmReset(true)}>↺</button>
+                  <button className="pf-wb-icon-btn" title={drill ? 'Clear your answer' : 'Reset to starter code'} onClick={() => setConfirmReset(true)}>↺</button>
                 )}
-                <button className="pf-wb-run" disabled={Boolean(busy)} onClick={() => execute('run')} title={`Run the examples (${MOD} ')`}>
-                  <Icon name="play" size={14} />{busy === 'run' ? 'Running…' : 'Run'}
+                {canRun && (
+                <button className="pf-wb-run" disabled={Boolean(busy)} onClick={() => execute('run')} title={drill ? 'Check the structural rules instantly' : `Run the examples (${MOD} ')`}>
+                  <Icon name="play" size={14} />{busy === 'run' ? 'Running…' : drill ? 'Check' : 'Run'}
                 </button>
+                )}
                 <button className="pf-wb-submit" disabled={Boolean(busy) || Boolean(contest?.ended)} onClick={() => execute('submit')} title={`Grade against every test (${MOD} ↵)`}>
                   <Icon name="upload" size={14} />{contest?.ended ? 'Contest over' : busy === 'submit' ? (pending?.status === 'running' ? 'Grading…' : 'Submitting…') : 'Submit'}
                 </button>
@@ -777,7 +812,7 @@ export function ProblemView({ data, setData, track, contest = null }) {
               <div className="pf-wb-dock-head">
                 <span className="pf-wb-dock-title">Output</span>
                 <div className="pf-wb-seg" role="tablist">
-                  <button role="tab" aria-selected={consoleTab === 'cases'} className={consoleTab === 'cases' ? 'is-active' : ''} onClick={() => { setConsoleTab('cases'); setDockOpen(true); }}>Examples</button>
+                  <button role="tab" aria-selected={consoleTab === 'cases'} className={consoleTab === 'cases' ? 'is-active' : ''} onClick={() => { setConsoleTab('cases'); setDockOpen(true); }}>{drill ? 'Checks' : 'Examples'}</button>
                   <button role="tab" aria-selected={consoleTab === 'result'} className={consoleTab === 'result' ? 'is-active' : ''} onClick={() => { setConsoleTab('result'); setDockOpen(true); }}>
                     Results{run?.verdict && <span className={`pf-dot is-${verdictTone(run.verdict)}`} />}
                   </button>
@@ -801,7 +836,7 @@ export function ProblemView({ data, setData, track, contest = null }) {
             <footer className="pf-wb-status">
               <span className={`pf-runtime ${runtimeDot}`}><span className="pf-runtime-dot" />{runtime.phase === 'ready' ? 'Runtime ready' : runtime.text || 'Runtime idle'}</span>
               <span className="pf-hide-sm">{saveState}</span>
-              <span className="pf-wb-status-keys pf-hide-sm">{MOD} ' run · {MOD} ↵ submit · Tab indents · {MOD}F search</span>
+              {!drill && <span className="pf-wb-status-keys pf-hide-sm">{MOD} ' run · {MOD} ↵ submit · Tab indents · {MOD}F search</span>}
             </footer>
           </section>
         </div>

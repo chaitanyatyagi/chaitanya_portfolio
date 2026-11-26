@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // One-time grader setup (like `npm install`; run at deploy/image build time):
-//   1. downloads the pure-Python wheels for the PySpark API (sqlframe and its
-//      PyPI-only dependencies) into grader/wheels/, pinned;
+//   1. downloads the pure-Python wheels (sqlframe + deps for PySpark, seaborn
+//      for the data-science engine) into grader/wheels/, pinned;
 //   2. warms Pyodide's package cache (duckdb, pytz, …) inside node_modules.
 // After this, sandboxes need NO network access at all — they run with
 // read-only filesystem permissions and load everything from local files.
@@ -18,6 +18,7 @@ const WHEELS = [
   ['sqlframe', '4.10.0'],
   ['sqlglot', '30.29.0'],   // sqlframe 4.10 requires sqlglot < 30.30
   ['prettytable', '3.18.0'],
+  ['seaborn', '0.13.2'],   // data-science engine (statistical plots)
 ];
 
 async function downloadWheel(name, version) {

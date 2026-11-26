@@ -1,0 +1,192 @@
+{
+ "dm-board-deadlock": {
+  "hash": "7f26dec906a3161f",
+  "tests": {
+   "Wait-for edges": true,
+   "Deadlock victim": true
+  }
+ },
+ "dm-board-hidden-cycle": {
+  "hash": "d6cb3dac5272aa4d",
+  "tests": {
+   "Conflict edges": true,
+   "Serial order": true
+  }
+ },
+ "dm-board-serializable-order": {
+  "hash": "9a89009b0af23368",
+  "tests": {
+   "Conflict edges": true,
+   "Serial order": true
+  }
+ },
+ "dm-cinema-ticketing": {
+  "hash": "f95421cadc8994ea",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Tables connected": true,
+   "“Never” rules enforced": true,
+   "Queries within their join budget": true,
+   "Each fact stored once": true,
+   "Primary keys identify rows": true,
+   "Every table in BCNF": true
+  }
+ },
+ "dm-clinic-spreadsheet-fix": {
+  "hash": "72eaec5af8c24d01",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Tables connected": true,
+   "Queries within their join budget": true,
+   "Each fact stored once": true,
+   "Primary keys identify rows": true,
+   "Every table in 3NF": true
+  }
+ },
+ "dm-course-registration": {
+  "hash": "5005469c385cf94c",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Tables connected": true,
+   "“Never” rules enforced": true,
+   "Queries within their join budget": true,
+   "Each fact stored once": true,
+   "Primary keys identify rows": true,
+   "Every table in BCNF": true
+  }
+ },
+ "dm-helpdesk-indexing": {
+  "hash": "f332276051c0a7ce",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Tables connected": true,
+   "Queries within their join budget": true,
+   "Each fact stored once": true,
+   "Primary keys identify rows": true,
+   "Every table in BCNF": true,
+   "Indexes serve the workload": true
+  }
+ },
+ "dm-nosql-cassandra-chat": {
+  "hash": "f42552635508e53c",
+  "tests": {
+   "Every data point stored": true,
+   "Every table has a partition key": true,
+   "Each access pattern is one query": true,
+   "No hot partitions": true
+  }
+ },
+ "dm-nosql-dynamo-orders": {
+  "hash": "261543c211c954ef",
+  "tests": {
+   "Every data point stored": true,
+   "Every table has a partition key": true,
+   "Each access pattern is one query": true,
+   "No hot partitions": true
+  }
+ },
+ "dm-nosql-mongo-catalog": {
+  "hash": "4b9def7118441a47",
+  "tests": {
+   "Every data point stored": true,
+   "Every table has a partition key": true,
+   "Each access pattern is one query": true,
+   "No hot partitions": true
+  }
+ },
+ "dm-nosql-pinot-merchant": {
+  "hash": "1b9fa4ee5b6eccb8",
+  "tests": {
+   "Every data point stored": true,
+   "Every table has a partition key": true,
+   "Each access pattern is one query": true,
+   "No hot partitions": true
+  }
+ },
+ "dm-nosql-sharded-saas": {
+  "hash": "54c7ce1ab83da2a8",
+  "tests": {
+   "Every data point stored": true,
+   "Every table has a partition key": true,
+   "Each access pattern is one query": true,
+   "No hot partitions": true
+  }
+ },
+ "dm-order-events-outbox": {
+  "hash": "b5edefc294ec8bb4",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Tables connected": true,
+   "“Never” rules enforced": true,
+   "Queries within their join budget": true,
+   "Each fact stored once": true,
+   "Primary keys identify rows": true,
+   "Every table in BCNF": true,
+   "Indexes serve the workload": true
+  }
+ },
+ "dm-wh-orders-fanout": {
+  "hash": "a323b608ad9e042d",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Facts hold the measures": true,
+   "Reports within their join budget": true,
+   "Each fact stored once": true,
+   "Grain without fan-out": true,
+   "Dimensions one join from a fact": true
+  }
+ },
+ "dm-wh-trips-scd2": {
+  "hash": "884e75494c5595bd",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Facts hold the measures": true,
+   "Reports within their join budget": true,
+   "Each fact stored once": true,
+   "Grain without fan-out": true,
+   "Dimensions one join from a fact": true,
+   "History kept where required": true
+  }
+ },
+ "xdm-board-aries": {
+  "hash": "6025778692d9957f",
+  "tests": {
+   "Losers": true,
+   "Redo start": true,
+   "Undo order": true
+  }
+ },
+ "xdm-multitenant-invoicing": {
+  "hash": "3079da4a8eefc9e6",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Tables connected": true,
+   "“Never” rules enforced": true,
+   "Queries within their join budget": true,
+   "Each fact stored once": true,
+   "Primary keys identify rows": true,
+   "Every table in BCNF": true
+  }
+ },
+ "xdm-wh-subscription-snapshot": {
+  "hash": "dd3f49acd57d9be9",
+  "tests": {
+   "Every data point stored": true,
+   "Foreign keys point at keys": true,
+   "Facts hold the measures": true,
+   "Reports within their join budget": true,
+   "Each fact stored once": true,
+   "Grain without fan-out": true,
+   "Dimensions one join from a fact": true,
+   "History kept where required": true
+  }
+ }
+}

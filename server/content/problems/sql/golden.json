@@ -7614,6 +7614,1050 @@
    ]
   }
  },
+ "xt-alert-throttle": {
+  "hash": "84ce5f80c0c92bfe",
+  "columns": [
+   "alert_id",
+   "kind",
+   "ts"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "cpu",
+     0
+    ],
+    [
+     3,
+     "cpu",
+     12
+    ],
+    [
+     5,
+     "cpu",
+     22
+    ],
+    [
+     6,
+     "disk",
+     3
+    ]
+   ],
+   "Dense burst": [
+    [
+     1,
+     "x",
+     0
+    ],
+    [
+     5,
+     "x",
+     10
+    ],
+    [
+     8,
+     "x",
+     20
+    ]
+   ],
+   "Same minute": [
+    [
+     1,
+     "y",
+     5
+    ],
+    [
+     3,
+     "y",
+     15
+    ]
+   ],
+   "Sparse": [
+    [
+     1,
+     "z",
+     0
+    ],
+    [
+     2,
+     "z",
+     100
+    ],
+    [
+     3,
+     "z",
+     200
+    ]
+   ]
+  }
+ },
+ "xt-asof-valid-quote": {
+  "hash": "f90f779b311d1b0c",
+  "columns": [
+   "trade_id",
+   "quote_ts",
+   "mid",
+   "status"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     8,
+     100,
+     "ok"
+    ],
+    [
+     2,
+     12,
+     null,
+     "stale"
+    ],
+    [
+     3,
+     null,
+     null,
+     "no_quote"
+    ]
+   ],
+   "Same-second quotes": [
+    [
+     1,
+     100,
+     10.2,
+     "ok"
+    ]
+   ],
+   "Only crossed quotes": [
+    [
+     1,
+     null,
+     null,
+     "no_quote"
+    ],
+    [
+     2,
+     52,
+     null,
+     "stale"
+    ]
+   ],
+   "Exactly five seconds is fresh": [
+    [
+     1,
+     10,
+     1.25,
+     "ok"
+    ],
+    [
+     2,
+     10,
+     null,
+     "stale"
+    ]
+   ]
+  }
+ },
+ "xt-bom-explosion": {
+  "hash": "49baf19196a2758e",
+  "columns": [
+   "material",
+   "units"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "rim",
+     20
+    ],
+    [
+     "spoke",
+     640
+    ],
+    [
+     "tube",
+     30
+    ]
+   ],
+   "Diamond counts both paths": [
+    [
+     "plate",
+     3
+    ],
+    [
+     "screw",
+     31
+    ]
+   ],
+   "Raw item ordered directly": [
+    [
+     "y",
+     5
+    ],
+    [
+     "z",
+     4
+    ]
+   ],
+   "Deep chain": [
+    [
+     "ore",
+     126
+    ]
+   ]
+  }
+ },
+ "xt-cheapest-route-recursive": {
+  "hash": "0aa70278ad1628ab",
+  "columns": [
+   "route",
+   "cost",
+   "legs"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "A>C>B>D",
+     170,
+     3
+    ]
+   ],
+   "Cheapest needs four legs (not allowed)": [
+    [
+     "A>E",
+     50,
+     1
+    ]
+   ],
+   "Unreachable": [],
+   "Tie broken by legs then name": [
+    [
+     "S>T",
+     30,
+     1
+    ]
+   ]
+  }
+ },
+ "xt-effective-sessions": {
+  "hash": "7f3ebf795ba68267",
+  "columns": [
+   "user_id",
+   "start_ts",
+   "stop_ts",
+   "duration"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     1,
+     9,
+     8
+    ],
+    [
+     1,
+     12,
+     20,
+     8
+    ],
+    [
+     2,
+     6,
+     null,
+     null
+    ]
+   ],
+   "Only noise": [],
+   "Starts pile up": [
+    [
+     4,
+     10,
+     40,
+     30
+    ],
+    [
+     4,
+     41,
+     null,
+     null
+    ]
+   ],
+   "Pings between sessions": [
+    [
+     5,
+     2,
+     3,
+     1
+    ],
+    [
+     5,
+     5,
+     9,
+     4
+    ]
+   ]
+  }
+ },
+ "xt-fifo-cogs": {
+  "hash": "062c41c49580396e",
+  "columns": [
+   "sale_id",
+   "cogs",
+   "unfilled"
+  ],
+  "tests": {
+   "Example": [
+    [
+     100,
+     16,
+     0
+    ],
+    [
+     101,
+     16,
+     0
+    ],
+    [
+     102,
+     40,
+     2
+    ]
+   ],
+   "Sale spans three lots": [
+    [
+     1,
+     12,
+     0
+    ]
+   ],
+   "Order of processing is by time, not id": [
+    [
+     40,
+     19,
+     0
+    ],
+    [
+     50,
+     2,
+     0
+    ]
+   ],
+   "Nothing purchased": [
+    [
+     1,
+     0,
+     3
+    ],
+    [
+     2,
+     5,
+     0
+    ]
+   ]
+  }
+ },
+ "xt-floored-wallet": {
+  "hash": "ec5ea94f4430d89d",
+  "columns": [
+   "account",
+   "ts",
+   "amount",
+   "applied",
+   "balance"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "a",
+     1,
+     10,
+     10,
+     10
+    ],
+    [
+     "a",
+     2,
+     -30,
+     -10,
+     0
+    ],
+    [
+     "a",
+     3,
+     5,
+     5,
+     5
+    ],
+    [
+     "a",
+     4,
+     -3,
+     -3,
+     2
+    ],
+    [
+     "a",
+     5,
+     -10,
+     -2,
+     0
+    ]
+   ],
+   "Starts with a withdrawal": [
+    [
+     "z",
+     1,
+     -5,
+     0,
+     0
+    ],
+    [
+     "z",
+     2,
+     7,
+     7,
+     7
+    ],
+    [
+     "z",
+     3,
+     -7,
+     -7,
+     0
+    ],
+    [
+     "z",
+     4,
+     -1,
+     0,
+     0
+    ]
+   ],
+   "Two accounts interleaved": [
+    [
+     "p",
+     1,
+     100,
+     100,
+     100
+    ],
+    [
+     "p",
+     2,
+     -40,
+     -40,
+     60
+    ],
+    [
+     "p",
+     3,
+     -70,
+     -60,
+     0
+    ],
+    [
+     "p",
+     4,
+     15,
+     15,
+     15
+    ],
+    [
+     "q",
+     1,
+     -1,
+     0,
+     0
+    ],
+    [
+     "q",
+     2,
+     20,
+     20,
+     20
+    ],
+    [
+     "q",
+     3,
+     -5,
+     -5,
+     15
+    ]
+   ],
+   "Never touches zero": [
+    [
+     "m",
+     1,
+     50,
+     50,
+     50
+    ],
+    [
+     "m",
+     2,
+     -10,
+     -10,
+     40
+    ],
+    [
+     "m",
+     3,
+     -10,
+     -10,
+     30
+    ]
+   ]
+  }
+ },
+ "xt-friend-triangles": {
+  "hash": "40ed49036b71aca0",
+  "columns": [
+   "user_id",
+   "triangles"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "Duplicates and reversed edges": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "Complete graph on four": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "A square has no triangle": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ]
+  }
+ },
+ "xt-grace-day-streak": {
+  "hash": "16ac89447aebaa3a",
+  "columns": [
+   "user_id",
+   "start_day",
+   "length"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "2024-01-01",
+     4
+    ],
+    [
+     2,
+     "2024-03-10",
+     1
+    ]
+   ],
+   "Two missed days break it": [
+    [
+     7,
+     "2024-05-04",
+     4
+    ]
+   ],
+   "Tie keeps the earliest": [
+    [
+     3,
+     "2024-01-01",
+     3
+    ]
+   ],
+   "Across a month boundary": [
+    [
+     4,
+     "2024-02-27",
+     6
+    ]
+   ]
+  }
+ },
+ "xt-kv-log-metrics": {
+  "hash": "855f9a2c5f0caf50",
+  "columns": [
+   "path",
+   "requests",
+   "errors",
+   "p50_ms"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "/home",
+     3,
+     1,
+     200
+    ],
+    [
+     "/search results",
+     1,
+     0,
+     80
+    ]
+   ],
+   "Lookalike keys": [
+    [
+     "/ok",
+     2,
+     1,
+     5
+    ]
+   ],
+   "Quoted value with equals sign": [
+    [
+     "/q?a=b c",
+     4,
+     1,
+     3
+    ]
+   ],
+   "No latency at all": [
+    [
+     "/x",
+     2,
+     0,
+     null
+    ]
+   ]
+  }
+ },
+ "xt-layering-cycles": {
+  "hash": "3aa09315f5486250",
+  "columns": [
+   "first_id",
+   "second_id",
+   "third_id"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "Amount grows": [],
+   "Ping-pong is not a triangle": [],
+   "Several chains share hops": [
+    [
+     1,
+     3,
+     4
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ]
+  }
+ },
+ "xt-org-rollup": {
+  "hash": "049180d9258fecf0",
+  "columns": [
+   "manager_id",
+   "reports",
+   "org_salary",
+   "depth"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     5,
+     620,
+     3
+    ],
+    [
+     2,
+     2,
+     180,
+     2
+    ],
+    [
+     3,
+     1,
+     90,
+     1
+    ],
+    [
+     4,
+     1,
+     80,
+     1
+    ]
+   ],
+   "Two separate trees": [
+    [
+     20,
+     3,
+     6,
+     2
+    ],
+    [
+     10,
+     1,
+     4,
+     1
+    ],
+    [
+     22,
+     1,
+     1,
+     1
+    ]
+   ],
+   "Flat team": [
+    [
+     1,
+     3,
+     3,
+     1
+    ]
+   ],
+   "Long chain": [
+    [
+     1,
+     4,
+     14,
+     4
+    ],
+    [
+     2,
+     3,
+     12,
+     3
+    ],
+    [
+     3,
+     2,
+     9,
+     2
+    ],
+    [
+     4,
+     1,
+     5,
+     1
+    ]
+   ]
+  }
+ },
+ "xt-pareto-share": {
+  "hash": "94fb5b4a142fc006",
+  "columns": [
+   "region",
+   "customers",
+   "top_k",
+   "pct_customers"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "EU",
+     4,
+     2,
+     50
+    ],
+    [
+     "US",
+     2,
+     2,
+     100
+    ]
+   ],
+   "Exactly 80 percent": [
+    [
+     "X",
+     4,
+     2,
+     50
+    ]
+   ],
+   "Refunds remove customers": [
+    [
+     "R",
+     2,
+     2,
+     100
+    ]
+   ],
+   "One customer": [
+    [
+     "S",
+     1,
+     1,
+     100
+    ]
+   ]
+  }
+ },
+ "xt-rising-runs": {
+  "hash": "d5ec06e50a59fd30",
+  "columns": [
+   "ticker",
+   "start_day",
+   "end_day",
+   "length"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "AB",
+     "2024-01-04",
+     "2024-01-09",
+     4
+    ]
+   ],
+   "Long halt": [
+    [
+     "H",
+     "2024-03-10",
+     "2024-03-12",
+     3
+    ]
+   ],
+   "Falling only": [
+    [
+     "F",
+     "2024-01-01",
+     "2024-01-01",
+     1
+    ]
+   ],
+   "Two tickers": [
+    [
+     "A",
+     "2024-01-01",
+     "2024-01-02",
+     2
+    ],
+    [
+     "B",
+     "2024-01-01",
+     "2024-01-05",
+     3
+    ]
+   ]
+  }
+ },
+ "xt-scd2-from-snapshots": {
+  "hash": "1b1da54750269445",
+  "columns": [
+   "customer_id",
+   "tier",
+   "valid_from",
+   "valid_to"
+  ],
+  "tests": {
+   "Example": [
+    [
+     1,
+     "gold",
+     "2024-01-01",
+     "2024-01-04"
+    ],
+    [
+     1,
+     "silver",
+     "2024-01-04",
+     null
+    ],
+    [
+     2,
+     "basic",
+     "2024-01-01",
+     "2024-01-02"
+    ],
+    [
+     2,
+     "plus",
+     "2024-01-02",
+     "2024-01-03"
+    ],
+    [
+     2,
+     "plus",
+     "2024-01-04",
+     null
+    ]
+   ],
+   "Flip-flop": [
+    [
+     5,
+     "a",
+     "2024-06-01",
+     "2024-06-02"
+    ],
+    [
+     5,
+     "b",
+     "2024-06-02",
+     "2024-06-03"
+    ],
+    [
+     5,
+     "a",
+     "2024-06-03",
+     null
+    ]
+   ],
+   "Late arrival and permanent delete": [
+    [
+     1,
+     "x",
+     "2024-01-01",
+     "2024-01-03"
+    ],
+    [
+     9,
+     "y",
+     "2024-01-02",
+     null
+    ]
+   ],
+   "Single snapshot": [
+    [
+     3,
+     "only",
+     "2024-02-02",
+     null
+    ]
+   ]
+  }
+ },
+ "xt-windowed-funnel": {
+  "hash": "1de7f7e2b64a273a",
+  "columns": [
+   "step",
+   "users"
+  ],
+  "tests": {
+   "Example": [
+    [
+     "view",
+     3
+    ],
+    [
+     "cart",
+     1
+    ],
+    [
+     "buy",
+     1
+    ]
+   ],
+   "Second attempt succeeds": [
+    [
+     "view",
+     1
+    ],
+    [
+     "cart",
+     1
+    ],
+    [
+     "buy",
+     1
+    ]
+   ],
+   "Buy after the deadline": [
+    [
+     "view",
+     2
+    ],
+    [
+     "cart",
+     2
+    ],
+    [
+     "buy",
+     1
+    ]
+   ],
+   "Nobody views": [
+    [
+     "view",
+     1
+    ],
+    [
+     "cart",
+     0
+    ],
+    [
+     "buy",
+     0
+    ]
+   ]
+  }
+ },
  "z-score-outliers": {
   "hash": "527ca21d148311d6",
   "columns": [

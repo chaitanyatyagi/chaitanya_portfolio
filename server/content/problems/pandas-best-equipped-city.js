@@ -1,6 +1,6 @@
 export default {
   id: 'best-equipped-city',
-  track: 'pandas',
+  track: 'datasci',
   title: 'Best-Equipped City',
   difficulty: 'Easy',
   topics: ['String Methods', 'GroupBy & Aggregation', 'Missing Data', 'Sorting & Ranking'],

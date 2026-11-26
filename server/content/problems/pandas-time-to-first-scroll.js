@@ -1,6 +1,6 @@
 export default {
   id: 'time-to-first-scroll',
-  track: 'pandas',
+  track: 'datasci',
   title: 'Time to First Scroll',
   difficulty: 'Medium',
   topics: ['Datetime', 'GroupBy & Aggregation', 'Merge & Join', 'Selection & Filtering'],

@@ -101,8 +101,13 @@ export const config = {
       sql: { concurrency: int('GRADER_SQL_CONCURRENCY', Math.max(1, Math.min(4, os.availableParallelism() >> 1))), warm: int('GRADER_WARM_SQL', 1) },
       python: { concurrency: int('GRADER_PYTHON_CONCURRENCY', Math.max(1, Math.min(4, os.availableParallelism() >> 1))), warm: int('GRADER_WARM_PYTHON', 2) },
       pyspark: { concurrency: int('GRADER_PYSPARK_CONCURRENCY', Math.max(1, Math.min(3, os.availableParallelism() >> 2))), warm: int('GRADER_WARM_PYSPARK', 2) },
-      pandas: { concurrency: int('GRADER_PANDAS_CONCURRENCY', Math.max(1, Math.min(3, os.availableParallelism() >> 2))), warm: int('GRADER_WARM_PANDAS', 1) },
+      // Data Science + ML & AI tracks (pandas, NumPy, SciPy, scikit-learn, matplotlib, seaborn).
+      // Loading scikit-learn + matplotlib needs a bigger V8 heap than the default
+      // sandbox limit (~1.4 GB RSS per sandbox), hence heapMb.
+      datasci: { concurrency: int('GRADER_DATASCI_CONCURRENCY', Math.max(1, Math.min(3, os.availableParallelism() >> 2))), warm: int('GRADER_WARM_DATASCI', 1), heapMb: int('GRADER_DATASCI_HEAP_MB', 2048) },
       shell: { concurrency: int('GRADER_SHELL_CONCURRENCY', 2), warm: int('GRADER_WARM_SHELL', 1) },
+      // Data Modeling drills: pure-JS checks of a JSON answer — tiny and fast.
+      model: { concurrency: int('GRADER_MODEL_CONCURRENCY', 2), warm: int('GRADER_WARM_MODEL', 1) },
     },
     // Restore Python sandboxes from a memory snapshot (~0.1s) instead of
     // booting the interpreter (~1s). Set to 0 to disable.

@@ -1,0 +1,4719 @@
+{
+ "ml-activations": {
+  "hash": "3b65808638f30593",
+  "tests": {
+   "Example": {
+    "relu": [
+     [
+      0,
+      0,
+      0,
+      0.5,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "sigmoid": [
+     [
+      0.1192,
+      0.3775,
+      0.5,
+      0.6225,
+      0.8808
+     ],
+     [
+      0.105,
+      0.235,
+      0.25,
+      0.235,
+      0.105
+     ]
+    ],
+    "gelu": [
+     [
+      -0.0454,
+      -0.1543,
+      0,
+      0.3457,
+      1.9546
+     ],
+     [
+      -0.0861,
+      0.1326,
+      0.5,
+      0.8674,
+      1.0861
+     ]
+    ]
+   },
+   "Large inputs": {
+    "softplus": [
+     [
+      0,
+      800
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "sigmoid": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "tanh": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "Leaky at zero": {
+    "leaky_relu": [
+     [
+      -0.01,
+      0,
+      1
+     ],
+     [
+      0.01,
+      1,
+      1
+     ]
+    ],
+    "relu": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "ml-adaboost-round": {
+  "hash": "8fe8142997bf481e",
+  "tests": {
+   "Example": {
+    "alphas": [
+     0.2027,
+     0.8047,
+     1.0986
+    ],
+    "weights": [
+     0.5,
+     0.2778,
+     0.0556,
+     0.0833,
+     0.0833
+    ],
+    "final_pred": [
+     -1,
+     1,
+     -1,
+     -1,
+     1
+    ]
+   },
+   "Perfect learner": {
+    "alphas": [
+     11.5129
+    ],
+    "weights": [
+     0.3333,
+     0.3333,
+     0.3333
+    ],
+    "final_pred": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "Worse than chance": {
+    "alphas": [
+     -0.5493
+    ],
+    "weights": [
+     0.1667,
+     0.1667,
+     0.5,
+     0.1667
+    ],
+    "final_pred": [
+     1,
+     1,
+     -1,
+     -1
+    ]
+   }
+  }
+ },
+ "ml-als-user-step": {
+  "hash": "c6d76eb760c60195",
+  "tests": {
+   "Example": {
+    "U": [
+     [
+      4.3503,
+      -0.2825
+     ],
+     [
+      3.5352,
+      0.5498
+     ],
+     [
+      -0.9822,
+      3.9166
+     ]
+    ],
+    "rmse": 0.3933
+   },
+   "User with no ratings": {
+    "U": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      2.6667
+     ]
+    ],
+    "rmse": 1.1785
+   },
+   "Strong regularisation": {
+    "U": [
+     [
+      0.098
+     ]
+    ],
+    "rmse": 4.902
+   }
+  }
+ },
+ "ml-average-precision": {
+  "hash": "2f373e6485047703",
+  "tests": {
+   "Example": [
+    0.8667,
+    1
+   ],
+   "Ties at the top": [
+    0.5833,
+    0.6667
+   ],
+   "No positives": [
+    null,
+    null
+   ]
+  }
+ },
+ "ml-batchnorm-layernorm": {
+  "hash": "e01bb046ff0a1fd2",
+  "tests": {
+   "Example": {
+    "bn_train": [
+     [
+      -1.2247,
+      -0.4629,
+      -0.508
+     ],
+     [
+      0,
+      1.3887,
+      1.397
+     ],
+     [
+      1.2247,
+      -0.9258,
+      -0.889
+     ]
+    ],
+    "bn_eval": [
+     [
+      0.4472,
+      1.344,
+      1.8459
+     ],
+     [
+      2.6833,
+      4.5062,
+      5.4419
+     ],
+     [
+      4.9193,
+      0.5534,
+      1.1267
+     ]
+    ],
+    "running_mean": [
+     0.4,
+     0.3,
+     0.4333
+    ],
+    "running_var": [
+     1.8,
+     1.6,
+     1.9333
+    ],
+    "ln": [
+     [
+      -1.2247,
+      0,
+      1.2247
+     ],
+     [
+      -1.2247,
+      0,
+      1.2247
+     ],
+     [
+      1.397,
+      -0.889,
+      -0.508
+     ]
+    ]
+   },
+   "Affine params": {
+    "bn_train": [
+     [
+      -1,
+      -1.5
+     ],
+     [
+      3,
+      -0.5
+     ]
+    ],
+    "bn_eval": [
+     [
+      -0.633,
+      -1.4082
+     ],
+     [
+      2.633,
+      -0.5918
+     ]
+    ],
+    "running_mean": [
+     1,
+     15
+    ],
+    "running_var": [
+     1.5,
+     37.5
+    ],
+    "ln": [
+     [
+      -1,
+      -0.5
+     ],
+     [
+      -1,
+      -0.5
+     ]
+    ]
+   },
+   "Batch of one": {
+    "bn_train": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bn_eval": [
+     [
+      2.846,
+      0.9487,
+      1.8974
+     ]
+    ],
+    "running_mean": [
+     0.3,
+     0.1,
+     0.2
+    ],
+    "running_var": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "ln": [
+     [
+      1.2247,
+      -1.2247,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "ml-beam-search": {
+  "hash": "e126b612119efd84",
+  "tests": {
+   "Example": [
+    [
+     "a",
+     "cat"
+    ],
+    -0.4594
+   ],
+   "Raw log-prob (alpha = 0)": [
+    [
+     "x",
+     "y"
+    ],
+    -0.6162
+   ],
+   "Max length cuts off": [
+    [
+     "a",
+     "a",
+     "a"
+    ],
+    0
+   ]
+  }
+ },
+ "ml-best-split-gini": {
+  "hash": "6f0ee75f125caef6",
+  "tests": {
+   "Example": [
+    0,
+    5.5,
+    0.5
+   ],
+   "Pure node": null,
+   "Second feature wins": [
+    1,
+    15,
+    0.5
+   ]
+  }
+ },
+ "ml-beyond-accuracy": {
+  "hash": "ca0d9e12ceaecefd",
+  "tests": {
+   "Example": [
+    [
+     [
+      0.6319,
+      3.2146
+     ],
+     [
+      0.0012,
+      1
+     ]
+    ],
+    [
+     0.3165,
+     2.1073
+    ]
+   ],
+   "Single-item list": [
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "Orthogonal items": [
+    [
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  }
+ },
+ "ml-bigram-perplexity": {
+  "hash": "0a3b04bd7eaefd23",
+  "tests": {
+   "Example": [
+    4.8503,
+    [
+     -6.0222,
+     -6.61
+    ]
+   ],
+   "Unknown words": [
+    3.7224,
+    [
+     -5.2575
+    ]
+   ],
+   "Seen sentence": [
+    1.0149,
+    [
+     -0.0444
+    ]
+   ]
+  }
+ },
+ "ml-bm25": {
+  "hash": "5fe6d867798709af",
+  "tests": {
+   "Example": [
+    [
+     0,
+     1.0592
+    ],
+    [
+     2,
+     1.0274
+    ]
+   ],
+   "No length normalisation": [
+    [
+     0,
+     0.3085
+    ],
+    [
+     1,
+     0.1823
+    ]
+   ],
+   "No matches": []
+  }
+ },
+ "ml-boosting-stumps": {
+  "hash": "f3b05f5a0b4ccf0a",
+  "tests": {
+   "Example": {
+    "train_mse": [
+     1.1051,
+     0.3257,
+     0.1309
+    ],
+    "pred": [
+     1.4604,
+     3.0823,
+     4.5573
+    ]
+   },
+   "Constant x": {
+    "train_mse": [
+     0.6667,
+     0.6667
+    ],
+    "pred": [
+     2
+    ]
+   },
+   "Learning rate one": {
+    "train_mse": [
+     0
+    ],
+    "pred": [
+     0,
+     10
+    ]
+   }
+  }
+ },
+ "ml-bpe-merges": {
+  "hash": "6cbdfa6a0db45ef0",
+  "tests": {
+   "Example": [
+    [
+     [
+      "e",
+      "s"
+     ],
+     [
+      "es",
+      "t"
+     ],
+     [
+      "est",
+      "</w>"
+     ],
+     [
+      "l",
+      "o"
+     ],
+     [
+      "lo",
+      "w"
+     ],
+     [
+      "e",
+      "w"
+     ]
+    ],
+    [
+     "low",
+     "est</w>"
+    ]
+   ],
+   "Early stop": [
+    [
+     [
+      "a",
+      "</w>"
+     ]
+    ],
+    [
+     "a",
+     "a</w>"
+    ]
+   ],
+   "Overlapping pairs": [
+    [
+     [
+      "a",
+      "a"
+     ],
+     [
+      "a",
+      "</w>"
+     ]
+    ],
+    [
+     "aa",
+     "aa",
+     "</w>"
+    ]
+   ]
+  }
+ },
+ "ml-calibration-ece": {
+  "hash": "5cdf3c3bcc782f5a",
+  "tests": {
+   "Example": {
+    "bins": [
+     [
+      0.1,
+      0,
+      1
+     ],
+     [
+      0.2833,
+      0.3333,
+      3
+     ],
+     [
+      0.65,
+      0.6667,
+      3
+     ],
+     [
+      0.9,
+      1,
+      3
+     ]
+    ],
+    "ece": 0.06,
+    "brier": 0.1385
+   },
+   "Perfectly calibrated bins": {
+    "bins": [
+     [
+      0.5,
+      0.5,
+      4
+     ]
+    ],
+    "ece": 0,
+    "brier": 0.25
+   },
+   "Overconfident": {
+    "bins": [
+     [
+      0.9525,
+      0.25,
+      4
+     ]
+    ],
+    "ece": 0.7025,
+    "brier": 0.6734
+   }
+  }
+ },
+ "ml-chunk-overlap": {
+  "hash": "b543536c592f26ae",
+  "tests": {
+   "Example": [
+    [
+     0,
+     "one two three four"
+    ],
+    [
+     3,
+     "four five six seven"
+    ],
+    [
+     6,
+     "seven eight nine ten"
+    ]
+   ],
+   "Exact fit": [
+    [
+     0,
+     "a b"
+    ],
+    [
+     2,
+     "c d"
+    ]
+   ],
+   "Bad overlap": {
+    "error": "overlap must be smaller than size"
+   },
+   "Empty text": []
+  }
+ },
+ "ml-cohens-kappa": {
+  "hash": "bf37c27bd7484c46",
+  "tests": {
+   "Example": [
+    0.4419,
+    0.7273
+   ],
+   "Chance-level agreement": [
+    0,
+    0
+   ],
+   "Perfect single label": [
+    1,
+    1
+   ]
+  }
+ },
+ "ml-column-transformer-pipeline": {
+  "hash": "631656a681f7a613",
+  "tests": {
+   "Example": [
+    [
+     "num__age",
+     "num__income",
+     "cat__plan_basic",
+     "cat__plan_pro"
+    ],
+    [
+     0.8055,
+     0.1414,
+     0.5788
+    ]
+   ],
+   "Single plan in train": [
+    [
+     "num__age",
+     "num__income",
+     "cat__plan_a"
+    ],
+    [
+     0.5
+    ]
+   ],
+   "Missing in every column": [
+    [
+     "num__age",
+     "num__income",
+     "cat__plan_x",
+     "cat__plan_y"
+    ],
+    [
+     0.6737
+    ]
+   ]
+  }
+ },
+ "ml-context-packing": {
+  "hash": "5125f33498eccd57",
+  "tests": {
+   "Example": {
+    "budget": 700,
+    "ids": [
+     "a1",
+     "a2"
+    ],
+    "used": 550
+   },
+   "Negative budget": {
+    "budget": -20,
+    "ids": [],
+    "used": 0
+   },
+   "Skip large, take small": {
+    "budget": 650,
+    "ids": [
+     "small"
+    ],
+    "used": 50
+   }
+  }
+ },
+ "ml-conv2d-forward": {
+  "hash": "7c7327d0066a1338",
+  "tests": {
+   "Example": [
+    [
+     [
+      4,
+      6,
+      0
+     ],
+     [
+      2,
+      4,
+      6
+     ],
+     [
+      0,
+      2,
+      4
+     ]
+    ]
+   ],
+   "Padding and stride": [
+    [
+     [
+      12.5,
+      16.5
+     ],
+     [
+      24.5,
+      28.5
+     ]
+    ]
+   ],
+   "Two channels, two filters": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    [
+     [
+      0,
+      -1
+     ],
+     [
+      -2,
+      -3
+     ]
+    ]
+   ]
+  }
+ },
+ "ml-cosine-retrieval": {
+  "hash": "210aec87bbf8c00f",
+  "tests": {
+   "Example": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.9939
+     ]
+    ],
+    [
+     [
+      1,
+      0.7809
+     ],
+     [
+      0,
+      0.7071
+     ]
+    ]
+   ],
+   "Zero vectors": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ],
+   "Threshold filters all": [
+    []
+   ]
+  }
+ },
+ "ml-cyclical-lag-features": {
+  "hash": "6f0d466f9dc15ae0",
+  "tests": {
+   "Example": [
+    [
+     -0.2588,
+     0.9659,
+     0,
+     1,
+     null,
+     null
+    ],
+    [
+     0,
+     1,
+     0.7818,
+     0.6235,
+     10,
+     10
+    ],
+    [
+     0,
+     -1,
+     0,
+     1,
+     null,
+     null
+    ],
+    [
+     0.2588,
+     0.9659,
+     0.7818,
+     0.6235,
+     12,
+     11
+    ],
+    [
+     0.5,
+     0.866,
+     0.7818,
+     0.6235,
+     9,
+     10.3333
+    ],
+    [
+     1,
+     0,
+     -0.7818,
+     0.6235,
+     5,
+     5
+    ]
+   ],
+   "Unsorted input": [
+    [
+     0.5,
+     -0.866,
+     0.7818,
+     0.6235,
+     1,
+     1
+    ],
+    [
+     0.5,
+     -0.866,
+     0,
+     1,
+     null,
+     null
+    ]
+   ],
+   "Single row": [
+    [
+     -1,
+     0,
+     -0.9749,
+     -0.2225,
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "ml-dbscan": {
+  "hash": "a3d7024da48a1406",
+  "tests": {
+   "Example": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "All noise": [
+    -1,
+    -1,
+    -1
+   ],
+   "Chain through cores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1
+   ],
+   "Shared border point": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "ml-fairness-gaps": {
+  "hash": "78fbec381e3af19e",
+  "tests": {
+   "Example": {
+    "groups": {
+     "a": [
+      0.6,
+      0.6667,
+      0.5,
+      5
+     ],
+     "b": [
+      0.2,
+      0.5,
+      0,
+      5
+     ]
+    },
+    "dp_gap": 0.4,
+    "eo_gap": 0.1667,
+    "fpr_gap": 0.5,
+    "di_ratio": 0.3333,
+    "four_fifths": false
+   },
+   "Nobody selected": {
+    "groups": {
+     "x": [
+      0,
+      0,
+      null,
+      1
+     ],
+     "y": [
+      0,
+      null,
+      0,
+      1
+     ]
+    },
+    "dp_gap": 0,
+    "eo_gap": 0,
+    "fpr_gap": 0,
+    "di_ratio": null,
+    "four_fifths": null
+   },
+   "Group without positives": {
+    "groups": {
+     "p": [
+      0.5,
+      null,
+      0.5,
+      2
+     ],
+     "q": [
+      1,
+      1,
+      null,
+      2
+     ]
+    },
+    "dp_gap": 0.5,
+    "eo_gap": 0,
+    "fpr_gap": 0,
+    "di_ratio": 0.5,
+    "four_fifths": false
+   }
+  }
+ },
+ "ml-gaussian-naive-bayes": {
+  "hash": "e63941fafaa19ea6",
+  "tests": {
+   "Example": {
+    "classes": [
+     0,
+     1
+    ],
+    "pred": [
+     0,
+     1,
+     0
+    ],
+    "proba": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0.6866,
+      0.3134
+     ]
+    ]
+   },
+   "Unequal priors": {
+    "classes": [
+     0,
+     1
+    ],
+    "pred": [
+     0
+    ],
+    "proba": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "Constant feature in a class": {
+    "classes": [
+     0,
+     1
+    ],
+    "pred": [
+     0,
+     1
+    ],
+    "proba": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "ml-gmm-em-step": {
+  "hash": "4121de3c74199a41",
+  "tests": {
+   "Example": {
+    "weights": [
+     0.4444,
+     0.5556
+    ],
+    "means": [
+     1.0251,
+     5.02
+    ],
+    "variances": [
+     0.0472,
+     0.0978
+    ],
+    "loglik": [
+     -19.3486,
+     -7.0154
+    ]
+   },
+   "Several steps": {
+    "weights": [
+     0.4286,
+     0.5714
+    ],
+    "means": [
+     -2.1,
+     2.025
+    ],
+    "variances": [
+     0.0267,
+     0.0219
+    ],
+    "loglik": [
+     -14.9139,
+     -1.6316
+    ]
+   },
+   "Single component": {
+    "weights": [
+     1
+    ],
+    "means": [
+     2
+    ],
+    "variances": [
+     0.6667
+    ],
+    "loglik": [
+     -9.7568,
+     -3.6486
+    ]
+   }
+  }
+ },
+ "ml-gradient-check": {
+  "hash": "e14a8be4fba15e03",
+  "tests": {
+   "Example": {
+    "analytic": [
+     0.5146,
+     -0.6998
+    ],
+    "numeric": [
+     0.5146,
+     -0.6998
+    ],
+    "rel_error": 0
+   },
+   "Zero weights": {
+    "analytic": [
+     -0.25
+    ],
+    "numeric": [
+     -0.25
+    ],
+    "rel_error": 0
+   },
+   "Big step": {
+    "analytic": [
+     -0.25,
+     -0.1308
+    ],
+    "numeric": [
+     -0.25,
+     -0.1177
+    ],
+    "rel_error": 0.024
+   }
+  }
+ },
+ "ml-gridsearch-ridge": {
+  "hash": "de4c73f8cef130b5",
+  "tests": {
+   "Example": [
+    0.01,
+    [
+     0.0689,
+     0.4797,
+     33.7681
+    ]
+   ],
+   "Noise favours more shrinkage": [
+    1000,
+    [
+     11.9091,
+     8.3802,
+     6.9221
+    ]
+   ],
+   "Single alpha": [
+    1,
+    [
+     0.5556
+    ]
+   ]
+  }
+ },
+ "ml-group-median-impute": {
+  "hash": "7b8eb76637f81b51",
+  "tests": {
+   "Example": [
+    [
+     [
+      900,
+      0
+     ],
+     [
+      1100,
+      0
+     ],
+     [
+      1000,
+      1
+     ],
+     [
+      400,
+      0
+     ],
+     [
+      500,
+      0
+     ],
+     [
+      700,
+      1
+     ]
+    ],
+    [
+     [
+      1000,
+      1
+     ],
+     [
+      700,
+      1
+     ],
+     [
+      450,
+      0
+     ]
+    ]
+   ],
+   "Even count median": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1.5,
+      1
+     ]
+    ],
+    [
+     [
+      1.5,
+      1
+     ]
+    ]
+   ],
+   "Group only missing": [
+    [
+     [
+      20,
+      1
+     ],
+     [
+      10,
+      0
+     ],
+     [
+      30,
+      0
+     ]
+    ],
+    [
+     [
+      20,
+      1
+     ]
+    ]
+   ]
+  }
+ },
+ "ml-imbalance-class-weights": {
+  "hash": "f7ea047b20beb970",
+  "tests": {
+   "Example": {
+    "weights": {
+     "0": 0.6,
+     "1": 3
+    },
+    "default": [
+     0,
+     0
+    ],
+    "balanced": [
+     1,
+     0.6667
+    ]
+   },
+   "Already balanced": {
+    "weights": {
+     "0": 1,
+     "1": 1
+    },
+    "default": [
+     1,
+     1
+    ],
+    "balanced": [
+     1,
+     1
+    ]
+   },
+   "Three classes weights": {
+    "weights": {
+     "0": 0.5833,
+     "1": 1.1667,
+     "2": 2.3333
+    },
+    "default": [
+     1,
+     1
+    ],
+    "balanced": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "ml-information-gain": {
+  "hash": "25181e678e150e00",
+  "tests": {
+   "Example": [
+    [
+     "id",
+     1,
+     0.3333
+    ],
+    [
+     "outlook",
+     0.6556,
+     0.4199
+    ],
+    [
+     "windy",
+     0.0488,
+     0.0511
+    ]
+   ],
+   "Constant feature": [
+    [
+     "c",
+     0,
+     0
+    ]
+   ],
+   "Pure labels": [
+    [
+     "f",
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "ml-inverted-dropout": {
+  "hash": "86d2b43cc7ad235e",
+  "tests": {
+   "Example": {
+    "train": [
+     [
+      2,
+      0,
+      6,
+      8
+     ],
+     [
+      0,
+      12,
+      14,
+      0
+     ]
+    ],
+    "infer": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      5,
+      6,
+      7,
+      8
+     ]
+    ],
+    "grad": [
+     [
+      2,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      2,
+      2,
+      0
+     ]
+    ],
+    "mean_ratio": 1.1667
+   },
+   "No dropout": {
+    "train": [
+     [
+      2,
+      -2
+     ]
+    ],
+    "infer": [
+     [
+      2,
+      -2
+     ]
+    ],
+    "grad": [
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    "mean_ratio": null
+   },
+   "Drop everything": {
+    "train": [
+     [
+      0,
+      0
+     ]
+    ],
+    "infer": [
+     [
+      3,
+      4
+     ]
+    ],
+    "grad": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mean_ratio": 0
+   }
+  }
+ },
+ "ml-item-item-cf": {
+  "hash": "372627b7332fee06",
+  "tests": {
+   "Example": [
+    2.829,
+    1.7334,
+    1.9808
+   ],
+   "Unrated item fallback": [
+    null
+   ],
+   "Item mean fallback": [
+    3.5
+   ]
+  }
+ },
+ "ml-kmeans-lloyd": {
+  "hash": "2d9ce9ff3184f6bf",
+  "tests": {
+   "Example": {
+    "labels": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "centroids": [
+     [
+      1.25,
+      1.5
+     ],
+     [
+      3.9,
+      5.1
+     ]
+    ],
+    "inertia": 8.525,
+    "iterations": 3
+   },
+   "Empty cluster keeps centroid": {
+    "labels": [
+     0,
+     0,
+     0
+    ],
+    "centroids": [
+     [
+      0.3333,
+      0.3333
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "inertia": 1.3333,
+    "iterations": 2
+   },
+   "Iteration cap": {
+    "labels": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "centroids": [
+     [
+      0
+     ],
+     [
+      10
+     ]
+    ],
+    "inertia": 182,
+    "iterations": 1
+   }
+  }
+ },
+ "ml-kmeans-plus-plus": {
+  "hash": "6de4c5d32057e594",
+  "tests": {
+   "Example": [
+    5,
+    0,
+    2
+   ],
+   "Duplicates only": [
+    2,
+    2
+   ],
+   "k equals one": [
+    1
+   ]
+  }
+ },
+ "ml-knn-classifier": {
+  "hash": "945337faffb46296",
+  "tests": {
+   "Example": [
+    0,
+    1,
+    0
+   ],
+   "Distance weighting flips the vote": [
+    0
+   ],
+   "Exact match": [
+    2
+   ]
+  }
+ },
+ "ml-ks-drift": {
+  "hash": "5ffee6d2b9043bfa",
+  "tests": {
+   "Example": [
+    0.5,
+    3.5,
+    0.474,
+    false
+   ],
+   "Identical samples": [
+    0,
+    1,
+    1,
+    false
+   ],
+   "Complete separation": [
+    1,
+    8,
+    0.0002,
+    true
+   ]
+  }
+ },
+ "ml-kv-cache-memory": {
+  "hash": "bf5c6d92e17b9622",
+  "tests": {
+   "Example": [
+    [
+     4,
+     16,
+     40
+    ]
+   ],
+   "Multi-query attention": [
+    [
+     0.188,
+     3,
+     85
+    ]
+   ],
+   "Two configs": [
+    [
+     0.625,
+     5,
+     0
+    ],
+    [
+     0,
+     0,
+     131072
+    ]
+   ]
+  }
+ },
+ "ml-leakage-screen": {
+  "hash": "9328efdb872e9b76",
+  "tests": {
+   "Example": [
+    [
+     "refund_issued",
+     1,
+     "post-outcome"
+    ]
+   ],
+   "Inverted predictor": [
+    [
+     "score",
+     1,
+     "too predictive"
+    ]
+   ],
+   "Nulls and single class": [
+    [
+     "late",
+     1,
+     "post-outcome"
+    ]
+   ]
+  }
+ },
+ "ml-leave-one-out-eval": {
+  "hash": "8ea1c39658f335c6",
+  "tests": {
+   "Example": {
+    "hr": 0.5,
+    "ndcg": 0.4077,
+    "coverage": 0.4
+   },
+   "All hits at the top": {
+    "hr": 1,
+    "ndcg": 1,
+    "coverage": 1
+   },
+   "k larger than lists": {
+    "hr": 1,
+    "ndcg": 0.6309,
+    "coverage": 0.5
+   }
+  }
+ },
+ "ml-lift-gains": {
+  "hash": "078ccc2adcc793a4",
+  "tests": {
+   "Example": [
+    [
+     1,
+     0.2,
+     0.3333,
+     1.6667
+    ],
+    [
+     2,
+     0.4,
+     1,
+     2.5
+    ],
+    [
+     3,
+     0.6,
+     1,
+     1.6667
+    ],
+    [
+     4,
+     0.8,
+     1,
+     1.25
+    ],
+    [
+     5,
+     1,
+     1,
+     1
+    ]
+   ],
+   "Uneven groups": [
+    [
+     1,
+     0.4286,
+     1,
+     2.3333
+    ],
+    [
+     2,
+     0.7143,
+     1,
+     1.4
+    ],
+    [
+     3,
+     1,
+     1,
+     1
+    ]
+   ],
+   "Random model": [
+    [
+     1,
+     0.5,
+     0.5,
+     1
+    ],
+    [
+     2,
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "ml-linear-shap": {
+  "hash": "4eb5a94176fee09f",
+  "tests": {
+   "Example": [
+    [
+     [
+      0,
+      1.1865
+     ],
+     15.6,
+     16.7865,
+     true
+    ],
+    [
+     [
+      -3.6929,
+      -2.1094
+     ],
+     15.6,
+     9.7978,
+     true
+    ]
+   ],
+   "Single feature": [
+    [
+     [
+      2
+     ],
+     5,
+     7,
+     true
+    ]
+   ],
+   "Point at the mean": [
+    [
+     [
+      0,
+      0
+     ],
+     5,
+     5,
+     true
+    ]
+   ]
+  }
+ },
+ "ml-linreg-gradient-descent": {
+  "hash": "d0e84f0f002a69dd",
+  "tests": {
+   "Example": {
+    "w": [
+     2
+    ],
+    "b": 1,
+    "mse": 0,
+    "closed_form_w": [
+     2
+    ],
+    "closed_form_b": 1
+   },
+   "Two features": {
+    "w": [
+     1.786,
+     2.0465
+    ],
+    "b": 1.3674,
+    "mse": 0.0781,
+    "closed_form_w": [
+     1.786,
+     2.0465
+    ],
+    "closed_form_b": 1.3674
+   },
+   "Too few epochs": {
+    "w": [
+     1.7731
+    ],
+    "b": 1.1677,
+    "mse": 0.0378,
+    "closed_form_w": [
+     2
+    ],
+    "closed_form_b": 1
+   }
+  }
+ },
+ "ml-log-loss-clipping": {
+  "hash": "2ffdaa82356f28a7",
+  "tests": {
+   "Example": [
+    0.2227,
+    0.5623
+   ],
+   "Confidently wrong": [
+    17.2694,
+    0.6931
+   ],
+   "Multiclass": [
+    0.4987,
+    1.0986
+   ]
+  }
+ },
+ "ml-logreg-from-scratch": {
+  "hash": "73dfd989f632857b",
+  "tests": {
+   "Example": {
+    "w": [
+     2.7884,
+     0.5877
+    ],
+    "b": -6.0945,
+    "loss": 0.1644,
+    "pred": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "Separable with penalty": {
+    "w": [
+     1.4578
+    ],
+    "b": 0,
+    "loss": 0.2373,
+    "pred": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "Extreme logits stay finite": {
+    "w": [
+     5
+    ],
+    "b": 0,
+    "loss": 0,
+    "pred": [
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "ml-lora-parameters": {
+  "hash": "f9377230ba45829a",
+  "tests": {
+   "Example": {
+    "full": 1342177280,
+    "lora": 3407872,
+    "share": 0.0025,
+    "merged_extra": 0
+   },
+   "All projections, higher rank": {
+    "full": 1048576,
+    "lora": 262144,
+    "share": 0.25,
+    "merged_extra": 0
+   },
+   "No targets": {
+    "full": 100,
+    "lora": 0,
+    "share": 0,
+    "merged_extra": 0
+   }
+  }
+ },
+ "ml-lr-schedule-init": {
+  "hash": "816a2bda73a7e501",
+  "tests": {
+   "Example": {
+    "lr": [
+     0.0005,
+     0.001,
+     0.001,
+     0.0009,
+     0.0006,
+     0.0002
+    ],
+    "std": [
+     0.0505,
+     0.0867
+    ]
+   },
+   "No warmup": {
+    "lr": [
+     0.1,
+     0.0854,
+     0.05,
+     0.0146
+    ],
+    "std": [
+     0.5774
+    ]
+   },
+   "All warmup but one": {
+    "lr": [
+     0.3333,
+     0.6667,
+     1,
+     1
+    ],
+    "std": []
+   }
+  }
+ },
+ "ml-map-mrr": {
+  "hash": "23fee0254c3cd8ad",
+  "tests": {
+   "Example": {
+    "map": 0.1944,
+    "mrr": 0.2778,
+    "recall_at_k": 0.5
+   },
+   "Duplicates in ranking": {
+    "map": 0.5,
+    "mrr": 0.5,
+    "recall_at_k": 1
+   },
+   "Skips empty relevance": {
+    "map": 1,
+    "mrr": 1,
+    "recall_at_k": 1
+   }
+  }
+ },
+ "ml-masked-attention": {
+  "hash": "e82907c43b1da228",
+  "tests": {
+   "Example": {
+    "weights": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0.3302,
+      0.6698,
+      0
+     ],
+     [
+      0.2483,
+      0.2483,
+      0.5035
+     ]
+    ],
+    "output": [
+     [
+      1,
+      2
+     ],
+     [
+      2.3395,
+      3.3395
+     ],
+     [
+      3.5105,
+      4.5105
+     ]
+    ]
+   },
+   "Padding mask": {
+    "weights": [
+     [
+      0.5,
+      0.5,
+      0
+     ],
+     [
+      0.8044,
+      0.1956,
+      0
+     ]
+    ],
+    "output": [
+     [
+      1.5
+     ],
+     [
+      1.1956
+     ]
+    ]
+   },
+   "Fully masked row": {
+    "weights": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "output": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "ml-maxpool-backward": {
+  "hash": "306d746123d6dead",
+  "tests": {
+   "Example": [
+    [
+     [
+      6,
+      4
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      3,
+      0,
+      0
+     ]
+    ]
+   ],
+   "Overlapping windows": [
+    [
+     [
+      9,
+      9
+     ],
+     [
+      9,
+      9
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "Ties pick the first": [
+    [
+     [
+      5
+     ]
+    ],
+    [
+     [
+      7,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "ml-mlp-backprop": {
+  "hash": "786d534fd9c8bb78",
+  "tests": {
+   "Example": {
+    "loss": 0.6644,
+    "dW1": [
+     [
+      -1.39,
+      0.096,
+      -1.968
+     ],
+     [
+      -0.73,
+      0.192,
+      -0.9227
+     ]
+    ],
+    "db1": [
+     -0.57,
+     0.096,
+     -0.3893
+    ],
+    "dW2": [
+     [
+      -0.862
+     ],
+     [
+      -0.032
+     ],
+     [
+      -0.1613
+     ]
+    ],
+    "db2": [
+     -0.8067
+    ]
+   },
+   "Dead ReLUs": {
+    "loss": 1,
+    "dW1": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "db1": [
+     0,
+     0
+    ],
+    "dW2": [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "db2": [
+     -2
+    ]
+   },
+   "Two outputs": {
+    "loss": 2.5,
+    "dW1": [
+     [
+      2,
+      0
+     ],
+     [
+      -4,
+      0
+     ]
+    ],
+    "db1": [
+     4,
+     0
+    ],
+    "dW2": [
+     [
+      -0.24,
+      1.32
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "db2": [
+     -0.4,
+     2.2
+    ]
+   }
+  }
+ },
+ "ml-mmr": {
+  "hash": "769858c55688344e",
+  "tests": {
+   "Example": [
+    0,
+    3,
+    2
+   ],
+   "Pure relevance": [
+    1,
+    2
+   ],
+   "k larger than docs": [
+    0,
+    1
+   ]
+  }
+ },
+ "ml-ndcg-at-k": {
+  "hash": "978a6d55067da54f",
+  "tests": {
+   "Example": [
+    [
+     0.6581,
+     0.6309
+    ],
+    0.6445
+   ],
+   "No relevant docs": [
+    [
+     0
+    ],
+    0
+   ],
+   "Perfect ranking": [
+    [
+     1
+    ],
+    1
+   ]
+  }
+ },
+ "ml-optimizers": {
+  "hash": "12de854076da56d3",
+  "tests": {
+   "Example": {
+    "momentum": [
+     [
+      0.95,
+      -1.9
+     ],
+     [
+      0.865,
+      -1.73
+     ],
+     [
+      0.7785,
+      -1.597
+     ]
+    ],
+    "rmsprop": [
+     [
+      0.6838,
+      -1.6838
+     ],
+     [
+      0.4799,
+      -1.4799
+     ],
+     [
+      0.427,
+      -1.5329
+     ]
+    ],
+    "adam": [
+     [
+      0.9,
+      -1.9
+     ],
+     [
+      0.8012,
+      -1.8012
+     ],
+     [
+      0.7159,
+      -1.7356
+     ]
+    ]
+   },
+   "Tiny gradients": {
+    "momentum": [
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "rmsprop": [
+     [
+      -0.0316
+     ],
+     [
+      -0.0545
+     ]
+    ],
+    "adam": [
+     [
+      -0.01
+     ],
+     [
+      -0.02
+     ]
+    ]
+   },
+   "Sign flip": {
+    "momentum": [
+     [
+      0
+     ],
+     [
+      0.5
+     ],
+     [
+      -4.05
+     ]
+    ],
+    "rmsprop": [
+     [
+      3.4189
+     ],
+     [
+      4.5659
+     ],
+     [
+      3.6055
+     ]
+    ],
+    "adam": [
+     [
+      4.5
+     ],
+     [
+      4.5263
+     ],
+     [
+      4.3584
+     ]
+    ]
+   }
+  }
+ },
+ "ml-overfit-diagnosis": {
+  "hash": "86f9ca54f4f32d6e",
+  "tests": {
+   "Example": {
+    "curve": [
+     [
+      1,
+      0.7524,
+      0.4655,
+      0.2869
+     ],
+     [
+      3,
+      0.9904,
+      0.91,
+      0.0804
+     ],
+     [
+      null,
+      1,
+      0.9456,
+      0.0544
+     ]
+    ],
+    "best_depth": null,
+    "diagnosis": "ok"
+   },
+   "Pure noise": {
+    "curve": [
+     [
+      1,
+      0.0702,
+      -20.7586,
+      20.8288
+     ],
+     [
+      null,
+      1,
+      -81.8207,
+      82.8207
+     ]
+    ],
+    "best_depth": 1,
+    "diagnosis": "overfitting"
+   },
+   "Stump underfits": {
+    "curve": [
+     [
+      1,
+      0.1111,
+      -0.7125,
+      0.8236
+     ]
+    ],
+    "best_depth": 1,
+    "diagnosis": "underfitting"
+   }
+  }
+ },
+ "ml-pca-choose-k": {
+  "hash": "87d6cef5017372c1",
+  "tests": {
+   "Example": {
+    "cum_ratio": [
+     0.9655,
+     0.9937,
+     1
+    ],
+    "k": 1,
+    "recon_mse": 0.0345
+   },
+   "Low target": {
+    "cum_ratio": [
+     0.8,
+     1
+    ],
+    "k": 1,
+    "recon_mse": 0.2
+   },
+   "Constant column": {
+    "cum_ratio": [
+     1,
+     1
+    ],
+    "k": 1,
+    "recon_mse": 0
+   }
+  }
+ },
+ "ml-pca-svd": {
+  "hash": "9fddfe0d5c1f2d2c",
+  "tests": {
+   "Example": {
+    "components": [
+     [
+      0.6779,
+      0.7352
+     ]
+    ],
+    "explained_ratio": [
+     0.9632
+    ],
+    "projected": [
+     [
+      0.828
+     ],
+     [
+      -1.7776
+     ],
+     [
+      0.9922
+     ],
+     [
+      0.2742
+     ],
+     [
+      1.6758
+     ],
+     [
+      0.9129
+     ],
+     [
+      -0.0991
+     ],
+     [
+      -1.1446
+     ],
+     [
+      -0.438
+     ],
+     [
+      -1.2238
+     ]
+    ]
+   },
+   "Three dims, two comps": {
+    "components": [
+     [
+      0.0672,
+      0.1915,
+      0.9792
+     ],
+     [
+      0.0805,
+      0.9772,
+      -0.1966
+     ]
+    ],
+    "explained_ratio": [
+     0.6593,
+     0.2733
+    ],
+    "projected": [
+     [
+      -1.2879,
+      -0.4975
+     ],
+     [
+      -0.9721,
+      1.3764
+     ],
+     [
+      1.5824,
+      -1.1679
+     ],
+     [
+      2.0327,
+      0.8669
+     ],
+     [
+      -1.3551,
+      -0.5779
+     ]
+    ]
+   },
+   "Perfectly collinear": {
+    "components": [
+     [
+      0.4472,
+      0.8944
+     ],
+     [
+      0.8944,
+      -0.4472
+     ]
+    ],
+    "explained_ratio": [
+     1,
+     0
+    ],
+    "projected": [
+     [
+      -2.2361,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      2.2361,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "ml-perceptron-convergence": {
+  "hash": "fafb6199c2efda36",
+  "tests": {
+   "Example": {
+    "w": [
+     2,
+     1
+    ],
+    "b": 1,
+    "epochs": 2,
+    "converged": true
+   },
+   "XOR never converges": {
+    "w": [
+     0,
+     0
+    ],
+    "b": 0,
+    "epochs": 5,
+    "converged": false
+   },
+   "Needs the bias": {
+    "w": [
+     3
+    ],
+    "b": -7,
+    "epochs": 11,
+    "converged": true
+   }
+  }
+ },
+ "ml-performance-alerts": {
+  "hash": "541e3155c1fda03b",
+  "tests": {
+   "Example": {
+    "rolling": [
+     [
+      "d2",
+      0.91
+     ],
+     [
+      "d3",
+      0.81
+     ],
+     [
+      "d4",
+      0.675
+     ],
+     [
+      "d5",
+      0.625
+     ],
+     [
+      "d6",
+      0.775
+     ],
+     [
+      "d7",
+      0.955
+     ],
+     [
+      "d8",
+      0.965
+     ]
+    ],
+    "alerts": [
+     [
+      "d4",
+      "d7"
+     ]
+    ]
+   },
+   "Alert still open": {
+    "rolling": [
+     [
+      "a",
+      0.5
+     ],
+     [
+      "b",
+      0.5
+     ],
+     [
+      "c",
+      0.5
+     ]
+    ],
+    "alerts": [
+     [
+      "b",
+      null
+     ]
+    ]
+   },
+   "Never enough days": {
+    "rolling": [],
+    "alerts": []
+   }
+  }
+ },
+ "ml-permutation-importance": {
+  "hash": "bf4f974f00b07ab9",
+  "tests": {
+   "Example": [
+    [
+     0,
+     1.891,
+     0.764
+    ],
+    [
+     1,
+     0.0021,
+     0.0008
+    ],
+    [
+     2,
+     0.0004,
+     0.0002
+    ]
+   ],
+   "Two equal features": [
+    [
+     0,
+     0.5965,
+     0.1789
+    ],
+    [
+     1,
+     0.5789,
+     0.1137
+    ]
+   ],
+   "Single feature": [
+    [
+     0,
+     1.5,
+     1.3077
+    ]
+   ]
+  }
+ },
+ "ml-polynomial-degree": {
+  "hash": "01ee4043ab6994f4",
+  "tests": {
+   "Example": {
+    "rows": [
+     [
+      1,
+      10.6276,
+      9.6164
+     ],
+     [
+      2,
+      0.0226,
+      0.0234
+     ],
+     [
+      3,
+      0.017,
+      0.0414
+     ],
+     [
+      4,
+      0.0158,
+      0.0424
+     ],
+     [
+      5,
+      0.0022,
+      0.0391
+     ],
+     [
+      6,
+      0.0005,
+      0.044
+     ]
+    ],
+    "best": 2
+   },
+   "Linear truth": {
+    "rows": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0
+     ]
+    ],
+    "best": 1
+   },
+   "Single degree": {
+    "rows": [
+     [
+      1,
+      0.2222,
+      11.12
+     ]
+    ],
+    "best": 1
+   }
+  }
+ },
+ "ml-popularity-baseline": {
+  "hash": "5b6cfe971de95dd8",
+  "tests": {
+   "Example": [
+    {
+     "u1": [
+      "b"
+     ],
+     "u9": [
+      "c",
+      "a"
+     ]
+    },
+    [
+     [
+      "c",
+      2
+     ],
+     [
+      "a",
+      1.5
+     ],
+     [
+      "b",
+      1.3159
+     ]
+    ]
+   ],
+   "No decay": [
+    {
+     "y": []
+    },
+    [
+     [
+      "p",
+      2
+     ],
+     [
+      "q",
+      1
+     ]
+    ]
+   ],
+   "User has seen everything": [
+    {
+     "z": []
+    },
+    [
+     [
+      "a",
+      1
+     ]
+    ]
+   ]
+  }
+ },
+ "ml-precision-recall-f1": {
+  "hash": "1b71964fb79e180f",
+  "tests": {
+   "Example": {
+    "per_class": {
+     "0": [
+      0.6667,
+      0.6667,
+      0.6667,
+      3
+     ],
+     "1": [
+      0.6667,
+      1,
+      0.8,
+      2
+     ],
+     "2": [
+      1,
+      0.6667,
+      0.8,
+      3
+     ]
+    },
+    "macro": [
+     0.7778,
+     0.7778,
+     0.7556
+    ],
+    "micro": [
+     0.75,
+     0.75,
+     0.75
+    ],
+    "weighted": [
+     0.7917,
+     0.75,
+     0.75
+    ]
+   },
+   "Never predicted class": {
+    "per_class": {
+     "0": [
+      0.3333,
+      1,
+      0.5,
+      1
+     ],
+     "1": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "2": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "macro": [
+     0.1111,
+     0.3333,
+     0.1667
+    ],
+    "micro": [
+     0.3333,
+     0.3333,
+     0.3333
+    ],
+    "weighted": [
+     0.1111,
+     0.3333,
+     0.1667
+    ]
+   },
+   "Predicted unseen label": {
+    "per_class": {
+     "1": [
+      1,
+      0.5,
+      0.6667,
+      2
+     ],
+     "3": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "macro": [
+     0.5,
+     0.25,
+     0.3333
+    ],
+    "micro": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "weighted": [
+     1,
+     0.5,
+     0.6667
+    ]
+   }
+  }
+ },
+ "ml-psi-drift": {
+  "hash": "79977af951c0aa63",
+  "tests": {
+   "Example": [
+    0.0693,
+    "stable"
+   ],
+   "Identical": [
+    0,
+    "stable"
+   ],
+   "Shifted distribution": [
+    4.4109,
+    "significant"
+   ],
+   "Duplicate edges": [
+    1.0986,
+    "significant"
+   ]
+  }
+ },
+ "ml-rare-category-encoding": {
+  "hash": "782f0c681743f948",
+  "tests": {
+   "Example": [
+    [
+     "blue",
+     "red",
+     "__other__"
+    ],
+    [
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "Everything rare": [
+    [
+     "__other__"
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ]
+    ]
+   ],
+   "Nulls in train": [
+    [
+     "x",
+     "__other__"
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   ]
+  }
+ },
+ "ml-reciprocal-rank-fusion": {
+  "hash": "559b3844cd341bbc",
+  "tests": {
+   "Example": [
+    [
+     "d1",
+     0.0325
+    ],
+    [
+     "d3",
+     0.0323
+    ],
+    [
+     "d2",
+     0.0161
+    ]
+   ],
+   "Single ranking": [
+    [
+     "a",
+     0.5
+    ],
+    [
+     "b",
+     0.3333
+    ]
+   ],
+   "Duplicate within a ranking": [
+    [
+     "y",
+     1.3333
+    ],
+    [
+     "x",
+     1
+    ]
+   ]
+  }
+ },
+ "ml-regression-metrics": {
+  "hash": "78cd172f80a4df4b",
+  "tests": {
+   "Example": {
+    "r2": 0.948,
+    "adj_r2": 0.9307,
+    "mae": 14,
+    "rmse": 16.1245,
+    "medae": 10,
+    "within_tol": 1
+   },
+   "Worse than mean": {
+    "r2": -3,
+    "adj_r2": -7,
+    "mae": 1.3333,
+    "rmse": 1.633,
+    "medae": 2,
+    "within_tol": 0.3333
+   },
+   "Constant target": {
+    "r2": 1,
+    "adj_r2": null,
+    "mae": 0,
+    "rmse": 0,
+    "medae": 0,
+    "within_tol": 1
+   }
+  }
+ },
+ "ml-ridge-closed-form": {
+  "hash": "d419f489d3fd79c1",
+  "tests": {
+   "Example": [
+    [
+     0,
+     0.7222,
+     1.7222,
+     0.8667
+    ],
+    [
+     1,
+     0.8246,
+     1.4912,
+     1.2526
+    ],
+    [
+     10,
+     0.7024,
+     0.869,
+     3.4857
+    ]
+   ],
+   "Collinear features": [
+    [
+     0,
+     0.6,
+     1.2,
+     0
+    ],
+    [
+     0.5,
+     0.5882,
+     1.1765,
+     0.1471
+    ]
+   ],
+   "Huge lambda": [
+    [
+     1000000,
+     0,
+     4
+    ]
+   ]
+  }
+ },
+ "ml-roc-auc-ties": {
+  "hash": "200126e0f657f6f7",
+  "tests": {
+   "Example": {
+    "auc": 0.8889,
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0.3333
+     ],
+     [
+      0,
+      0.6667
+     ],
+     [
+      0.3333,
+      0.6667
+     ],
+     [
+      0.3333,
+      1
+     ],
+     [
+      0.6667,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "All tied": {
+    "auc": 0.5,
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "Single class": {
+    "error": "need both classes"
+   }
+  }
+ },
+ "ml-rouge-l": {
+  "hash": "44845bbd5468c1aa",
+  "tests": {
+   "Example": [
+    0.6,
+    0.75,
+    0.6667,
+    [
+     "police",
+     "the",
+     "gunman"
+    ]
+   ],
+   "No overlap": [
+    0,
+    0,
+    0,
+    []
+   ],
+   "Empty candidate": [
+    0,
+    0,
+    0,
+    []
+   ]
+  }
+ },
+ "ml-sampling-filters": {
+  "hash": "5ead155e853e9066",
+  "tests": {
+   "Example": [
+    0.5745,
+    0.2114,
+    0.1282,
+    0.0859,
+    0
+   ],
+   "Greedy": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "Top-k then top-p with temperature": [
+    0,
+    0,
+    0,
+    0.3775,
+    0.6225
+   ]
+  }
+ },
+ "ml-scaler-no-leakage": {
+  "hash": "5f39b6b022d3e13d",
+  "tests": {
+   "Example": {
+    "train": [
+     [
+      -1.2247,
+      -1.2247
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1.2247,
+      1.2247
+     ]
+    ],
+    "test": [
+     [
+      2.4495,
+      0.6124
+     ],
+     [
+      -2.4495,
+      -1.8371
+     ]
+    ],
+    "leaky_test": [
+     [
+      1.4142,
+      0.7548
+     ],
+     [
+      -1.4142,
+      -1.4018
+     ]
+    ]
+   },
+   "Constant column": {
+    "train": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "test": [
+     [
+      0,
+      3
+     ]
+    ],
+    "leaky_test": [
+     [
+      0,
+      1.2247
+     ]
+    ]
+   },
+   "Shifted test": {
+    "train": [
+     [
+      -1.3416
+     ],
+     [
+      -0.4472
+     ],
+     [
+      0.4472
+     ],
+     [
+      1.3416
+     ]
+    ],
+    "test": [
+     [
+      7.6026
+     ],
+     [
+      8.4971
+     ]
+    ],
+    "leaky_test": [
+     [
+      1.2646
+     ],
+     [
+      1.4945
+     ]
+    ]
+   }
+  }
+ },
+ "ml-sentence-bleu": {
+  "hash": "f2ffe3110a9c2c32",
+  "tests": {
+   "Example": [
+    0.8465,
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "Clipping": [
+    0,
+    [
+     0.25,
+     0
+    ]
+   ],
+   "Smoothing short candidate": [
+    0.1353,
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "ml-silhouette-pick-k": {
+  "hash": "65b4c5b94628c877",
+  "tests": {
+   "Example": [
+    [
+     0.6795,
+     0.6838,
+     null
+    ],
+    1
+   ],
+   "Singleton clusters": [
+    [
+     0,
+     0.1667
+    ],
+    1
+   ],
+   "All single cluster": [
+    [
+     null
+    ],
+    null
+   ]
+  }
+ },
+ "ml-single-linkage": {
+  "hash": "0c638859edbcc606",
+  "tests": {
+   "Example": [
+    [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      3,
+      1.5
+     ],
+     [
+      0,
+      2,
+      6.4031
+     ],
+     [
+      0,
+      4,
+      7.0711
+     ]
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "Chaining": [
+    [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      3,
+      1
+     ],
+     [
+      0,
+      4,
+      7
+     ]
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "k equals n": [
+    [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      0,
+      2,
+      4
+     ]
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ },
+ "ml-sinusoidal-positions": {
+  "hash": "8974fea09123ae90",
+  "tests": {
+   "Example": [
+    [
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0.8415,
+      0.5403,
+      0.01,
+      1
+     ],
+     [
+      0.9093,
+      -0.4161,
+      0.02,
+      0.9998
+     ],
+     [
+      0.1411,
+      -0.99,
+      0.03,
+      0.9996
+     ]
+    ],
+    [
+     2,
+     1.5403,
+     0.5837,
+     0.0096
+    ]
+   ],
+   "Single position": [
+    [
+     [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    ],
+    [
+     3
+    ]
+   ],
+   "Wider model": [
+    [
+     [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      0.8415,
+      0.5403,
+      0.0998,
+      0.995,
+      0.01,
+      1,
+      0.001,
+      1
+     ],
+     [
+      0.9093,
+      -0.4161,
+      0.1987,
+      0.9801,
+      0.02,
+      0.9998,
+      0.002,
+      1
+     ]
+    ],
+    [
+     4,
+     3.5353,
+     2.5637
+    ]
+   ]
+  }
+ },
+ "ml-softmax-cross-entropy": {
+  "hash": "cdbaddfbd402b748",
+  "tests": {
+   "Example": {
+    "loss": 0.3185,
+    "grad": [
+     [
+      -0.1705,
+      0.1212,
+      0.0493
+     ],
+     [
+      0.0543,
+      -0.0988,
+      0.0445
+     ]
+    ]
+   },
+   "Huge logits": {
+    "loss": 500,
+    "grad": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0.5,
+      -0.5
+     ]
+    ]
+   },
+   "Label smoothing": {
+    "loss": 0.5902,
+    "grad": [
+     [
+      0.0071,
+      0.0621,
+      0.2119,
+      -0.2811
+     ]
+    ]
+   }
+  }
+ },
+ "ml-softmax-regression": {
+  "hash": "144ebf5046bc85b8",
+  "tests": {
+   "Example": {
+    "loss": 0.0277,
+    "accuracy": 1,
+    "pred": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ]
+   },
+   "Two classes": {
+    "loss": 0.0047,
+    "accuracy": 1,
+    "pred": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "Large inputs": {
+    "loss": 0,
+    "accuracy": 1,
+    "pred": [
+     0,
+     1,
+     2
+    ]
+   }
+  }
+ },
+ "ml-stratified-kfold": {
+  "hash": "a55878fddcc438b7",
+  "tests": {
+   "Example": [
+    [
+     0,
+     2,
+     5,
+     6,
+     9
+    ],
+    [
+     1,
+     3,
+     4,
+     7,
+     8
+    ]
+   ],
+   "Three folds": [
+    [
+     2,
+     6,
+     7,
+     9
+    ],
+    [
+     0,
+     1,
+     5
+    ],
+    [
+     3,
+     4,
+     8
+    ]
+   ],
+   "Class too small": {
+    "error": "class too small",
+    "class": 1
+   }
+  }
+ },
+ "ml-target-encoding-oof": {
+  "hash": "fc9603a71ab6c883",
+  "tests": {
+   "Example": [
+    [
+     0.5,
+     0.5,
+     0.5,
+     0.6667,
+     0.25,
+     0.75,
+     0.3333,
+     0.5
+    ],
+    [
+     0.6,
+     0.4,
+     0.5
+    ]
+   ],
+   "Singleton categories": [
+    [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.75
+    ]
+   ],
+   "No smoothing": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0.5
+    ],
+    [
+     0.6667,
+     0.3333
+    ]
+   ]
+  }
+ },
+ "ml-tfidf": {
+  "hash": "b9c0e0f11b5db8a9",
+  "tests": {
+   "Example": [
+    [
+     "and",
+     "cat",
+     "cats",
+     "dog",
+     "dogs",
+     "mat",
+     "on",
+     "sat",
+     "the"
+    ],
+    [
+     [
+      0,
+      0.412,
+      0,
+      0,
+      0,
+      0.412,
+      0.412,
+      0.3133,
+      0.6266
+     ],
+     [
+      0,
+      0,
+      0,
+      0.6809,
+      0,
+      0,
+      0,
+      0.5179,
+      0.5179
+     ],
+     [
+      0.5774,
+      0,
+      0.5774,
+      0,
+      0.5774,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "Single-character tokens dropped": [
+    [
+     "am",
+     "ok"
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0.7071,
+      0.7071
+     ]
+    ]
+   ],
+   "Repeated terms": [
+    [
+     "eggs",
+     "spam"
+    ],
+    [
+     [
+      0.2308,
+      0.973
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ]
+  }
+ },
+ "ml-threshold-for-precision": {
+  "hash": "3747d8b8aea39dc4",
+  "tests": {
+   "Example": {
+    "t_precision": [
+     0.4,
+     0.8,
+     1
+    ],
+    "t_cost": [
+     0.4,
+     1
+    ]
+   },
+   "Unreachable precision": {
+    "t_precision": null,
+    "t_cost": [
+     0.9,
+     2
+    ]
+   },
+   "Expensive misses": {
+    "t_precision": [
+     0.1,
+     0.4,
+     1
+    ],
+    "t_cost": [
+     0.1,
+     3
+    ]
+   }
+  }
+ },
+ "ml-train-xor": {
+  "hash": "8ddaee96882c212f",
+  "tests": {
+   "Example": {
+    "loss": [
+     0.7681,
+     0.0014,
+     0.0007,
+     0.0005,
+     0.0003
+    ],
+    "pred": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "solved": true
+   },
+   "Short training": {
+    "loss": [
+     0.6712,
+     0.6386,
+     0.5989,
+     0.5442,
+     0.4756
+    ],
+    "pred": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "solved": true
+   },
+   "Stuck in a poor minimum": {
+    "loss": [
+     0.7535,
+     0.3513,
+     0.3487,
+     0.3479,
+     0.3476
+    ],
+    "pred": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "solved": false
+   }
+  }
+ },
+ "ml-tree-vs-forest": {
+  "hash": "75415944a74b8a86",
+  "tests": {
+   "Example": {
+    "tree": [
+     1,
+     1
+    ],
+    "forest": [
+     1,
+     0.75
+    ],
+    "tree_accs": [
+     0.5,
+     1
+    ]
+   },
+   "Noisy labels": {
+    "tree": [
+     1,
+     1
+    ],
+    "forest": [
+     1,
+     1
+    ],
+    "tree_accs": [
+     0.6667,
+     1
+    ]
+   },
+   "Perfectly separable": {
+    "tree": [
+     1,
+     1
+    ],
+    "forest": [
+     1,
+     1
+    ],
+    "tree_accs": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "xml-delong-test": {
+  "hash": "6eb4ce1e4ea04616",
+  "tests": {
+   "Example": [
+    0.92,
+    0.8,
+    0.0938,
+    0.1549,
+    1.2792,
+    0.2008
+   ],
+   "Identical models": [
+    0.75,
+    0.75,
+    0.3536,
+    0.3536,
+    null,
+    null
+   ],
+   "Too few positives": {
+    "error": "need at least two of each class"
+   },
+   "Ties in scores": [
+    0.7778,
+    0.7778,
+    0.1571,
+    0.2485,
+    0,
+    1
+   ]
+  }
+ },
+ "xml-isotonic-pav": {
+  "hash": "7327bc4dbaaeedaf",
+  "tests": {
+   "Example": [
+    [
+     0,
+     0.3333,
+     0.3333,
+     0.3333,
+     1,
+     1
+    ],
+    [
+     0.1667,
+     0.3333,
+     1,
+     0
+    ]
+   ],
+   "Tied scores": [
+    [
+     0.4,
+     0.4,
+     0.4
+    ],
+    [
+     0.4,
+     0.4
+    ]
+   ],
+   "Weights decide the pool": [
+    [
+     0.18,
+     0.18,
+     0.5
+    ],
+    [
+     0.18,
+     0.34
+    ]
+   ],
+   "Already monotone": [
+    [
+     0,
+     0.5,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ },
+ "xml-lambdarank-gradients": {
+  "hash": "6a882844abd8fee8",
+  "tests": {
+   "Example": {
+    "ndcg": 0.6758,
+    "lambdas": [
+     0.0876,
+     -0.3209,
+     0.013,
+     0.2203
+    ]
+   },
+   "Already perfect": {
+    "ndcg": 1,
+    "lambdas": [
+     0.1039,
+     -0.045,
+     -0.0589
+    ]
+   },
+   "All irrelevant": {
+    "ndcg": 0,
+    "lambdas": [
+     0,
+     0
+    ]
+   },
+   "Tied scores": {
+    "ndcg": 0.6885,
+    "lambdas": [
+     -0.0869,
+     -0.1049,
+     0.1918
+    ]
+   }
+  }
+ },
+ "xml-layernorm-backward": {
+  "hash": "022ef13204c23607",
+  "tests": {
+   "Example": {
+    "dx": [
+     [
+      0.1837,
+      -0.3674,
+      0.1837
+     ],
+     [
+      0.2041,
+      -0.4082,
+      0.2041
+     ]
+    ],
+    "dgamma": [
+     1.1023,
+     0,
+     -0.8573
+    ],
+    "dbeta": [
+     1.1,
+     0.8,
+     1.3
+    ]
+   },
+   "Constant row": {
+    "dx": [
+     [
+      -474.3416,
+      -158.1139,
+      158.1139,
+      474.3416
+     ]
+    ],
+    "dgamma": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dbeta": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "Large magnitude": {
+    "dx": [
+     [
+      0.2041,
+      -0.4082,
+      0.2041
+     ]
+    ],
+    "dgamma": [
+     0,
+     0,
+     1.2247
+    ],
+    "dbeta": [
+     0,
+     0,
+     1
+    ]
+   },
+   "Single row, gamma zero": {
+    "dx": [
+     [
+      0,
+      0
+     ]
+    ],
+    "dgamma": [
+     -3,
+     -1
+    ],
+    "dbeta": [
+     3,
+     -1
+    ]
+   }
+  }
+ },
+ "xml-off-policy-evaluation": {
+  "hash": "d73be0944e373877",
+  "tests": {
+   "Example": {
+    "ips": 1.1,
+    "clipped_ips": 0.9,
+    "snips": 0.8462,
+    "dr": 0.9525,
+    "ess": 2.5224,
+    "max_weight": 2.8
+   },
+   "Zero propensity": {
+    "error": "zero propensity",
+    "row": 1
+   },
+   "Same policy": {
+    "ips": 0.5,
+    "clipped_ips": 0.5,
+    "snips": 0.5,
+    "dr": 0.5,
+    "ess": 2,
+    "max_weight": 1
+   },
+   "Heavy clipping": {
+    "ips": 50,
+    "clipped_ips": 2.5,
+    "snips": 1,
+    "dr": 40.2,
+    "ess": 1,
+    "max_weight": 100
+   }
+  }
+ },
+ "xml-online-softmax-attention": {
+  "hash": "9b3a8f3ba1fadee7",
+  "tests": {
+   "Example": {
+    "output": [
+     [
+      1.0076,
+      0.8223
+     ],
+     [
+      0.6698,
+      0.8395
+     ]
+    ],
+    "row_max": [
+     0.7071,
+     0.7071
+    ],
+    "row_sum": [
+     2.7362,
+     2.9861
+    ],
+    "query0_trace": [
+     [
+      0.6698,
+      0.3302
+     ],
+     [
+      1.0076,
+      0.8223
+     ]
+    ]
+   },
+   "Huge scores": {
+    "output": [
+     [
+      1
+     ]
+    ],
+    "row_max": [
+     7071.0678
+    ],
+    "row_sum": [
+     1
+    ],
+    "query0_trace": [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "Block larger than keys": {
+    "output": [
+     [
+      0.1956,
+      0.1956
+     ]
+    ],
+    "row_max": [
+     2.4749
+    ],
+    "row_sum": [
+     1.2431
+    ],
+    "query0_trace": [
+     [
+      0.1956,
+      0.1956
+     ]
+    ]
+   },
+   "Max arrives late": {
+    "output": [
+     [
+      2.9999
+     ]
+    ],
+    "row_max": [
+     7.0711
+    ],
+    "row_sum": [
+     1.0001
+    ],
+    "query0_trace": [
+     [
+      1
+     ],
+     [
+      1.6698
+     ],
+     [
+      2.9999
+     ]
+    ]
+   }
+  }
+ },
+ "xml-product-quantization": {
+  "hash": "0cf1c54cdaf5dd37",
+  "tests": {
+   "Example": {
+    "codes": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "results": [
+     {
+      "adc_topk": [
+       2,
+       0
+      ],
+      "exact_topk": [
+       2,
+       0
+      ],
+      "recall": 1
+     },
+     {
+      "adc_topk": [
+       3,
+       0
+      ],
+      "exact_topk": [
+       3,
+       0
+      ],
+      "recall": 1
+     }
+    ]
+   },
+   "Bad split": {
+    "error": "D must be divisible by M"
+   },
+   "Coarse codebook hurts recall": {
+    "codes": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "results": [
+     {
+      "adc_topk": [
+       0
+      ],
+      "exact_topk": [
+       1
+      ],
+      "recall": 0
+     }
+    ]
+   },
+   "Single subspace": {
+    "codes": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "results": [
+     {
+      "adc_topk": [
+       0,
+       2
+      ],
+      "exact_topk": [
+       0,
+       2
+      ],
+      "recall": 1
+     }
+    ]
+   }
+  }
+ },
+ "xml-rank-bpe-encode": {
+  "hash": "97639c17ae7c60ab",
+  "tests": {
+   "Example": [
+    "low",
+    "Ġlower",
+    "Ġlow",
+    "est"
+   ],
+   "Rank beats position": [
+    "a",
+    "ba",
+    "b"
+   ],
+   "Repeated pair": [
+    "aaaa"
+   ],
+   "Leading space only on later words": [
+    "Ġhi",
+    "Ġ",
+    "th",
+    "e",
+    "r",
+    "e"
+   ]
+  }
+ },
+ "xml-speculative-decoding": {
+  "hash": "530de9fce6b43cba",
+  "tests": {
+   "Example": {
+    "tokens": [
+     2,
+     1
+    ],
+    "accepted": 1
+   },
+   "All accepted, bonus token": {
+    "tokens": [
+     0,
+     1,
+     0
+    ],
+    "accepted": 2
+   },
+   "Identical distributions": {
+    "tokens": [
+     1,
+     0
+    ],
+    "accepted": 1
+   },
+   "First token rejected": {
+    "tokens": [
+     1
+    ],
+    "accepted": 0
+   }
+  }
+ },
+ "xml-split-conformal": {
+  "hash": "b8536fb4155a3837",
+  "tests": {
+   "Example": {
+    "reg_q": 1,
+    "intervals": [
+     [
+      9,
+      11
+     ],
+     [
+      -1,
+      1
+     ]
+    ],
+    "cls_q": 0.7,
+    "sets": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   },
+   "Too few calibration points": {
+    "reg_q": null,
+    "intervals": [
+     [
+      null,
+      null
+     ]
+    ],
+    "cls_q": null,
+    "sets": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "Perfect model": {
+    "reg_q": 0,
+    "intervals": [
+     [
+      7,
+      7
+     ]
+    ],
+    "cls_q": 0,
+    "sets": [
+     []
+    ]
+   },
+   "Empty set possible": {
+    "reg_q": 0,
+    "intervals": [
+     [
+      1,
+      1
+     ]
+    ],
+    "cls_q": 0.08,
+    "sets": [
+     []
+    ]
+   }
+  }
+ }
+}
