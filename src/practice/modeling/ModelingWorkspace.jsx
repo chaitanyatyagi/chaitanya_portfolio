@@ -11,7 +11,7 @@
 // server with the same code. Nothing here is AI — every check is computed.
 // ---------------------------------------------------------------------------
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { PlatformLayout, Icon } from '../../platform/Shell.jsx';
+import { PlatformLayout, Icon, BrandMark } from '../../platform/Shell.jsx';
 import { api } from '../../lib/api.js';
 import { useApi } from '../../lib/useApi.js';
 import { renderModuleHtml } from '../../learn/components.jsx';
@@ -37,6 +37,16 @@ const SUBMIT_POLL_MS = [500, 500, 750, 1000, 1000, 1500, 2000];
 const SUBMIT_TIMEOUT_MS = 120_000;
 const DRAFT_SAVE_MS = 1500;
 const tone = (v) => (v === 'Accepted' || v === 'Examples Passed' ? 'good' : 'bad');
+
+// Layout prefs survive reloads: how wide the brief is, and whether the
+// inspector stays open with nothing selected.
+const BRIEF_KEY = 'dd:mdw-brief-w';
+const INSPECTOR_KEY = 'dd:mdw-inspector';
+const BRIEF_MIN = 320;
+const BRIEF_DEFAULT = 460;
+const readPref = (k, fallback) => { try { const v = localStorage.getItem(k); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } };
+const writePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
+const briefMax = () => Math.max(BRIEF_MIN, Math.min(760, Math.round((typeof window !== 'undefined' ? window.innerWidth : 1440) * 0.55)));
 
 function parseBoard(text) {
   try {
@@ -332,6 +342,9 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
   const [dropData, setDropData] = useState(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [addMenu, setAddMenu] = useState(false);
+  const [briefW, setBriefW] = useState(() => Math.min(briefMax(), Math.max(BRIEF_MIN, Number(readPref(BRIEF_KEY, BRIEF_DEFAULT)) || BRIEF_DEFAULT)));
+  const [inspPinned, setInspPinned] = useState(() => Boolean(readPref(INSPECTOR_KEY, false)));
+  const [resizing, setResizing] = useState(false);
   const canvasBox = useRef(null);
   const busyRef = useRef(false);
 
@@ -523,6 +536,31 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
   const executeRef = useRef(execute);
   executeRef.current = execute;
 
+  // ---- layout: drag the divider to resize the brief; the inspector opens on selection ----
+  const startResize = (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = briefW;
+    let w = startW;
+    setResizing(true);
+    const move = (ev) => { w = Math.min(briefMax(), Math.max(BRIEF_MIN, startW + ev.clientX - startX)); setBriefW(w); };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      setResizing(false);
+      writePref(BRIEF_KEY, w);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  const nudgeBrief = (delta) => setBriefW((w) => { const n = Math.min(briefMax(), Math.max(BRIEF_MIN, w + delta)); writePref(BRIEF_KEY, n); return n; });
+  // Open → close it (and drop the selection that may be holding it open); closed → pin it open.
+  const toggleInspector = () => {
+    const open = !isBoard && (viewRef || inspPinned || Boolean(selection));
+    if (open) { setInspPinned(false); writePref(INSPECTOR_KEY, false); setSelection(null); } else { setInspPinned(true); writePref(INSPECTOR_KEY, true); }
+  };
+
   // ---- keyboard ----
   useEffect(() => {
     const onKey = (e) => {
@@ -530,6 +568,7 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
       const mod = e.metaKey || e.ctrlKey;
       if (mod && e.key === 'Enter') { e.preventDefault(); if (!contest?.ended) executeRef.current('submit'); return; }
       if (mod && e.key === "'") { e.preventDefault(); executeRef.current('run'); return; }
+      if (!typing && e.key === '[' && isBoard) { setBriefOpen((o) => !o); return; }
       if (typing || viewRef) return;
       if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
       if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
@@ -542,6 +581,8 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
       else if (e.key === 'n' || e.key === 'N') { const p = centre(); const r = addNote(doc, p.x + CARD_W + 40, p.y); change(r.doc); setSelection({ type: 'note', id: r.id }); }
       else if (e.key === 'f' || e.key === 'F') fit();
       else if (e.key === 'Escape') setSelection(null);
+      else if (e.key === '[') setBriefOpen((o) => !o);
+      else if (e.key === ']') toggleInspector();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -557,8 +598,8 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
 
   const tabs = [
     ['brief', 'Brief'],
-    ...(isBoard ? [] : [['data', 'Data points', `${Object.keys(used).length}/${(spec.data || []).length}`]]),
-    ...(isBoard ? [] : [['rules', format === 'nosql' ? 'Access patterns' : 'Rules & workload']]),
+    ...(isBoard ? [] : [['data', 'Data', `${Object.keys(used).length}/${(spec.data || []).length}`]]),
+    ...(isBoard ? [] : [['rules', format === 'nosql' ? 'Patterns' : 'Rules']]),
     ...(contest || !problem.hints.length ? [] : [['hints', 'Hints']]),
     ['attempts', 'Attempts', submissionsList.data?.submissions.length || null],
     ...(contest ? [] : [['solution', 'Solution']]),
@@ -566,23 +607,43 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
   const type = TYPE_BY_ID[format];
   const readOnly = viewRef;
   const selectedEntity = selection && !readOnly && doc.entities?.find((e) => e.id === (selection.type === 'column' ? selection.entity : selection.id));
+  const showInspector = !isBoard && (readOnly || inspPinned || Boolean(selection));
+  const checkBtn = problem.examples.length > 0 && (
+    <button type="button" className="mdw-check" disabled={Boolean(busy)} onClick={() => execute('run')} title={`Run the visible checks instantly (${MOD}')`}>
+      <Icon name="play" size={13} />{busy === 'run' ? 'Checking…' : 'Check'}<kbd>{MOD}'</kbd>
+    </button>
+  );
+  const submitBtn = (
+    <button type="button" className="mdw-submit" disabled={Boolean(busy) || Boolean(contest?.ended)} onClick={() => execute('submit')} title={`Grade every check (${MOD}↵)`}>
+      <Icon name="upload" size={13} />{contest?.ended ? 'Contest over' : busy === 'submit' ? 'Grading…' : 'Submit'}<kbd>{MOD}↵</kbd>
+    </button>
+  );
 
   return (
-    <PlatformLayout title={`${problem.title} · ${contest ? contest.title : track.title}`} footer={false} nav={!contest}>
-      <div className={`mdw${briefOpen ? '' : ' is-brief-closed'}${isBoard ? ' is-board' : ''}${contest ? ' is-focus' : ''}`}>
+    <PlatformLayout title={`${problem.title} · ${contest ? contest.title : track.title}`} footer={false} nav={false}>
+      <div
+        className={`mdw is-focus${briefOpen ? '' : ' is-brief-closed'}${isBoard ? ' is-board' : ''}${showInspector ? ' has-inspector' : ''}${resizing ? ' is-resizing' : ''}`}
+        style={{ '--brief-w': `${briefW}px` }}
+      >
         {contest ? contest.bar : (
           <header className="mdw-bar">
-            <nav className="pf-crumbs" aria-label="Breadcrumb" style={{ margin: 0, minWidth: 0 }}>
+            <a className="mdw-home" href={`/practice/${track.id}`} title={`Back to ${track.title}`}><BrandMark size={22} /></a>
+            <nav className="mdw-crumbs" aria-label="Breadcrumb">
               <a href="/practice">Practice</a><span>/</span>
               <a href={`/practice/${track.id}`}>{track.title}</a><span>/</span>
-              <span className="pf-ellipsis">{problem.title}</span>
+              <b className="pf-ellipsis">{problem.title}</b>
             </nav>
             <span className="mdw-type"><i className={`mdw-type-dot is-${format}`} />{type?.name}</span>
             <span className="mdw-bar-right">
-              <a className="mdw-howto" href={`/practice/data-modeling#how-${format}`} title="Watch how to answer this type">How to answer ↗</a>
-              {problem.prev && <a className="mdw-nav" href={`/practice/${problem.track}/${problem.prev}`} title="Previous case">‹</a>}
-              <span className="pf-meta">{problem.position}/{problem.total}</span>
-              {problem.next && <a className="mdw-nav" href={`/practice/${problem.track}/${problem.next}`} title="Next case">›</a>}
+              <a className="mdw-howto" href={`/practice/data-modeling#how-${format}`} title="Watch how to answer this type">How to answer</a>
+              <span className="mdw-pager">
+                {problem.prev ? <a className="mdw-nav" href={`/practice/${problem.track}/${problem.prev}`} title="Previous case" aria-label="Previous case">‹</a> : <span className="mdw-nav is-off">‹</span>}
+                <span>{problem.position} / {problem.total}</span>
+                {problem.next ? <a className="mdw-nav" href={`/practice/${problem.track}/${problem.next}`} title="Next case" aria-label="Next case">›</a> : <span className="mdw-nav is-off">›</span>}
+              </span>
+              <span className="mdw-bar-sep" aria-hidden="true" />
+              {checkBtn}
+              {submitBtn}
             </span>
           </header>
         )}
@@ -595,7 +656,7 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
                   {label}{count ? <i>{count}</i> : null}
                 </button>
               ))}
-              <button type="button" className="mdw-collapse" title="Hide the brief" onClick={() => setBriefOpen(false)}>‹</button>
+              <button type="button" className="mdw-collapse" title="Hide the brief ([)" aria-label="Hide the brief" onClick={() => setBriefOpen(false)}>‹</button>
             </nav>
             <div className="mdw-brief-body">
               {tab === 'brief' && <BriefTab problem={problem} state={state} contest={contest} format={format} />}
@@ -606,7 +667,15 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
               {tab === 'solution' && <SolutionTab solution={solution} onReveal={reveal} viewing={viewRef} onView={() => setViewRef((v) => !v)} onUse={() => replaceAnswer(solution.solution)} />}
             </div>
           </aside>
-          {!briefOpen && <button type="button" className="mdw-reopen" onClick={() => setBriefOpen(true)} title="Show the brief">Brief ›</button>}
+          {briefOpen ? (
+            <div
+              className="mdw-gutter" role="separator" aria-orientation="vertical" aria-label="Resize the brief" tabIndex={0}
+              aria-valuenow={briefW} aria-valuemin={BRIEF_MIN} aria-valuemax={briefMax()}
+              onPointerDown={startResize} onDoubleClick={() => { setBriefW(BRIEF_DEFAULT); writePref(BRIEF_KEY, BRIEF_DEFAULT); }}
+              onKeyDown={(e) => { if (e.key === 'ArrowLeft') nudgeBrief(-32); else if (e.key === 'ArrowRight') nudgeBrief(32); }}
+              title="Drag to resize · double-click to reset"
+            />
+          ) : <button type="button" className="mdw-reopen" onClick={() => setBriefOpen(true)} title="Show the brief ([)">Brief ›</button>}
 
           <section className="mdw-stage">
             <div className="mdw-toolbar">
@@ -650,9 +719,18 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
                     <button type="button" className="pf-text-btn" onClick={() => { clearDraft(draftKey); replaceAnswer(problem.starter); setConfirmReset(false); }}>Clear</button>
                     <button type="button" className="pf-text-btn" style={{ color: 'var(--muted)' }} onClick={() => setConfirmReset(false)}>Cancel</button>
                   </span>
-                ) : <button type="button" className="mdw-tool is-ghost" onClick={() => setConfirmReset(true)} title="Start over">Reset</button>)}
-                {problem.examples.length > 0 && <button type="button" className="mdw-check" disabled={Boolean(busy)} onClick={() => execute('run')} title={`Run the visible checks instantly (${MOD}')`}><Icon name="play" size={14} />{busy === 'run' ? 'Checking…' : 'Check'}</button>}
-                <button type="button" className="mdw-submit" disabled={Boolean(busy) || Boolean(contest?.ended)} onClick={() => execute('submit')} title={`Grade every check (${MOD}↵)`}><Icon name="upload" size={14} />{contest?.ended ? 'Contest over' : busy === 'submit' ? 'Grading…' : 'Submit'}</button>
+                ) : (
+                  <button type="button" className="mdw-tool is-icon is-ghost" onClick={() => setConfirmReset(true)} title="Reset: clear your model and start over" aria-label="Reset">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+                  </button>
+                ))}
+                {!isBoard && (
+                  <button type="button" className={`mdw-tool is-icon${showInspector ? ' is-on' : ''}`} onClick={toggleInspector} title="Show or hide the inspector (])" aria-label="Inspector" aria-pressed={showInspector}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></svg>
+                  </button>
+                )}
+                {contest && checkBtn}
+                {contest && submitBtn}
               </span>
             </div>
 
@@ -690,19 +768,22 @@ export default function ModelingWorkspace({ data, setData, track, contest = null
                 </div>
               )}
               {flash && <div className="mdw-flash" role="status">{flash}</div>}
-              {(drawer && (busy || run)) && (
-                <div className={`mdw-results${run && !busy ? ` is-${tone(run.verdict || '')}` : ''}`}>
-                  <Results run={run} busy={busy} pending={pending} onClose={() => setDrawer(false)} />
-                </div>
-              )}
-              {!drawer && run && !busy && (
-                <button type="button" className={`mdw-results-pill is-${tone(run.verdict || '')}`} onClick={() => setDrawer(true)}>{run.verdict || 'Error'} · show results</button>
-              )}
             </div>
+            {(drawer && (busy || run)) && (
+              <div className={`mdw-results${run && !busy ? ` is-${tone(run.verdict || '')}` : ''}`} role="region" aria-label="Results">
+                <Results run={run} busy={busy} pending={pending} onClose={() => setDrawer(false)} />
+              </div>
+            )}
+            {!drawer && run && !busy && (
+              <button type="button" className={`mdw-results-pill is-${tone(run.verdict || '')}`} onClick={() => setDrawer(true)}>
+                <b>{run.verdict || 'Error'}</b>{run.results ? <span>{run.results.filter((r) => r.status === 'passed').length} / {run.results.length} checks</span> : null}<em>Show results</em>
+              </button>
+            )}
           </section>
 
-          {!isBoard && (
+          {showInspector && (
             <aside className="mdw-inspector" aria-label="Inspector">
+              <button type="button" className="mdw-inspector-close" onClick={() => { setInspPinned(false); writePref(INSPECTOR_KEY, false); setSelection(null); }} title="Close the inspector (])" aria-label="Close the inspector">×</button>
               {readOnly ? (
                 <div className="mdi-overview"><h4>Reference answer</h4><p className="mdi-note">Click “Back to my model” to keep editing. Use “Replace my model with it” in the Solution tab to load it.</p></div>
               ) : (
